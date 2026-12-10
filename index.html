@@ -701,6 +701,29 @@ html[data-vt=theme]::view-transition-new(root){z-index:2}
 @media (max-width:380px){.tabs a{min-width:44px;padding:0 10px}.tabs a.on{padding:0 12px;gap:6px}.tabs a span{font-size:13px}}
 @media (max-width:700px){.banner .hb{height:192px;top:-44px}.banner .bt{max-width:56%}}
 
+/* desktop home header: your landscape banner, text on its left half */
+.hx-pic{display:contents}
+@media (min-width:821px){
+ .hero.hx{display:block;position:relative;aspect-ratio:2280/1490;min-height:0;background:#E5EBDD}
+ .hero.hx .hx-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;-webkit-mask-image:none;mask-image:none;z-index:0}
+ .hero.hx .ht{position:absolute;left:0;top:0;bottom:0;width:52%;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,56px);box-sizing:border-box}
+}
+@media (min-width:821px) and (max-width:1100px){.hero.hx{aspect-ratio:auto;min-height:620px}.hero.hx .ht{width:56%}}
+@media (min-width:821px){
+ .hero.hx .ht{width:43%;padding-right:0}
+ .hero.hx .ht p{max-width:36ch}
+ .hero.hx::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,rgba(233,240,214,.55) 0%,rgba(233,240,214,.35) 30%,rgba(233,240,214,0) 44%)}
+}
+@media (min-width:821px) and (max-width:1100px){
+ .hero.hx .ht{width:50%}
+ .hero.hx .hx-art{object-position:78% 50%}
+ .hero.hx::after{background:linear-gradient(90deg,rgba(233,240,214,.8) 0%,rgba(233,240,214,.6) 40%,rgba(233,240,214,0) 58%)}
+}
+@media (min-width:1101px){.hero.hx .ht{width:41%;padding-left:48px}.hero.hx h1{font-size:44px;line-height:1.02}}
+@media (min-width:821px) and (max-width:1100px){.hero.hx h1{font-size:36px;line-height:1.02}}
+@media (min-width:821px){.hero.hx h1{max-width:11.5ch}}
+@media (min-width:821px) and (max-width:1100px){.hero.hx .ht{width:46%}.hero.hx .ht p{max-width:32ch}}
+
 </style>
 </head>
 <body>
@@ -1236,7 +1259,7 @@ function vHome() {
   const done = []; for (let no = S.played; no >= Math.max(1, S.played - 3); no--) done.push(no);
   const cr = n ? fxRound(n) : NR, lastR = lastRoundStarted(), lastSc = lastR ? myRound(lastR) : null;
   return `
-  <section class="wrap"><div class="hero hx"><img class="hx-art" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi" width="1170" height="1593" fetchpriority="high">
+  <section class="wrap"><div class="hero hx"><picture class="hx-pic"><source media="(min-width: 821px)" srcset="assets/hero-web.webp" width="2280" height="1490"><img class="hx-art" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi" width="1170" height="1593" fetchpriority="high"></picture>
     <div class="ht"><div class="row"><span class="chip ${lr ? "lime dot" : "az"}">${lr ? `Round ${lr} live` : `Round ${Math.min(cr, NR)} of ${NR}`}</span><span class="chip">HBL PSL 11 replay</span></div>
       <h1>${head}</h1>
       <p>Fifteen players, Rs 100m. Your eleven score from every ball, all season long. Plus a one-match game for every fixture.</p>
