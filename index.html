@@ -1429,6 +1429,21 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
  .mdmain .btn.intb .lg{display:none}.mdmain .btn.intb .sh{display:inline}}
 .mdmain>.row h3.sp{white-space:nowrap}
 @media (max-width:520px){.mdmain .xbtns{gap:6px}.mdmain .xbtns .btn.sm{padding-left:11px;padding-right:11px}}
+/* v7.16 Player intelligence button polish */
+.btn.intb{position:relative;overflow:hidden;isolation:isolate;gap:8px;font-weight:600;color:#fff;border:0;
+ background:linear-gradient(120deg,#083645 0%,#06507A 45%,#057BC1 80%,#2BA6E0 100%);
+ box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 -2px 0 rgba(3,30,40,.35) inset,0 6px 14px -4px rgba(5,123,193,.55),0 2px 4px rgba(8,54,69,.18);
+ transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,filter .2s}
+.btn.intb::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%);pointer-events:none;z-index:-1}
+.btn.intb::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);pointer-events:none;transition:left .6s ease}
+.btn.intb svg{flex:none;width:22px;height:22px;padding:3px;border-radius:7px;background:rgba(77,216,255,.18);color:#4DD8FF;box-shadow:0 0 0 1px rgba(77,216,255,.35) inset}
+.btn.intb:hover{background:linear-gradient(120deg,#083645 0%,#06507A 40%,#057BC1 75%,#2BA6E0 100%);transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 -2px 0 rgba(3,30,40,.35) inset,0 12px 22px -6px rgba(5,123,193,.6),0 3px 6px rgba(8,54,69,.2)}
+.btn.intb:hover::after{left:120%}
+.btn.intb:active{transform:translateY(0) scale(.98);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 3px 8px -3px rgba(5,123,193,.5)}
+.btn.intb:focus-visible{outline:2px solid #4DD8FF;outline-offset:2px}
+:root[data-theme=dark] .btn.intb{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 0 0 1px rgba(77,216,255,.28),0 8px 18px -6px rgba(43,166,224,.55)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.intb{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 0 0 1px rgba(77,216,255,.28),0 8px 18px -6px rgba(43,166,224,.55)}}
+@media (prefers-reduced-motion:reduce){.btn.intb,.btn.intb::after{transition:none}}
 
 </style>
 </head>
