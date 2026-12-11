@@ -1378,6 +1378,42 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 .mqbar{margin:12px 0}
 .mqbar+.tgrid{margin-top:0}
 #coinpop{z-index:60}
+/* v7.14 header wallet + XP */
+.xp{gap:8px;padding:0 6px 0 8px;position:relative;overflow:hidden;color:inherit}
+.xp .wl{display:flex;align-items:center;gap:6px}
+.xp .wl .coin.sm{margin:0;width:24px;height:24px;vertical-align:0}
+.xp .wl b{font-weight:600;font-variant-numeric:tabular-nums}
+.xp i{white-space:nowrap}
+@media (max-width:940px){.xp .wl b{display:inline}.xp{padding:0 5px 0 6px;gap:6px}.xp i{padding:5px 7px}}
+@media (max-width:370px){.xp i{display:none}}
+.xp.pop{animation:wPop .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes wPop{0%{transform:scale(1)}35%{transform:scale(1.1)}100%{transform:scale(1)}}
+.xp.pop .wl b{animation:wTint .9s ease-out}
+.xp.pop:not(.gain) .wl b{color:#E53935}
+.xp.pop.gain .wl b{color:#2E7D32}
+@keyframes wTint{0%,60%{opacity:1}}
+:root[data-theme=dark] .xp.pop.gain .wl b{color:#E3FF00}
+.wfly{position:fixed;z-index:95;display:flex;align-items:center;gap:4px;pointer-events:none;animation:wFly 1.3s cubic-bezier(.25,.8,.35,1) forwards}
+.wfly .coin.sm{width:26px;height:26px;margin:0}
+.wfly em{font-style:normal;font-weight:700;font-size:14px;color:#E53935;background:var(--surf,#fff);padding:2px 7px;border-radius:99px;box-shadow:0 4px 12px rgba(8,54,69,.18)}
+.wfly.in em{color:#2E7D32}
+@keyframes wFly{0%{opacity:0;transform:translateY(-4px) scale(.6)}15%{opacity:1;transform:translateY(0) scale(1.15)}35%{transform:translateY(6px) scale(1)}100%{opacity:0;transform:translateY(46px) scale(.85)}}
+.wfly.in{animation-name:wFlyIn}
+@keyframes wFlyIn{0%{opacity:0;transform:translateY(40px) scale(.7)}30%{opacity:1;transform:translateY(0) scale(1.15)}70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+/* empty wallet: shine + buzz a few times, then rest, repeat */
+.xp.empty{background:rgba(229,57,53,.12);box-shadow:inset 0 0 0 1.5px rgba(229,57,53,.55);animation:wBuzz 7s ease-in-out infinite}
+.xp.empty .wl b{color:#E53935}
+.xp.empty::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 62%);transform:translateX(-120%);animation:wShine 7s ease-in-out infinite;pointer-events:none}
+@keyframes wBuzz{0%,15%,100%{transform:none}2%{transform:translateX(-4px) rotate(-2deg)}4%{transform:translateX(4px) rotate(2deg)}6%{transform:translateX(-4px) rotate(-2deg)}8%{transform:translateX(4px) rotate(2deg)}10%{transform:translateX(-3px) rotate(-1deg)}12%{transform:translateX(2px)}}
+@keyframes wShine{0%,14%{transform:translateX(-120%)}26%,100%{transform:translateX(120%)}}
+:root[data-theme=dark] .xp.empty .wl b{color:#FF8A80}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .xp.empty .wl b{color:#FF8A80}}
+@media (prefers-reduced-motion:reduce){.xp.empty,.xp.empty::after,.xp.pop,.wfly{animation:none}}
+.xp{flex:none}
+.xp .wl{flex:none;white-space:nowrap}
+.xp i{flex:none;margin-left:2px}
+@keyframes wFly{0%{opacity:0;transform:translateY(-16px) scale(.5) rotate(-20deg)}18%{opacity:1;transform:translateY(2px) scale(1.12) rotate(0)}40%{transform:translateY(8px) scale(1)}100%{opacity:0;transform:translateY(52px) scale(.85) rotate(12deg)}}
+@keyframes wFlyIn{0%{opacity:0;transform:translateY(40px) scale(.7)}35%{opacity:1;transform:translateY(0) scale(1.12)}70%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-18px) scale(.6)}}
 
 </style>
 </head>
@@ -1386,7 +1422,7 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 <header class="hdr"><div class="wrap">
   <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392"><img class="logo d" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392"></a>
   <nav class="nav" id="nav" aria-label="Main"></nav>
-  <a class="xp" id="xp" href="#matchday" aria-label="Your match day level and XP" style="margin-left:auto;text-decoration:none"></a>
+  <a class="xp" id="xp" href="#wallet" aria-label="Your wallet and XP" style="margin-left:auto;text-decoration:none"></a>
   <button class="ibtn" id="theme" data-a="theme" aria-label="Switch theme"></button>
   <button class="ibtn" id="me" data-a="profile" aria-label="Your profile" style="font-weight:500;font-size:14px"></button>
 </div></header>
@@ -1893,7 +1929,11 @@ function shell() {
   if (!tabs.querySelector("a")) { tabs.innerHTML = `<i class="ind" aria-hidden="true"></i>` + TABS.map(([k, l, i]) => `<a href="#${k}" data-k="${k}" aria-label="${l}">${navi(i)}<span>${l}</span></a>`).join(""); if (window.ResizeObserver) new ResizeObserver(moveInd).observe(tabs); tabs.querySelectorAll("a").forEach(a => a.addEventListener("transitionend", moveInd)); }
   tabs.querySelectorAll("a").forEach(a => { const on = isOn(a.dataset.k); a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   moveInd();
-  $("#xp").innerHTML = `<b>${x.toLocaleString()} XP</b><i>Lv ${level(x)}</i>`;
+  { const xe = $("#xp"), w = S.wallet, low = w < MQX, prev = shell.w;
+    xe.innerHTML = `<span class="wl">${coin("sm")}<b>Rs ${(prev != null && prev !== w ? prev : w).toLocaleString()}</b></span><i>${x.toLocaleString()} XP</i>`;
+    xe.setAttribute("aria-label", `Wallet Rs ${w.toLocaleString()}${low ? ", empty: top up" : ""}. ${x.toLocaleString()} XP, level ${level(x)}`);
+    xe.classList.toggle("empty", low); shell.w = w;
+    if (prev != null && prev !== w) walletFx(w - prev, prev); }
   const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
   $("#theme").innerHTML = ico(dark ? "sun" : "moon"); $("#theme").setAttribute("aria-label", dark ? "Switch to white theme" : "Switch to dark theme");
   { const me = $("#me"); if (S.acct) { me.innerHTML = avatar(S.profile.name || "You", S.acct.av || 0, 34); me.classList.add("hasav"); } else { me.textContent = ini(S.profile.name || "You"); me.classList.remove("hasav"); } }
@@ -2526,7 +2566,20 @@ function mqAsk(no, id) {
   ${poor ? `<button class="btn pri big" data-a="topup">Add balance to your wallet</button>` : `<button class="btn mqb big" data-a="mqUnlock" data-v="${id}" ${why ? "disabled" : ""}>${coin("sm")} Pay Rs ${MQX} and add ${esc(p.name.split(" ").slice(-1)[0])}</button>`}
   <button class="btn big" style="margin-top:8px" data-a="close">Not now</button>`);
 }
-function walletFx(amt) { requestAnimationFrame(() => { const t = $(".wtile"); if (!t) return; const s = document.createElement("em"); s.className = "wfx" + (amt > 0 ? " up" : ""); s.textContent = `${amt > 0 ? "+" : "−"}Rs ${Math.abs(amt)}`; t.appendChild(s); t.classList.remove("hit"); void t.offsetWidth; t.classList.add("hit"); setTimeout(() => s.remove(), 1500); }); }
+function walletFx(amt, from) {
+  requestAnimationFrame(() => {
+    const t = $(".wtile"); if (t) { const s = document.createElement("em"); s.className = "wfx" + (amt > 0 ? " up" : ""); s.textContent = `${amt > 0 ? "+" : "−"}Rs ${Math.abs(amt).toLocaleString()}`; t.appendChild(s); t.classList.remove("hit"); void t.offsetWidth; t.classList.add("hit"); setTimeout(() => s.remove(), 1500); }
+    const xe = $("#xp"), b = xe && xe.querySelector(".wl b"); if (!xe || !b) return;
+    xe.classList.remove("pop", "gain"); void xe.offsetWidth; xe.classList.add("pop"); if (amt > 0) xe.classList.add("gain"); clearTimeout(walletFx.h); walletFx.h = setTimeout(() => xe.classList.remove("pop", "gain"), 950);
+    const to = S.wallet, rm = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(), D = 700;
+    const step = n => { const k = Math.min(1, (n - t0) / D), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); b.textContent = `Rs ${v.toLocaleString()}`; if (k < 1) requestAnimationFrame(step); };
+    rm ? (b.textContent = `Rs ${to.toLocaleString()}`) : requestAnimationFrame(step);
+    if (rm) return;
+    const r = xe.querySelector(".wl").getBoundingClientRect(), f = document.createElement("div");
+    f.className = "wfly" + (amt > 0 ? " in" : ""); f.style.left = `${r.left + 4}px`; f.style.top = `${amt > 0 ? r.bottom + 4 : r.bottom - 2}px`;
+    f.innerHTML = `${coin("sm")}<em>${amt > 0 ? "+" : "−"}Rs ${Math.abs(amt).toLocaleString()}</em>`; document.body.appendChild(f); setTimeout(() => f.remove(), 1400);
+  });
+}
 function freeLink(no) {
   return `<a class="card freel" href="#challenges"><span class="chip lime">Free</span><b>Batter, bowler and catches challenges</b><small>Free games with their own leaderboards, separate from the match day game. ${no > S.played ? "Picks for this match lock at the toss." : "See how the picks went."}</small><span class="go">${ico("arrow", 18)}</span></a>`;
 }
@@ -2717,8 +2770,8 @@ document.addEventListener("click", ev => {
     case "toss": { const no = nextNo(); if (!no) break; mdApplyToss(no); const e = S.md[no]; toast(`Toss made in match ${no}. Line-ups are out.${e && e.swaps && e.swaps.length ? ` ${e.swaps.length} super sub${e.swaps.length > 1 ? "s" : ""} came on.` : ""}`); render(); break; }
     case "mdOut": ui.md.out = v; if (sheetOpen()) closeSheet(); render(); { const l = $(".side .lst"); if (l && innerWidth < 1000) l.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
     case "mqAsk": { if (mdLocked()) break; mqAsk(+ui.view.slice(3), v); break; }
-    case "mqUnlock": { if (mdLocked()) break; const no = +ui.view.slice(3), e = mdEntry(no); if (S.wallet < MQX) { mqAsk(no, v); break; } e.mqx = (e.mqx || 0) + 1; S.wallet -= MQX; txAdd(`Marquee slot, match ${no}: ${P[v].name}`, -MQX); const why = mdCanAdd(no, v); if (!why) { e.xi.push(v); if (!e.cap) e.cap = v; else if (!e.vc) e.vc = v; } save(); if (sheetOpen()) closeSheet(); toast(why ? `Slot unlocked. Rs ${MQX} paid from your wallet.` : `${P[v].name} added. Rs ${MQX} paid from your wallet.`); render(); walletFx(-MQX); { const b = document.querySelector(`[data-a=mdrm][data-v="${v}"]`); b && b.focus({ preventScroll: true }); } break; }
-    case "mqRefund": { if (mdLocked()) break; const no = +v, e = mdEntry(no); if (!mqSpare(e)) break; e.mqx -= 1; S.wallet += MQX; txAdd(`Unused marquee slot refund, match ${no}`, MQX); save(); toast(`Rs ${MQX} back in your wallet`); render(); walletFx(MQX); break; }
+    case "mqUnlock": { if (mdLocked()) break; const no = +ui.view.slice(3), e = mdEntry(no); if (S.wallet < MQX) { mqAsk(no, v); break; } e.mqx = (e.mqx || 0) + 1; S.wallet -= MQX; txAdd(`Marquee slot, match ${no}: ${P[v].name}`, -MQX); const why = mdCanAdd(no, v); if (!why) { e.xi.push(v); if (!e.cap) e.cap = v; else if (!e.vc) e.vc = v; } save(); if (sheetOpen()) closeSheet(); toast(why ? `Slot unlocked. Rs ${MQX} paid from your wallet.` : `${P[v].name} added. Rs ${MQX} paid from your wallet.`); render(); { const b = document.querySelector(`[data-a=mdrm][data-v="${v}"]`); b && b.focus({ preventScroll: true }); } break; }
+    case "mqRefund": { if (mdLocked()) break; const no = +v, e = mdEntry(no); if (!mqSpare(e)) break; e.mqx -= 1; S.wallet += MQX; txAdd(`Unused marquee slot refund, match ${no}`, MQX); save(); toast(`Rs ${MQX} back in your wallet`); render(); break; }
     case "mdOutCancel": ui.md.out = null; render(); break;
     case "mdIn": { const no = +ui.view.slice(3), e = S.md[no], out = ui.md.out; if (!out || mdSwapWhy(no, out, v)) break; e.xi[e.xi.indexOf(out)] = v; if (e.cap === out) e.cap = v; if (e.vc === out) e.vc = v; S.wallet -= MDSWAP; txAdd(`Match ${no} swap: ${P[v].name} on for ${P[out].name}`, -MDSWAP); (e.swaps = e.swaps || []).push([out, v, "paid"]); ui.md.out = null; save(); toast(`${P[v].name} is on. Rs ${MDSWAP} from your wallet.`); render(); break; }
     case "chPick": { if (S.tossed === nextNo()) { toast("Picks locked at the toss."); break; } const [k, id] = v.split(":"), c = chState(nextNo()), a = c[k]; const i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else if (a.length < 3) a.push(id); save(); render(); { const b = document.querySelector(`[data-a=chPick][data-v="${v}"]`); b && b.focus(); } break; }
