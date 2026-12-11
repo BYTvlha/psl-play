@@ -1200,6 +1200,31 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 .freel{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:16px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line)}
 .freel .chip{justify-self:start}.freel b{grid-column:1;font-size:17px}.freel small{grid-column:1;color:var(--mute);font-size:13.5px}.freel .go{grid-column:2;grid-row:1/4;align-self:center;width:40px;height:40px;border-radius:50%;background:#E3FF00;color:#083645;display:grid;place-items:center}
 .lbt th,.lbt td{padding:10px 14px}.lbt tr.me{background:rgba(227,255,0,.22)}
+/* ===== v7.2: marquee unlock coin ===== */
+.coin{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;overflow:hidden;filter:drop-shadow(0 3px 6px rgba(242,138,0,.45));animation:coinPop .5s cubic-bezier(.34,1.56,.64,1) both}
+.coin img{width:100%;height:100%;display:block;animation:coinSpin 3.2s ease-in-out infinite}
+.coin::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.95) 48%,transparent 60%);transform:translateX(-110%);animation:coinShine 2.4s ease-in-out infinite}
+.coin.sm{width:22px;height:22px;vertical-align:-5px;margin-right:4px}
+@keyframes coinShine{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+@keyframes coinSpin{0%,70%,100%{transform:rotateY(0)}80%{transform:rotateY(180deg)}90%{transform:rotateY(360deg)}}
+@keyframes coinPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.mqu{display:grid;justify-items:center;gap:2px;min-width:52px;min-height:52px;padding:4px 6px;border-radius:14px;border:1.5px solid #F28A00;background:linear-gradient(180deg,#FFF6D6,#FFE7A3);color:#7A3200;font:inherit;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 0 0 0 rgba(255,206,51,.6);animation:mquGlow 2.4s ease-in-out infinite}
+.mqu:hover{transform:translateY(-2px)}
+.mqu.poor{filter:grayscale(.7);opacity:.6;animation:none;cursor:not-allowed}
+:root[data-theme=dark] .mqu{background:linear-gradient(180deg,#5B3A00,#3E2700);color:#FFCE33}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mqu{background:linear-gradient(180deg,#5B3A00,#3E2700);color:#FFCE33}}
+@keyframes mquGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,206,51,0)}50%{box-shadow:0 0 0 5px rgba(255,206,51,.35)}}
+.btn.mqb{background:linear-gradient(90deg,#FFCE33,#F28A00);color:#3E1A00;border-color:#F28A00}
+@media (prefers-reduced-motion:reduce){.coin img,.coin::after,.mqu,.coin{animation:none}}
+/* ===== v7.2: Build your XI: colourless until hover / touch, then the lime gradient sweeps in ===== */
+.sc .act .btn:not(.done){position:relative;isolation:isolate;overflow:hidden;background:var(--surf2);color:var(--ink);border:1.5px solid var(--line);transition:color .35s ease,border-color .35s ease,box-shadow .35s ease,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.sc .act .btn:not(.done)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(90deg,#E3FF00 0%,#E3FF00 30%,#8AF791 60%,#E3FF00 100%);background-size:200% 100%;clip-path:inset(0 100% 0 0 round 18px);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}
+.sc .act .btn:not(.done):is(:hover,:focus-visible,:active){color:#083645;border-color:transparent;box-shadow:0 10px 24px rgba(138,247,145,.35)}
+.sc .act .btn:not(.done):is(:hover,:focus-visible,:active)::before{clip-path:inset(0 0 0 0 round 18px);animation:xiFlow 2.2s linear infinite}
+.sc .act .btn:not(.done):active{transform:scale(.97)}
+@keyframes xiFlow{from{background-position:0 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sc .act .btn:not(.done)::before{transition:none}.sc .act .btn:not(.done):is(:hover,:focus-visible,:active)::before{animation:none}}
+.mqu small{font-size:12px;font-weight:600;line-height:1;opacity:.85}.mqu span{line-height:1.1}
 
 </style>
 </head>
@@ -1481,7 +1506,7 @@ const PSL = (() => {
     ROLES.forEach(r => { if (c[r] < m[r]) out.push(`At least ${m[r]} ${(m[r] === 1 ? RN[r] : RNS[r]).toLowerCase()}`); });
     const spend = cost(ids); if (spend > R.mdBudget + 1e-9) out.push(`Over budget by Rs ${fmt(spend - R.mdBudget)}m`);
     const pt = perTeam(ids); [f.h, f.a].forEach(t => { if ((pt[t] || 0) > R.mdSideCap) out.push(`At most ${R.mdSideCap} from ${TEAMS[t].short}`); });
-    const mq = ids.filter(id => isMarquee(P[id])).length; if (mq > R.mdMarquee) out.push(`At most ${R.mdMarquee} marquee stars`);
+    const mq = ids.filter(id => isMarquee(P[id])).length, mqMax = R.mdMarquee + ((f && f.mqx) || 0); if (mq > mqMax) out.push(`At most ${mqMax} marquee stars`);
     return out;
   }
   function mdScore(e, no) {
@@ -2152,7 +2177,7 @@ function openPlayer(id) {
   if (md && md > S.played) {
     const e = mdEntry(md), ph = mdPhase(md), has = e.xi.includes(id), isSS = e.ss.includes(id), cw = mdCanAdd(md, id);
     if (ph === "open" && !e.sub) acts = has ? `<button class="btn pri" data-a="mdcap" data-v="${id}" ${e.cap === id ? "disabled" : ""}>${e.cap === id ? "Captain" : "Make captain"}</button><button class="btn" data-a="mdvc" data-v="${id}" ${e.vc === id ? "disabled" : ""}>${e.vc === id ? "Vice-captain" : "Make vice-captain"}</button><button class="btn" data-a="mdrm" data-v="${id}">Remove from XI</button>`
-      : isSS ? `<button class="btn" data-a="ssrm" data-v="${id}">Remove as super sub</button>` : `<button class="btn pri" data-a="mdadd" data-v="${id}" ${cw ? "disabled" : ""}>${cw || "Add to your XI"}</button>${e.ss.length < 2 && p.avail ? `<button class="btn ssb" data-a="ssadd" data-v="${id}">${SSICO.replace("<svg", '<svg width="18" height="18"')} Make super sub · Rs ${MDSS}</button>` : ""}`;
+      : isSS ? `<button class="btn" data-a="ssrm" data-v="${id}">Remove as super sub</button>` : `${cw === "MQLOCK" ? `<button class="btn pri mqb" data-a="mqUnlock" data-v="${id}" ${S.wallet < MQX ? "disabled" : ""}>${coin("sm")} Unlock marquee · Rs ${MQX}</button>` : `<button class="btn pri" data-a="mdadd" data-v="${id}" ${cw ? "disabled" : ""}>${cw || "Add to your XI"}</button>`}${e.ss.length < 2 && p.avail ? `<button class="btn ssb" data-a="ssadd" data-v="${id}">${SSICO.replace("<svg", '<svg width="18" height="18"')} Make super sub · Rs ${MDSS}</button>` : ""}`;
     else if (ph === "toss" && e.sub && has) acts = `<button class="btn pri" data-a="mdOut" data-v="${id}" ${S.wallet < MDSWAP ? "disabled" : ""}>Sub out · Rs ${MDSWAP}</button>`;
     else if (ph === "toss" && e.sub && ui.md.out && !has) { const why = mdSwapWhy(md, ui.md.out, id); acts = `<button class="btn pri" data-a="mdIn" data-v="${id}" ${why ? "disabled" : ""}>${why || `Bring on for ${esc(P[ui.md.out].name)} · Rs ${MDSWAP}`}</button>`; }
   }
@@ -2207,7 +2232,7 @@ function vMatchday() {
   const f = ui.mdf || "open";
   const nos = FX.map(x => x.no).filter(no => f === "all" || (f === "open" ? no > S.played : no <= S.played));
   const x = xp();
-  return banner("Match day", `A game for every match. Rs ${R.mdBudget}m for an XI from both squads, at most ${R.mdSideCap} from one side and ${R.mdMarquee} marquee stars. Captain 2x, vice-captain 1.5x. Level ${level(x)} · ${x} XP.`, ["LQ", "HK", "MS"], [["open", "Open"], ["done", "Finished"], ["all", "All"]].map(([k, l]) => `<button class="${f === k ? "on" : ""}" data-a="mdf" data-v="${k}">${l}</button>`).join("")) + `<section class="band" style="padding-top:6px"><div class="wrap"><div class="ml">${nos.map(mcard).join("") || `<div class="empty">Nothing here yet.</div>`}</div></div></section>`;
+  return banner("Match day", `A game for every match. Rs ${R.mdBudget}m for an XI from both squads, at most ${R.mdSideCap} from one side and ${R.mdMarquee} marquee stars (unlock more for Rs 10 each). Captain 2x, vice-captain 1.5x. Level ${level(x)} · ${x} XP.`, ["LQ", "HK", "MS"], [["open", "Open"], ["done", "Finished"], ["all", "All"]].map(([k, l]) => `<button class="${f === k ? "on" : ""}" data-a="mdf" data-v="${k}">${l}</button>`).join("")) + `<section class="band" style="padding-top:6px"><div class="wrap"><div class="ml">${nos.map(mcard).join("") || `<div class="empty">Nothing here yet.</div>`}</div></div></section>`;
 }
 function mdNeedOK(xi, id) { const c = PSL.count([...xi, id]), m = R.xiMin; const need = sum(ROLES.map(r => Math.max(0, m[r] - c[r]))); return need <= 11 - xi.length - 1; }
 function mdCanAdd(no, id) {
@@ -2215,7 +2240,7 @@ function mdCanAdd(no, id) {
   if (!p.avail) return "Not available"; if (xi.length >= 11) return "XI full";
   if (PSL.cost(xi) + p.price > R.mdBudget + 1e-9) return "Too expensive";
   if (xi.filter(x => P[x].t === p.t).length >= R.mdSideCap) return `${R.mdSideCap} from ${tn(p.t)}`;
-  if (PSL.isMarquee(p) && xi.filter(x => PSL.isMarquee(P[x])).length >= R.mdMarquee) return `${R.mdMarquee} marquee max`;
+  if (PSL.isMarquee(p) && xi.filter(x => PSL.isMarquee(P[x])).length >= R.mdMarquee + (e.mqx || 0)) return "MQLOCK";
   if (!mdNeedOK(xi, id)) return "Need other roles";
   return "";
 }
@@ -2240,7 +2265,7 @@ function vMD(no) {
   const rowBtn = p => {
     const has = e.xi.includes(p.id), isSS = e.ss.includes(p.id);
     if (editing && ui.md.ss != null) { const why = has ? "In your XI" : isSS ? "Already a super sub" : !p.avail ? "Not available" : ""; return [why, `<button class="addb ss" data-a="ssadd" data-v="${p.id}" ${why ? "disabled" : ""} aria-label="Make ${esc(p.name)} a super sub">SS</button>`]; }
-    if (editing) { const why = has ? "" : mdCanAdd(no, p.id); return [why, `<button class="addb ${has ? "out" : ""}" data-a="${has ? "mdrm" : "mdadd"}" data-v="${p.id}" ${!has && why ? "disabled" : ""} aria-label="${has ? "Remove" : "Add"} ${esc(p.name)}">${has ? "−" : "+"}</button>`]; }
+    if (editing) { const why = has ? "" : mdCanAdd(no, p.id); if (why === "MQLOCK") return [`${R.mdMarquee + (e.mqx || 0)} marquee picked`, mqUnlock(p.id)]; return [why, `<button class="addb ${has ? "out" : ""}" data-a="${has ? "mdrm" : "mdadd"}" data-v="${p.id}" ${!has && why ? "disabled" : ""} aria-label="${has ? "Remove" : "Add"} ${esc(p.name)}">${has ? "−" : "+"}</button>`]; }
     if (swapping) { const why = has ? "In your XI" : mdSwapWhy(no, ui.md.out, p.id); return [why, `<button class="addb in" data-a="mdIn" data-v="${p.id}" ${why ? "disabled" : ""} aria-label="Bring on ${esc(p.name)}">${SSICO}</button>`]; }
     return [has ? "In your XI" : "", ""];
   };
@@ -2265,7 +2290,7 @@ function mdSwapWhy(no, out, id) {
   if (!p.avail) return "Not available"; if (!mdLineup(no).has(id)) return "Not in the line-up"; if (S.wallet < MDSWAP) return `Needs Rs ${MDSWAP} in your wallet`;
   if (PSL.cost(xi) + p.price > R.mdBudget + 1e-9) return "Too expensive";
   if (xi.filter(x => P[x].t === p.t).length >= R.mdSideCap) return `${R.mdSideCap} from ${tn(p.t)}`;
-  if (PSL.isMarquee(p) && xi.filter(x => PSL.isMarquee(P[x])).length >= R.mdMarquee) return `${R.mdMarquee} marquee max`;
+  if (PSL.isMarquee(p) && xi.filter(x => PSL.isMarquee(P[x])).length >= R.mdMarquee + (e.mqx || 0)) return `${R.mdMarquee + (e.mqx || 0)} marquee max`;
   if (PSL.mdProblems([...xi, id], FX[no - 1]).some(x => x.startsWith("At least"))) return "Need other roles";
   return "";
 }
@@ -2305,11 +2330,14 @@ function mdSubs(no, e, ph) {
 }
 const SSICO = '<svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function mdSubmitBar(no, e, ph) {
-  const probs = PSL.mdProblems(e.xi, FX[no - 1]), cost = e.ss.length * MDSS;
+  const probs = PSL.mdProblems(e.xi, Object.assign({}, FX[no - 1], { mqx: e.mqx || 0 })), cost = e.ss.length * MDSS;
   if (ph === "toss") return e.sub ? `<div class="note toss"><b>Toss made, line-ups are out.</b> ${(e.swaps || []).length ? `${e.swaps.length} super sub${e.swaps.length > 1 ? "s" : ""} came on. ` : ""}Until the first ball you can sub out any of your XI for Rs ${MDSWAP} each from your wallet. Tap a player, then Sub out.${ui.md.out ? ` <b>Now pick who comes on for ${esc(P[ui.md.out].name)}.</b> <button class="lnk2" data-a="mdOutCancel">Cancel</button>` : ""}</div>` : `<div class="note bad">You didn't submit an XI before the toss, so you're not in this match.</div>`;
   if (e.sub) return `<div class="savebar saved"><div><b>XI submitted</b><small>Locked until the toss, when the line-ups come out.${e.ss.length ? ` Rs ${cost} paid for ${e.ss.length} super sub${e.ss.length > 1 ? "s" : ""}.` : ""}</small></div><span class="chip lime">${ico("check", 16)} Submitted</span></div>`;
   return `<div class="savebar"><div><b>${probs.length ? probs.map(esc).join(". ") : "Ready to submit"}</b><small>Once submitted, your XI is locked until the toss.${cost ? ` Super subs: Rs ${cost} from your wallet.` : ""}</small></div><button class="btn pri" data-a="mdSubmit" data-v="${no}" ${probs.length || !e.cap || !e.vc ? "disabled" : ""}>Submit XI${cost ? ` · Rs ${cost}` : ""}</button></div>`;
 }
+const MQX = 10;
+const coin = (cls = "") => `<span class="coin ${cls}" aria-hidden="true"><img src="assets/coin-rs.svg" alt="" width="512" height="512"></span>`;
+function mqUnlock(id) { const poor = S.wallet < MQX; return `<button class="mqu${poor ? " poor" : ""}" data-a="mqUnlock" data-v="${id}" ${poor ? "disabled" : ""} aria-label="Unlock ${esc(P[id].name)} as an extra marquee player for Rs ${MQX}">${coin()}<span>${poor ? `Need Rs ${MQX}` : "Unlock"}</span><small>Rs ${MQX}</small></button>`; }
 function freeLink(no) {
   return `<a class="card freel" href="#challenges"><span class="chip lime">Free</span><b>Batter, bowler and catches challenges</b><small>Free games with their own leaderboards, separate from the match day game. ${no > S.played ? "Picks for this match lock at the toss." : "See how the picks went."}</small><span class="go">${ico("arrow", 18)}</span></a>`;
 }
@@ -2319,7 +2347,7 @@ function mdAuto(no) {
     e.xi = [...keep];
     const pool = PL.filter(p => (p.t === f.h || p.t === f.a) && p.avail && !keep.includes(p.id)).sort(() => rnd() - .5);
     for (let pass = 0; pass < 3 && e.xi.length < 11; pass++) for (const p of pool) { if (e.xi.length >= 11) break; if (!e.xi.includes(p.id) && !mdCanAdd(no, p.id) && rnd() < .35 + (p.price - 5) / 8) e.xi.push(p.id); }
-    if (e.xi.length === 11 && !PSL.mdProblems(e.xi, f).length) { const s2 = [...e.xi].sort((a, b) => P[b].price - P[a].price); if (!e.xi.includes(e.cap)) e.cap = s2[0]; if (!e.xi.includes(e.vc) || e.vc === e.cap) e.vc = s2.find(x => x !== e.cap); return true; }
+    if (e.xi.length === 11 && !PSL.mdProblems(e.xi, Object.assign({}, f, { mqx: e.mqx || 0 })).length) { const s2 = [...e.xi].sort((a, b) => P[b].price - P[a].price); if (!e.xi.includes(e.cap)) e.cap = s2[0]; if (!e.xi.includes(e.vc) || e.vc === e.cap) e.vc = s2.find(x => x !== e.cap); return true; }
   }
   e.xi = keep; toast("Couldn't fit an XI around your picks"); return false;
 }
@@ -2499,6 +2527,7 @@ document.addEventListener("click", ev => {
     case "mdSubmit": { const no = +v, e = mdEntry(no), cost = e.ss.length * MDSS; if (S.wallet < cost) { toast(`You need Rs ${cost} in your wallet for super subs`); break; } if (cost) { S.wallet -= cost; txAdd(`Super subs, match ${no}`, -cost); } e.sub = true; ui.md.ss = null; save(); toast("XI submitted. Locked until the toss."); render(); break; }
     case "toss": { const no = nextNo(); if (!no) break; mdApplyToss(no); const e = S.md[no]; toast(`Toss made in match ${no}. Line-ups are out.${e && e.swaps && e.swaps.length ? ` ${e.swaps.length} super sub${e.swaps.length > 1 ? "s" : ""} came on.` : ""}`); render(); break; }
     case "mdOut": ui.md.out = v; if (sheetOpen()) closeSheet(); render(); { const l = $(".side .lst"); if (l && innerWidth < 1000) l.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
+    case "mqUnlock": { if (mdLocked()) break; const no = +ui.view.slice(3), e = mdEntry(no); if (S.wallet < MQX) { toast(`You need Rs ${MQX} in your wallet`); break; } e.mqx = (e.mqx || 0) + 1; S.wallet -= MQX; txAdd(`Extra marquee slot, match ${no}`, -MQX); const why = mdCanAdd(no, v); if (!why) { e.xi.push(v); } save(); if (sheetOpen()) closeSheet(); toast(why ? `Marquee slot unlocked for Rs ${MQX}` : `${P[v].name} unlocked and added for Rs ${MQX}`); render(); { const b = document.querySelector(`[data-a=mdrm][data-v="${v}"]`); b && b.focus(); } break; }
     case "mdOutCancel": ui.md.out = null; render(); break;
     case "mdIn": { const no = +ui.view.slice(3), e = S.md[no], out = ui.md.out; if (!out || mdSwapWhy(no, out, v)) break; e.xi[e.xi.indexOf(out)] = v; if (e.cap === out) e.cap = v; if (e.vc === out) e.vc = v; S.wallet -= MDSWAP; txAdd(`Match ${no} swap: ${P[v].name} on for ${P[out].name}`, -MDSWAP); (e.swaps = e.swaps || []).push([out, v, "paid"]); ui.md.out = null; save(); toast(`${P[v].name} is on. Rs ${MDSWAP} from your wallet.`); render(); break; }
     case "chPick": { if (S.tossed === nextNo()) { toast("Picks locked at the toss."); break; } const [k, id] = v.split(":"), c = chState(nextNo()), a = c[k]; const i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else if (a.length < 3) a.push(id); save(); render(); { const b = document.querySelector(`[data-a=chPick][data-v="${v}"]`); b && b.focus(); } break; }
@@ -2549,7 +2578,7 @@ document.addEventListener("click", ev => {
     case "mdf": ui.mdf = v; render(); break;
     case "mdside": ui.md.side = v; render(); break;
     case "mdrole": ui.md.role = v; render(); break;
-    case "mdadd": { if (mdLocked()) break; const no = +ui.view.slice(3), why = mdCanAdd(no, v); if (why) { toast(why); break; } const e = S.md[no]; e.xi.push(v); if (!e.cap) e.cap = v; else if (!e.vc) e.vc = v; if (sheetOpen()) closeSheet(); after(); break; }
+    case "mdadd": { if (mdLocked()) break; const no = +ui.view.slice(3), why = mdCanAdd(no, v); if (why) { toast(why === "MQLOCK" ? `Marquee limit reached. Unlock another for Rs ${MQX}.` : why); break; } const e = S.md[no]; e.xi.push(v); if (!e.cap) e.cap = v; else if (!e.vc) e.vc = v; if (sheetOpen()) closeSheet(); after(); break; }
     case "mdrm": { if (mdLocked()) break; const no = +ui.view.slice(3), e = S.md[no]; e.xi = e.xi.filter(x => x !== v); if (e.cap === v) e.cap = null; if (e.vc === v) e.vc = null; if (sheetOpen()) closeSheet(); after(); break; }
     case "mdcap": { const e = S.md[+ui.view.slice(3)]; if (e.vc === v) e.vc = e.cap; e.cap = v; after(); break; }
     case "mdvc": { const e = S.md[+ui.view.slice(3)]; if (e.cap === v) e.cap = e.vc; e.vc = v; after(); break; }
