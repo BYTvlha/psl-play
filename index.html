@@ -1194,6 +1194,12 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 .glance small{display:block;color:var(--mute);font-size:12px}.glance b{font-family:Garp,sans-serif;font-weight:700;font-size:20px}
 @media (max-width:480px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sheet .lrow img.tl,.sheet .lrow .lg{width:36px;height:30px;object-fit:contain}
+/* v7: free challenges */
+.chtop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.chtop h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;margin:6px 0 2px}.chtop p{margin:0}
+.freel{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:16px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line)}
+.freel .chip{justify-self:start}.freel b{grid-column:1;font-size:17px}.freel small{grid-column:1;color:var(--mute);font-size:13.5px}.freel .go{grid-column:2;grid-row:1/4;align-self:center;width:40px;height:40px;border-radius:50%;background:#E3FF00;color:#083645;display:grid;place-items:center}
+.lbt th,.lbt td{padding:10px 14px}.lbt tr.me{background:rgba(227,255,0,.22)}
 
 </style>
 </head>
@@ -1859,22 +1865,49 @@ function xpExtra() {
   return x;
 }
 
-/* ----- Challenges ----- */
+/* ----- Challenges: free games, separate from match day, with their own leaderboards ----- */
+function sampleCh(sm, no) {
+  const f = FX[no - 1], rnd = PSL.rng(seedOf(sm.id + ":ch:" + no));
+  const pick3 = arr => { const out = [], pool = [...arr]; while (out.length < 3 && pool.length) { const tot = sum(pool.map(p => (p.price - 4) ** 2)); let r = rnd() * tot, i = 0; for (; i < pool.length - 1; i++) { r -= (pool[i].price - 4) ** 2; if (r <= 0) break; } out.push(pool.splice(i, 1)[0].id); } return out; };
+  return { bat: pick3(sideIds(f, ["BAT", "WK"])), bowl: pick3(sideIds(f, ["BOWL", "AR"])) };
+}
+function chBoard(kind, span) {
+  const nos = span === "last" ? (S.played ? [S.played] : []) : Array.from({ length: S.played }, (_, i) => i + 1);
+  const val = (ids, no) => { const pf = PSL.sim(no).perf; return sum(ids.map(id => pf[id] ? (kind === "bat" ? pf[id].r : pf[id].w) : 0)); };
+  const rows = PSL.SAMPLES.map(sm => { let t = 0, n = 0; nos.forEach(no => { t += val(sampleCh(sm, no)[kind], no); n++; }); return { id: sm.id, name: sm.name, team: sm.team, t, n }; });
+  let mt = 0, mn = 0; nos.forEach(no => { const c = (S.ch || {})[no]; if (c && c[kind].length === 3) { mt += val(c[kind], no); mn++; } });
+  if (mn) rows.push({ id: "me", name: S.profile.name || "You", team: S.profile.team || "Your picks", t: mt, n: mn });
+  rows.sort((x, y) => y.t - x.t || x.name.localeCompare(y.name)); rows.forEach((r, i) => r.rank = i && rows[i - 1].t === r.t ? rows[i - 1].rank : i + 1);
+  return rows;
+}
 function vChallenges() {
-  const f = openMatch();
-  if (!f) return banner("Challenges", "Three quick games for every match.", ["QG"]) + `<section class="band" style="padding-top:16px"><div class="wrap"><div class="empty">The season is over. Every challenge has been played.</div></div></section>`;
-  const no = f.no, c = chState(no), last = S.played ? chResult(S.played) : null;
+  const tab = ui.cht || "play", span = ui.chs || "season", f = openMatch();
+  const tabs = [["play", "Play"], ["bat", "Batter leaderboard"], ["bowl", "Bowler leaderboard"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-a="chTab" data-v="${k}">${l}</button>`).join("");
+  const head = banner("Challenges", "Free games for every match, with their own leaderboards. Separate from the match day game.", ["QG"], tabs);
+  if (tab !== "play") {
+    const rows = chBoard(tab, span), me = rows.find(r => r.id === "me"), unit = tab === "bat" ? "runs" : "wickets";
+    const seg = `<div class="seg">${[["season", "Season"], ["last", "Last match"]].map(([k, l]) => `<button class="${span === k ? "on" : ""}" data-a="chSpan" data-v="${k}">${l}</button>`).join("")}</div>`;
+    return head + `<section class="band" style="padding-top:16px"><div class="wrap">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><p class="mute" style="margin:0">${tab === "bat" ? "Total runs made by each player's 3 batters." : "Total wickets taken by each player's 3 bowlers."} ${span === "last" && S.played ? `Match ${S.played}.` : ""}</p>${seg}</div>
+      ${S.played ? `${me ? `<div class="note good" style="margin-bottom:12px">You're <b>${me.rank}${["th", "st", "nd", "rd"][(me.rank % 100 > 10 && me.rank % 100 < 14) ? 0 : Math.min(me.rank % 10, 4) % 4] || "th"}</b> of ${rows.length} with ${me.t} ${unit}.</div>` : `<div class="note" style="margin-bottom:12px">You're not on this board yet. Pick 3 ${tab === "bat" ? "batters" : "bowlers"} for the next match on the Play tab.</div>`}
+      <div class="card" style="padding:0;overflow:hidden"><table class="ft lbt"><thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="r">Matches</th><th scope="col" class="r">${tab === "bat" ? "Runs" : "Wickets"}</th></tr></thead><tbody>${rows.slice(0, 50).map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td>${r.rank}</td><td><b>${esc(r.team)}</b><small style="display:block;color:var(--mute)">${esc(r.name)}</small></td><td class="r">${r.n}</td><td class="r g" style="font-size:22px">${r.t}</td></tr>`).join("")}</tbody></table></div>`
+      : `<div class="empty">No matches played yet. The leaderboard starts after match 1.</div>`}
+    </div></section>`;
+  }
+  if (!f) return head + `<section class="band" style="padding-top:16px"><div class="wrap"><div class="empty">The season is over. Every challenge has been played.</div></div></section>`;
+  const no = f.no, c = chState(no), last = S.played ? chResult(S.played) : null, locked = S.tossed === no;
   const card = (k, icon, title, rule, xpTxt, done, body) => `<article class="chc${done ? " done" : ""}"><div class="chh"><span class="chi">${icon}</span><div><h3>${title}</h3><p>${rule}</p></div><span class="chip lime">${xpTxt}</span></div>${body}</article>`;
-  const pickRows = (ids, key, max) => `<div class="chp">${ids.map(p => { const on = c[key].includes(p.id); return `<button class="${on ? "on" : ""}" data-a="chPick" data-v="${key}:${p.id}" aria-pressed="${on}" ${!on && c[key].length >= max ? "disabled" : ""}>${kit(p.t)}<span><b>${esc(shortName(p))}</b><small>${tn(p.t)} · ${RN[p.role]}</small></span>${on ? `<i aria-hidden="true">✓</i>` : ""}</button>`; }).join("")}</div>`;
+  const pickRows = (ids, key, max) => `<div class="chp">${ids.map(p => { const on = c[key].includes(p.id); return `<button class="${on ? "on" : ""}" data-a="chPick" data-v="${key}:${p.id}" aria-pressed="${on}" ${locked || (!on && c[key].length >= max) ? "disabled" : ""}>${kit(p.t)}<span><b>${esc(shortName(p))}</b><small>${tn(p.t)} · ${RN[p.role]}</small></span>${on ? `<i aria-hidden="true">✓</i>` : ""}</button>`; }).join("")}</div>`;
   const ICB = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9m2-2l4-4m-2 6l-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="18" r="2.4" fill="currentColor"/></svg>`;
   const ICW = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6c2 3 2 9 0 12M16 6c-2 3-2 9 0 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
   const ICC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4m0-5a1.5 1.5 0 0 1 3 0v5m0-4a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6 7-2.6 0-4.3-1.4-5.4-3.4L3 14.5a1.5 1.5 0 0 1 2.4-1.7L7 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  return banner("Challenges", `${tn(f.h)} v ${tn(f.a)} · ${esc(f.date)}, ${PSL.time(f.ts)}. Picks lock at the toss.`, [f.h, f.a]) + `<section class="band" style="padding-top:16px"><div class="wrap">
+  return head + `<section class="band" style="padding-top:16px"><div class="wrap">
+  <div class="chtop"><div><span class="chip lime">Free to play</span><h2>${tn(f.h)} v ${tn(f.a)}</h2><p class="mute">Match ${no} · ${esc(f.date)}, ${PSL.time(f.ts)} PKT · ${locked ? "<b>Picks locked at the toss</b>" : "picks lock at the toss"}</p></div><div class="row"><button class="btn sm" data-a="chTab" data-v="bat">Batter leaderboard</button><button class="btn sm" data-a="chTab" data-v="bowl">Bowler leaderboard</button></div></div>
   ${last && (S.ch || {})[S.played] ? `<div class="note good" style="margin-bottom:14px">Last match: your batters made ${last.runs} runs, your bowlers took ${last.wk} wickets and there were ${last.catches} catches. You earned <b>${last.total} XP</b>.</div>` : ""}
   <div class="chgrid">
-  ${card("bat", ICB, "Batter challenge", "Pick 3 batters or keepers. 1 XP for every 2 runs they make.", "Up to 100 XP", c.bat.length === 3, `<div class="chm"><b>${c.bat.length}/3 picked</b></div>${pickRows(sideIds(f, ["BAT", "WK"]), "bat", 3)}`)}
-  ${card("bowl", ICW, "Bowler challenge", "Pick 3 bowlers or all-rounders. 20 XP for every wicket.", "20 XP a wicket", c.bowl.length === 3, `<div class="chm"><b>${c.bowl.length}/3 picked</b></div>${pickRows(sideIds(f, ["BOWL", "AR"]), "bowl", 3)}`)}
-  ${card("catch", ICC, "Catches challenge", "How many catches will be taken in the match?", "40 XP", !!c.catch, `<div class="chband" role="radiogroup" aria-label="Catches in the match">${["0-3", "4-6", "7+"].map(b => `<button role="radio" aria-checked="${c.catch === b}" class="${c.catch === b ? "on" : ""}" data-a="chCatch" data-v="${b}">${b}<small>catches</small></button>`).join("")}</div>`)}
+  ${card("bat", ICB, "Batter challenge", "Pick 3 batters or keepers. They go on the batter leaderboard by runs, and earn 1 XP for every 2 runs.", "Leaderboard", c.bat.length === 3, `<div class="chm"><b>${c.bat.length}/3 picked</b></div>${pickRows(sideIds(f, ["BAT", "WK"]), "bat", 3)}`)}
+  ${card("bowl", ICW, "Bowler challenge", "Pick 3 bowlers or all-rounders. They go on the bowler leaderboard by wickets, and earn 20 XP a wicket.", "Leaderboard", c.bowl.length === 3, `<div class="chm"><b>${c.bowl.length}/3 picked</b></div>${pickRows(sideIds(f, ["BOWL", "AR"]), "bowl", 3)}`)}
+  ${card("catch", ICC, "Catches challenge", "How many catches will be taken in the match?", "40 XP", !!c.catch, `<div class="chband" role="radiogroup" aria-label="Catches in the match">${["0-3", "4-6", "7+"].map(b => `<button role="radio" aria-checked="${c.catch === b}" class="${c.catch === b ? "on" : ""}" data-a="chCatch" data-v="${b}" ${locked ? "disabled" : ""}>${b}<small>catches</small></button>`).join("")}</div>`)}
   </div></div></section>`;
 }
 
@@ -1996,9 +2029,10 @@ function openTopup(amt = 1000) {
 }
 
 /* ----- Home shortcuts ----- */
-const FEATS = [["challenges", "Challenges", "Batter, bowler and catches picks", "bat"], ["trivia", "Daily trivia", "Five questions, build a streak", "triv"], ["rewards", "Rewards", "Badges, cards and vouchers", "rw"], ["intel", "Player intelligence", "Form, matchups, fixtures", "intel"], ["wallet", "Wallet", "Your game balance", "wal"]];
+const FEATS = [["challenges", "Challenges", "Free batter and bowler games with leaderboards", "bat"], ["trivia", "Daily trivia", "Five questions, build a streak", "triv"], ["rewards", "Rewards", "Badges, cards and vouchers", "rw"], ["intel", "Player intelligence", "Form, matchups, fixtures", "intel"], ["wallet", "Wallet", "Your game balance", "wal"]];
 const FICO = { bat: "M4 20l9-9m2-2l4-4m-2 6l-6-6", triv: "M9 9a3 3 0 1 1 4 2.8c-.8.3-1 1-1 1.7V15M12 18v.5", rw: "M8 4h8v4a4 4 0 0 1-8 0zM12 12v4M8 20h8M6 5H4v2a3 3 0 0 0 3 3M18 5h2v2a3 3 0 0 1-3 3", intel: "M4 19V9M10 19V5M16 19v-7M22 19H2", wal: "M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1zM4 7l11-3v3M16 13.5h1" };
 const fico = (k, s = 22) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="${FICO[k]}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const FREEFEAT = 1;
 const featStrip = () => `<div class="fstrip">${FEATS.map(([k, l, d, i]) => `<a class="ftile" href="#${k}"><span class="fi">${fico(i, 24)}</span><b>${l}</b><small>${d}</small></a>`).join("")}</div>`;
 
 /* ---------- my team ---------- */
@@ -2197,7 +2231,7 @@ function vMD(no) {
     return head + `<section class="band" style="padding-top:16px"><div class="wrap">
     <div class="tgrid"><div class="card" style="padding:16px">${mine == null ? `<div class="empty">You didn't submit an XI for this match.</div>` : `<div class="kv" style="margin-bottom:12px"><div><small>Your points</small><span class="g">${fmt(mine)}</span></div><div><small>Rank</small><span class="g">${rank} of ${others.length + 1}</span></div><div><small>Best</small><span class="g">${fmt(Math.max(others[0], mine))}</span></div></div>
       <table class="ft"><tbody>${e.xi.map(id => { const x = m.perf[id], mul = id === e.cap ? 2 : id === e.vc ? 1.5 : 1; return `<tr data-a="player" data-v="${id}"><td><div class="pc">${kit(P[id].t)}<span><b>${esc(P[id].name)}${mul > 1 ? ` (${mul}x)` : ""}</b><small>${x ? `${x.bat ? x.r + " (" + x.b + ")" : "DNB"}${x.o ? ` · ${x.w}/${x.rc}` : ""}` : "Not in the XI"}</small></span></div></td><td class="r g" style="font-size:22px">${fmt((x ? x.pts : 0) * mul)}</td></tr>`; }).join("")}</tbody></table>${(e.swaps || []).length ? `<p class="mute" style="font-size:14px;margin:10px 0 0">${e.swaps.map(([o, i2, k]) => `${esc(P[i2].name)} came on for ${esc(P[o].name)}${k === "ss" ? " (super sub)" : ` (Rs ${MDSWAP} swap)`}`).join(". ")}.</p>` : ""}`}</div>
-    <div class="side"><div class="card" style="padding:16px"><h3 style="margin-bottom:8px">Challenges</h3><p style="margin:0 0 6px">Top run scorer: <b>${esc(P[m.topBat].name)}</b> (${m.perf[m.topBat].r}). ${e.bat ? (e.bat === m.topBat ? "You got it, +50 XP." : `You picked ${esc(P[e.bat].name)}.`) : "No pick."}</p><p style="margin:0">Best bowler: <b>${esc(P[m.topBowl].name)}</b> (${m.perf[m.topBowl].w}/${m.perf[m.topBowl].rc}). ${e.bowl ? (e.bowl === m.topBowl ? "You got it, +50 XP." : `You picked ${esc(P[e.bowl].name)}.`) : "No pick."}</p><div class="row" style="margin-top:12px"><button class="btn sm" data-a="score" data-v="${no}">Full scorecard</button></div></div></div></div></div></section>`;
+    <div class="side"><div class="card" style="padding:16px"><div class="row"><button class="btn sm" data-a="score" data-v="${no}">Full scorecard</button></div></div>${freeLink(no)}</div></div></div></section>`;
   }
   const ph = mdPhase(no); mdEntry(no);
   const side = ui.md.side, role = ui.md.role, editing = ph === "open" && !e.sub, swapping = ph === "toss" && e.sub && ui.md.out;
@@ -2223,9 +2257,7 @@ function vMD(no) {
     <div class="row" style="margin-bottom:6px"><h3 class="sp">${ui.md.ss != null && editing ? `Pick super sub ${ui.md.ss + 1}` : swapping ? `Bring on for ${esc(P[ui.md.out].name)}` : "Players"}</h3>${ui.md.ss != null && editing ? `<button class="btn sm" data-a="sscancel">Cancel</button>` : ""}</div>
     <div class="row" style="margin-bottom:6px"><div class="seg">${[["", "Both"], [f.h, tn(f.h)], [f.a, tn(f.a)]].map(([k, l]) => `<button class="${side === k ? "on" : ""}" data-a="mdside" data-v="${k}">${l}</button>`).join("")}</div><div class="seg">${[["", "All"], ...ROLES.map(r => [r, r === "BOWL" ? "BWL" : r])].map(([k, l]) => `<button class="${role === k ? "on" : ""}" data-a="mdrole" data-v="${k}">${l}</button>`).join("")}</div></div>
     <div class="lst">${list.map(p => { const [why, btn] = rowBtn(p); return `<div class="lrow${e.xi.includes(p.id) ? " mine" : ""}">${kit(p.t)}<button class="nm" data-a="player" data-v="${p.id}" style="background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit">${esc(p.name)}${PSL.isMarquee(p) ? ' <span class="chip lime">M</span>' : ""}${e.ss.includes(p.id) ? ' <span class="chip az">SS</span>' : ""}${L ? (L.has(p.id) ? ' <span class="chip lime">Playing</span>' : "") : ""}<small>${tn(p.t)} · ${RN[p.role]}${why ? " · " + why : ""}</small></button><span class="pr">Rs ${fmt(p.price)}m</span>${btn}</div>`; }).join("")}</div></div>
-  <div class="card" style="padding:16px"><h3 style="margin-bottom:8px">Challenges <span class="mute" style="font-family:Inter;font-size:14px">50 XP each</span></h3>
-    <div class="fld"><label for="mdbat">Top run scorer</label><select class="inp" id="mdbat" data-no="${no}" ${editing ? "" : "disabled"}><option value="">Pick a batter</option>${pool.filter(p => p.avail && p.role !== "BOWL").sort((a, b) => b.price - a.price).map(p => `<option value="${p.id}" ${e.bat === p.id ? "selected" : ""}>${esc(p.name)} (${tn(p.t)})</option>`).join("")}</select></div>
-    <div class="fld" style="margin-top:10px"><label for="mdbowl">Best bowler</label><select class="inp" id="mdbowl" data-no="${no}" ${editing ? "" : "disabled"}><option value="">Pick a bowler</option>${pool.filter(p => p.avail && (p.role === "BOWL" || p.role === "AR")).sort((a, b) => b.price - a.price).map(p => `<option value="${p.id}" ${e.bowl === p.id ? "selected" : ""}>${esc(p.name)} (${tn(p.t)})</option>`).join("")}</select></div></div></div></div></div></section>`;
+  ${freeLink(no)}</div></div></div></section>`;
 }
 function mdLocked() { const no = +ui.view.slice(3); if (!no) return false; const e = mdEntry(no); if (e.sub || mdPhase(no) !== "open") { toast(e.sub ? "Your XI is submitted. It's locked until the toss." : "This match has locked."); return true; } return false; }
 function mdSwapWhy(no, out, id) {
@@ -2277,6 +2309,9 @@ function mdSubmitBar(no, e, ph) {
   if (ph === "toss") return e.sub ? `<div class="note toss"><b>Toss made, line-ups are out.</b> ${(e.swaps || []).length ? `${e.swaps.length} super sub${e.swaps.length > 1 ? "s" : ""} came on. ` : ""}Until the first ball you can sub out any of your XI for Rs ${MDSWAP} each from your wallet. Tap a player, then Sub out.${ui.md.out ? ` <b>Now pick who comes on for ${esc(P[ui.md.out].name)}.</b> <button class="lnk2" data-a="mdOutCancel">Cancel</button>` : ""}</div>` : `<div class="note bad">You didn't submit an XI before the toss, so you're not in this match.</div>`;
   if (e.sub) return `<div class="savebar saved"><div><b>XI submitted</b><small>Locked until the toss, when the line-ups come out.${e.ss.length ? ` Rs ${cost} paid for ${e.ss.length} super sub${e.ss.length > 1 ? "s" : ""}.` : ""}</small></div><span class="chip lime">${ico("check", 16)} Submitted</span></div>`;
   return `<div class="savebar"><div><b>${probs.length ? probs.map(esc).join(". ") : "Ready to submit"}</b><small>Once submitted, your XI is locked until the toss.${cost ? ` Super subs: Rs ${cost} from your wallet.` : ""}</small></div><button class="btn pri" data-a="mdSubmit" data-v="${no}" ${probs.length || !e.cap || !e.vc ? "disabled" : ""}>Submit XI${cost ? ` · Rs ${cost}` : ""}</button></div>`;
+}
+function freeLink(no) {
+  return `<a class="card freel" href="#challenges"><span class="chip lime">Free</span><b>Batter, bowler and catches challenges</b><small>Free games with their own leaderboards, separate from the match day game. ${no > S.played ? "Picks for this match lock at the toss." : "See how the picks went."}</small><span class="go">${ico("arrow", 18)}</span></a>`;
 }
 function mdAuto(no) {
   const f = FX[no - 1], e = S.md[no], keep = [...e.xi], rnd = PSL.rng(Date.now() % 1e9);
@@ -2466,11 +2501,13 @@ document.addEventListener("click", ev => {
     case "mdOut": ui.md.out = v; if (sheetOpen()) closeSheet(); render(); { const l = $(".side .lst"); if (l && innerWidth < 1000) l.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
     case "mdOutCancel": ui.md.out = null; render(); break;
     case "mdIn": { const no = +ui.view.slice(3), e = S.md[no], out = ui.md.out; if (!out || mdSwapWhy(no, out, v)) break; e.xi[e.xi.indexOf(out)] = v; if (e.cap === out) e.cap = v; if (e.vc === out) e.vc = v; S.wallet -= MDSWAP; txAdd(`Match ${no} swap: ${P[v].name} on for ${P[out].name}`, -MDSWAP); (e.swaps = e.swaps || []).push([out, v, "paid"]); ui.md.out = null; save(); toast(`${P[v].name} is on. Rs ${MDSWAP} from your wallet.`); render(); break; }
-    case "chPick": { const [k, id] = v.split(":"), c = chState(nextNo()), a = c[k]; const i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else if (a.length < 3) a.push(id); save(); render(); { const b = document.querySelector(`[data-a=chPick][data-v="${v}"]`); b && b.focus(); } break; }
-    case "chCatch": chState(nextNo()).catch = v; save(); toast("Catches pick saved"); render(); break;
+    case "chPick": { if (S.tossed === nextNo()) { toast("Picks locked at the toss."); break; } const [k, id] = v.split(":"), c = chState(nextNo()), a = c[k]; const i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else if (a.length < 3) a.push(id); save(); render(); { const b = document.querySelector(`[data-a=chPick][data-v="${v}"]`); b && b.focus(); } break; }
+    case "chCatch": if (S.tossed === nextNo()) { toast("Picks locked at the toss."); break; } chState(nextNo()).catch = v; save(); toast("Catches pick saved"); render(); break;
     case "tvAns": tvAnswer(v); break;
     case "tvNext": { const d = trivDay(); if (d.i >= 4) d.done = true; else d.i++; save(); render(); break; }
     case "rw": ui.rw = v; render(); break;
+    case "chTab": ui.cht = v; render(); break;
+    case "chSpan": ui.chs = v; render(); break;
     case "badge": { const b = badgesList().find(x => x[0] === v); if (b) toast(`${b[1]}: ${b[3] ? "earned" : b[2]}`); break; }
     case "redeem": toast(`Demo code: PSLPLAY-${(1000 + (+v) * 731) % 9000 + 1000}. Not a real voucher.`); break;
     case "intelSel": ui.intelId = v; render(); { const d = $(".idet"); if (d && innerWidth < 980) d.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
