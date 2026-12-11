@@ -1145,6 +1145,55 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 .tones>div:nth-child(3) small{opacity:1}
 @media (max-width:700px){.pl .nm{font-size:12px;letter-spacing:-.035em}.pl .sb{font-size:12px;letter-spacing:-.03em}}
 .demo{font-size:12px}
+/* ===== v7: match day pitch, super subs, submit, toss, player card ===== */
+.chip.az{background:#4DD8FF;color:#083645}
+.mdmain .ground.mdg{padding:13% 4% 11%;min-height:auto}
+@media (max-width:700px){.mdmain .ground.mdg{min-height:520px;padding:56px 0 48px}}
+.pl.st-in .sb{background:#E3FF00;color:#083645}
+.pl.st-out .sb{background:#D6453D;color:#fff}
+.pl.st-out .shirt img{filter:grayscale(.85) drop-shadow(0 8px 8px rgba(0,0,0,.3));opacity:.6}
+.ssbar{margin-top:14px;border-radius:22px;padding:14px;background:linear-gradient(90deg,rgba(227,255,0,.28),rgba(77,216,255,.22));border:1.5px solid rgba(8,54,69,.14)}
+:root[data-theme=dark] .ssbar{background:linear-gradient(90deg,rgba(227,255,0,.14),rgba(77,216,255,.12));border-color:rgba(248,244,237,.14)}
+.ssh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.ssh b{font-family:Garp,sans-serif;font-weight:700;font-size:22px;display:block}.ssh small{color:var(--mute);font-size:13.5px;line-height:1.4;display:block}
+.ssi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#083645;color:#E3FF00;flex:none}.ssi svg{width:18px;height:18px}.ssi.big{width:44px;height:44px}.ssi.big svg{width:24px;height:24px}
+.sss{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.sss{grid-template-columns:1fr}}
+.ssl{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 10px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font:inherit;text-align:left;position:relative}
+.ssl .ssn{font-family:Garp,sans-serif;font-weight:700;font-size:13px;background:#E3FF00;color:#083645;border-radius:8px;padding:3px 6px;flex:none}
+.ssl .nm{flex:1;min-width:0;display:flex;flex-direction:column}.ssl .nm small{color:var(--mute);font-size:12.5px}.ssl img{width:36px;height:auto}
+.ssl.add{cursor:pointer;border-style:dashed;border-color:#057BC1;background:transparent}
+.ssl.add:hover{background:rgba(77,216,255,.12)}
+.ssl.add.pick{border-style:solid;box-shadow:0 0 0 3px #E3FF00;background:rgba(227,255,0,.15)}
+.ssl.add .ssi{animation:sspulse 2.4s ease-in-out infinite}
+@keyframes sspulse{0%,100%{box-shadow:0 0 0 0 rgba(227,255,0,.0)}50%{box-shadow:0 0 0 6px rgba(227,255,0,.45)}}
+@media (prefers-reduced-motion:reduce){.ssl.add .ssi{animation:none}}
+.ssl.used{border-color:#E3FF00;box-shadow:0 0 0 2px rgba(227,255,0,.5)}
+.ssl.empty{opacity:.6}
+.lnk3{background:none;border:0;padding:0;font:inherit;font-weight:500;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(8,54,69,.3)}
+.savebar{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 12px 12px 16px;border-radius:20px;background:var(--surf);border:1.5px solid var(--line)}
+.savebar b{display:block;font-size:15.5px}.savebar small{color:var(--mute);font-size:13px}.savebar>div{flex:1;min-width:200px}
+.savebar.saved{background:rgba(227,255,0,.2);border-color:rgba(8,54,69,.14)}
+:root[data-theme=dark] .savebar.saved{background:rgba(227,255,0,.1)}
+.savebar .btn svg{vertical-align:-3px}
+.note.toss{margin-top:14px;background:rgba(77,216,255,.18);border-color:#4DD8FF}
+.addb.ss{width:auto;padding:0 10px;font-weight:700;font-size:13px;background:#E3FF00;color:#083645;border-color:#E3FF00}
+.addb.in{background:#083645;color:#E3FF00;border-color:#083645}.addb.in svg{width:18px;height:18px}
+.addb[disabled]{opacity:.4}
+.lrow.mine{background:rgba(227,255,0,.14);border-radius:12px}
+.btn.ssb svg{vertical-align:-4px;margin-right:4px}
+/* player card */
+.pcx{display:grid;place-items:center}
+.pcx .p11{max-width:330px;width:100%}
+.gcard{position:relative;width:100%;max-width:340px;aspect-ratio:600/850;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#E3FF00 0%,#98F87A 30%,#4DD8FF 62%,#057BC1 100%);color:#083645;box-shadow:0 0 0 4px #083645 inset,0 16px 30px rgba(3,30,40,.25);display:flex;flex-direction:column}
+.gtop{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 0}.gtop .chip{background:#083645;color:#E3FF00}.gtop img{width:44px;height:38px;object-fit:contain}
+.gimg{flex:1;display:grid;place-items:end center;min-height:0}.gimg img{width:82%;height:auto;max-height:100%;object-fit:contain;object-position:bottom}
+.gname{background:#083645;color:#F8F4ED;padding:14px 18px 18px}.gname small{color:#E3FF00;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:12px}.gname h2{font-size:30px;font-weight:700;color:#F8F4ED;margin:2px 0 8px}
+.gname .chip{background:rgba(248,244,237,.12);color:#F8F4ED}.gname .chip.lime{background:#E3FF00;color:#083645}.gname .chip.az{background:#4DD8FF;color:#083645}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.glance>div{background:var(--surf);border-radius:14px;padding:10px 12px}
+.glance small{display:block;color:var(--mute);font-size:12px}.glance b{font-family:Garp,sans-serif;font-weight:700;font-size:20px}
+@media (max-width:480px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sheet .lrow img.tl,.sheet .lrow .lg{width:36px;height:30px;object-fit:contain}
 
 </style>
 </head>
@@ -1587,7 +1636,7 @@ function advance(n = 1) {
     const no = nextNo(); if (!no) break;
     const f = FX[no - 1];
     if (no === RS[f.round - 1]) lockRound(f.round);
-    S.played = no; last = PSL.sim(no);
+    mdApplyToss(no); S.played = no; last = PSL.sim(no); ui.md.out = null;
   }
   save(); return last;
 }
@@ -1708,7 +1757,7 @@ function vHome() {
   ${comp("More ways to play", featStrip())}
   ${lastSc ? scoreCard(lastR, lastSc) : ""}
   ${comp("Match day", `<div class="car" id="car">${up.map(mcard).join("")}${done.map(mcard).join("")}</div>`, `<button class="ibtn" data-a="car" data-v="-1" aria-label="Previous matches">${ico("left")}</button><button class="ibtn" data-a="car" data-v="1" aria-label="Next matches">${ico("arrow")}</button>`, "Pick eleven from the two teams playing. Locks at the toss.")}
-  ${comp("PSL 11 cards", cardStrip(), `<a class="btn sm" href="#stats" data-a="stab" data-v="cards">All cards</a>`, "Real numbers from the 2026 season. Tap a card to open the player.")}
+  ${comp("PSL 11 cards", cardStrip(), "", "Real numbers from the 2026 season. Tap a card to open the player.")}
   ${comp("Free contests", `<div class="two">${contestCards()}</div>`)}
   ${comp(`Round ${Math.min(cr, NR)}`, `<div class="two" style="align-items:start"><div class="fxl">${PSL.roundFx(Math.min(cr, NR)).map(fxRow).join("")}</div>${clockCard()}</div>`, `<a class="btn sm" href="#fixtures">All fixtures</a>`)}
   ${comp("Stats centre", `<div class="ll">${leaderList("Most picked", PL.map(p => [p.id, selPct()[p.id]]), v => v + "%", "Sample")}${leaderList("Most runs", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[1]]), v => v, "PSL 10")}${leaderList("Most wickets", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[2]]), v => v, "PSL 10")}${leaderList("Most sixes", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[3]]), v => v, "PSL 10")}</div>`, `<a class="btn sm" href="#stats">All stats</a>`)}
@@ -1754,9 +1803,9 @@ function fxRow(f) {
 }
 function clockCard() {
   const n = nextNo(), f = n ? FX[n - 1] : null, r = n ? fxRound(n) : NR, rEnd = n ? Math.max(...PSL.roundFx(r).map(x => x.no)) : NM;
-  return `<div class="clock grain"><div><span class="k">Season clock · simulated on this device</span><h3>${f ? `${tn(f.h)} v ${tn(f.a)}` : "Season complete"}</h3><p>${f ? `Match ${n}, round ${r}. ${PSL.when(f.ts)} PKT. ${n === RS[r - 1] ? "Playing it locks round " + r + "." : ""}` : "All 40 league matches have been played."} Results are simulated, not the real PSL 11 results.</p>
+  return `<div class="clock grain"><div><span class="k">Season clock · simulated on this device</span><h3>${f ? `${tn(f.h)} v ${tn(f.a)}` : "Season complete"}</h3><p>${f ? `Match ${n}, round ${r}. ${PSL.when(f.ts)} PKT. ${n === RS[r - 1] ? "Playing it locks round " + r + "." : ""} ${S.tossed === n ? "Toss made: line-ups are out. Match day swaps cost Rs 100 until the first ball." : ""}` : "All 40 league matches have been played."} Results are simulated, not the real PSL 11 results.</p>
     <div class="prog"><i style="width:${S.played / NM * 100}%"></i></div><p style="margin:0;font-size:13px">${S.played} of ${NM} matches</p></div>
-    <div class="btns">${f ? `<button class="btn pri" data-a="adv" data-v="1">Play the next match</button><button class="btn ghost" data-a="adv" data-v="${rEnd - S.played}">Finish round ${r}</button>` : ""}<button class="btn ghost" data-a="resetSeason">Start the season again</button></div></div>`;
+    <div class="btns">${f ? `${S.tossed === n ? "" : `<button class="btn pri" data-a="toss">Make the toss</button>`}<button class="btn ${S.tossed === n ? "pri" : "ghost"}" data-a="adv" data-v="1">${S.tossed === n ? "Bowl the first ball" : "Play the next match"}</button><button class="btn ghost" data-a="adv" data-v="${rEnd - S.played}">Finish round ${r}</button>` : ""}<button class="btn ghost" data-a="resetSeason">Start the season again</button></div></div>`;
 }
 function leaderList(title, pairs, f, sub) {
   const top = pairs.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
@@ -1980,7 +2029,7 @@ function tile(id, opts = {}) {
   const p = P[id], sel = ui.swap && ui.swap !== id && opts.swappable ? " sel" : "";
   const g = opts.r ? PSL.teamFx(p.t, opts.r).length : 1;
   const star = formSum(id) >= 60, val = opts.pts != null || opts.sub !== undefined ? opts.sub : tileVal(id, opts);
-  return `<button class="pl${sel}${ui.swap === id ? " sel" : ""}" data-a="${opts.act || "pl"}" data-v="${id}" aria-label="${esc(p.name)}, ${esc(TEAMS[p.t].short)}, ${esc(String(val ?? ""))}${opts.cap ? ", captain" : opts.vc ? ", vice-captain" : ""}"><span class="badges">${opts.cap ? `<span class="cap">C</span>` : opts.vc ? `<span class="cap v">V</span>` : ""}${formBadge(id)}${p.em ? `<span class="em" title="Emerging player" aria-label="Emerging player">E</span>` : ""}${star ? `<span class="star" title="In form" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.6l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.3 4 13.6l1-4.4-3.4-3 4.5-.5z" fill="currentColor"/></svg></span>` : ""}</span>${opts.r && g !== 1 ? `<span class="flag">${g ? g + " games" : "No game"}</span>` : opts.ord ? `<span class="ord${opts.ord <= R.superSubs ? " ss" : ""}">${opts.ord <= R.superSubs ? "SS" + opts.ord : opts.ord}</span>` : ""}<span class="shirt">${kit(p.t)}</span><span class="nm">${esc(shortName(p))}</span><span class="sb${opts.pts != null ? " pts" : ""}">${val ?? ""}</span></button>`;
+  return `<button class="pl${sel}${ui.swap === id ? " sel" : ""}${opts.cls ? " " + opts.cls : ""}" data-a="${opts.act || "pl"}" data-v="${id}" aria-label="${esc(p.name)}, ${esc(TEAMS[p.t].short)}, ${esc(String(val ?? ""))}${opts.cap ? ", captain" : opts.vc ? ", vice-captain" : ""}"><span class="badges">${opts.cap ? `<span class="cap">C</span>` : opts.vc ? `<span class="cap v">V</span>` : ""}${formBadge(id)}${p.em ? `<span class="em" title="Emerging player" aria-label="Emerging player">E</span>` : ""}${star ? `<span class="star" title="In form" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.6l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.3 4 13.6l1-4.4-3.4-3 4.5-.5z" fill="currentColor"/></svg></span>` : ""}</span>${opts.r && g !== 1 ? `<span class="flag">${g ? g + " games" : "No game"}</span>` : opts.ord ? `<span class="ord${opts.ord <= R.superSubs ? " ss" : ""}">${opts.ord <= R.superSubs ? "SS" + opts.ord : opts.ord}</span>` : ""}<span class="shirt">${kit(p.t)}</span><span class="nm">${esc(shortName(p))}</span><span class="sb${opts.pts != null ? " pts" : ""}">${val ?? ""}</span></button>`;
 }
 function viewMenu() {
   const cur = PVIEWS.find(v => v[0] === (ui.pv || "opp"));
@@ -2009,9 +2058,9 @@ function vTeam() {
     <div class="tgrid"><div>${ui.list ? list : pitch}${ui.swap ? `<div class="note good" style="margin-top:12px">Pick a player to swap with ${esc(P[ui.swap].name)}. <button class="btn sm" data-a="cancelSwap">Cancel</button></div>` : ""}</div>
     <div class="side">
       <div class="card" style="padding:16px">${dl ? `<p class="m" style="margin:0">Round ${er} deadline</p><p class="mute" style="margin:0 0 8px">${PSL.when(dl.ts)} PKT, at the toss of ${tn(dl.h)} v ${tn(dl.a)}</p>` : `<p class="m">The season is over.</p>`}
-        ${building ? `${probs.length ? `<div class="note">${probs.map(esc).join(". ")}.</div>` : ""}<div class="row" style="margin-top:12px"><button class="btn pri" data-a="auto">Auto-pick the rest</button><button class="btn" data-a="clearSquad">Clear</button></div><p class="mute" style="font-size:14px;margin:12px 0 0">Tap an empty shirt to add a player. At most ${R.teamCap} from one team.</p>`
-      : mode === "transfers" ? `${ti.unlimited ? `<div class="note good">Transfers are free and unlimited until your first round locks.</div>` : `<div class="note ${ti.extra ? "bad" : ""}">${ti.used} transfer${ti.used === 1 ? "" : "s"} made${ti.extra ? `, ${ti.extra} over your free ones: Rs ${ti.cost} comes out of your wallet when round ${er} locks` : ""}.</div>`}${probs.length ? `<div class="note bad" style="margin-top:8px">${probs.map(esc).join(". ")}.</div>` : ""}<div class="row" style="margin-top:12px">${S.squad.length < 15 ? `<button class="btn pri" data-a="auto">Auto-pick the rest</button>` : ""}<button class="btn" data-a="undoTr" ${lastLocked() ? "" : "disabled"}>Undo transfers</button></div><p class="mute" style="font-size:14px;margin:12px 0 0">Tap a player to transfer him out, then pick a replacement in the same role.</p>`
-      : `${!lineupOK() ? `<div class="note bad">Your eleven needs at least 1 keeper, 3 batters, 1 all-rounder, 3 bowlers and 1 emerging player, plus a captain and a vice-captain.</div>` : `<div class="note good">Your team is saved for round ${er || "–"}. Tap a player to make him captain or swap him with the bench.</div>`}${chemNote()}`}
+        ${building ? `${probs.length ? `<div class="note">${probs.map(esc).join(". ")}.</div>` : ""}<div class="row" style="margin-top:12px"><button class="btn pri" data-a="auto">Auto-pick the rest</button><button class="btn" data-a="clearSquad">Clear</button></div><p class="mute" style="font-size:14px;margin:12px 0 0">Tap an empty shirt to add a player. At most ${R.teamCap} from one team.</p>${saveBar()}`
+      : mode === "transfers" ? `${ti.unlimited ? `<div class="note good">Transfers are free and unlimited until your first round locks.</div>` : `<div class="note ${ti.extra ? "bad" : ""}">${ti.used} transfer${ti.used === 1 ? "" : "s"} made${ti.extra ? `, ${ti.extra} over your free ones: Rs ${ti.cost} comes out of your wallet when round ${er} locks` : ""}.</div>`}${probs.length ? `<div class="note bad" style="margin-top:8px">${probs.map(esc).join(". ")}.</div>` : ""}<div class="row" style="margin-top:12px">${S.squad.length < 15 ? `<button class="btn pri" data-a="auto">Auto-pick the rest</button>` : ""}<button class="btn" data-a="undoTr" ${lastLocked() ? "" : "disabled"}>Undo transfers</button></div><p class="mute" style="font-size:14px;margin:12px 0 0">Tap a player to transfer him out, then pick a replacement in the same role.</p>${saveBar()}`
+      : `${!lineupOK() ? `<div class="note bad">Your eleven needs at least 1 keeper, 3 batters, 1 all-rounder, 3 bowlers and 1 emerging player, plus a captain and a vice-captain.</div>` : `<div class="note good">Your team is saved for round ${er || "–"}. Tap a player to make him captain or swap him with the bench.</div>`}${chemNote()}${saveBar()}`}
       </div>
       ${!building ? `<div class="card" style="padding:16px"><h3 style="margin-bottom:10px">Chips <span class="mute" style="font-family:Inter;font-size:14px">one each per season</span></h3><div class="chips">${[["tc", "Triple captain", "Captain scores 3x"], ["bb", "Bench boost", "Bench players score too"], ["wc", "Wildcard", "Unlimited free transfers"]].map(([k, l, d]) => { const used = S.chipsUsed[k], on = S.chipNext === k; return `<div class="chipc c-${k} ${on ? "on" : ""} ${used ? "used" : ""}"><span class="ico">${ico(k)}</span><b>${l}</b><small>${used ? "Played in round " + used : d}</small>${used ? "" : `<button class="btn sm ${on ? "dk" : ""}" data-a="chip" data-v="${k}" ${er ? "" : "disabled"}>${on ? "Cancel" : "Play"}</button>`}</div>`; }).join("")}</div><p class="mute" style="font-size:13px;margin:10px 0 0">One chip a round. It plays when round ${er || "–"} locks.</p></div>
       <div class="card" style="padding:16px"><div class="kv tones"><div><small>Total</small><span class="g">${me ? me.total : 0}</span></div><div><small>Rank</small><span class="g">${me && S.played ? me.rank : "–"}</span></div><div><small>Last round</small><span class="g">${me ? me.last : 0}</span></div></div><div class="row" style="margin-top:12px"><a class="btn sm" href="#points">Points by round</a><a class="btn sm" href="#leagues">Leagues</a>${!S.profile.team ? `<button class="btn sm pri" data-a="profile">Name your team</button>` : ""}</div></div>` : ""}
@@ -2066,18 +2115,28 @@ function openPlayer(id) {
   const upc = FX.filter(f => f.no > S.played && (f.h === p.t || f.a === p.t)).slice(0, 3);
   const log = []; for (let no = S.played; no >= 1 && log.length < 5; no--) { const x = PSL.sim(no).perf[id]; const f = FX[no - 1]; if (f.h === p.t || f.a === p.t) log.push([no, x]); }
   let acts = "";
-  if (md && md > S.played) { const e = S.md[md] || {}; const has = (e.xi || []).includes(id); acts = `<button class="btn ${has ? "" : "pri"}" data-a="${has ? "mdrm" : "mdadd"}" data-v="${id}">${has ? "Remove from your XI" : "Add to your XI"}</button>`; }
+  if (md && md > S.played) {
+    const e = mdEntry(md), ph = mdPhase(md), has = e.xi.includes(id), isSS = e.ss.includes(id), cw = mdCanAdd(md, id);
+    if (ph === "open" && !e.sub) acts = has ? `<button class="btn pri" data-a="mdcap" data-v="${id}" ${e.cap === id ? "disabled" : ""}>${e.cap === id ? "Captain" : "Make captain"}</button><button class="btn" data-a="mdvc" data-v="${id}" ${e.vc === id ? "disabled" : ""}>${e.vc === id ? "Vice-captain" : "Make vice-captain"}</button><button class="btn" data-a="mdrm" data-v="${id}">Remove from XI</button>`
+      : isSS ? `<button class="btn" data-a="ssrm" data-v="${id}">Remove as super sub</button>` : `<button class="btn pri" data-a="mdadd" data-v="${id}" ${cw ? "disabled" : ""}>${cw || "Add to your XI"}</button>${e.ss.length < 2 && p.avail ? `<button class="btn ssb" data-a="ssadd" data-v="${id}">${SSICO.replace("<svg", '<svg width="18" height="18"')} Make super sub · Rs ${MDSS}</button>` : ""}`;
+    else if (ph === "toss" && e.sub && has) acts = `<button class="btn pri" data-a="mdOut" data-v="${id}" ${S.wallet < MDSWAP ? "disabled" : ""}>Sub out · Rs ${MDSWAP}</button>`;
+    else if (ph === "toss" && e.sub && ui.md.out && !has) { const why = mdSwapWhy(md, ui.md.out, id); acts = `<button class="btn pri" data-a="mdIn" data-v="${id}" ${why ? "disabled" : ""}>${why || `Bring on for ${esc(P[ui.md.out].name)} · Rs ${MDSWAP}`}</button>`; }
+  }
   else if (inSq && ui.view === "team" && (ui.tm === "pick" && squadDone())) acts = `<button class="btn pri" data-a="cap" data-v="${id}" ${S.xi.includes(id) ? "" : "disabled"}>Make captain</button><button class="btn" data-a="vc" data-v="${id}" ${S.xi.includes(id) ? "" : "disabled"}>Make vice-captain</button><button class="btn" data-a="swap" data-v="${id}">Substitute</button><button class="btn" data-a="rm" data-v="${id}">Transfer out</button>`;
   else if (inSq && er) acts = `<button class="btn dk" data-a="rm" data-v="${id}">Transfer out</button>`;
   else if (!inSq && er) { const why = PSL.canAdd(S.squad, id); acts = `<button class="btn pri" data-a="add" data-v="${id}" ${why ? "disabled" : ""}>${why || "Add to your squad"}</button>`; }
-  openSheet(`<div class="bh"><h2 style="font-size:22px">Player</h2><button class="ibtn" data-a="close" aria-label="Close">${ico("x")}</button></div>
-  ${CARDS[id] ? `<div class="p11">${card11(id)}</div>` : ""}
-  <div class="pcard ${PHOTO_OF[id] && !CARDS[id] ? "photo" : ""}" style="--c1:${TEAMS[p.t].c1}">${PHOTO_OF[id] && !CARDS[id] ? photo(p.t) : kit(p.t)}<div><h2>${esc(p.name)}</h2><p style="margin:4px 0 0;color:#D5DBF0">${TEAMS[p.t].name} · ${RN[p.role]}</p><div class="row"><span class="chip">Rs ${fmt(p.price)}m</span>${PSL.isMarquee(p) ? '<span class="chip">Marquee</span>' : ""}${p.em ? '<span class="chip">Emerging</span>' : ""}${!p.avail ? '<span class="chip">Unavailable</span>' : ""}</div></div></div>
+  const slug = PCSLUG[p.name], nx = upc[0], f10 = (PSL.D.form[id] || []).filter(v => v != null);
+  const gen = `<div class="gcard"><div class="gtop"><span class="chip">PSL 11</span>${logo(p.t)}</div><div class="gimg">${slug ? pcut(slug, "gcut") : kit(p.t)}</div><div class="gname"><small>${esc(TEAMS[p.t].name)}</small><h2>${esc(p.name)}</h2><div class="row"><span class="chip lime">${RN[p.role]}</span><span class="chip">Rs ${fmt(p.price)}m</span>${PSL.isMarquee(p) ? '<span class="chip">Marquee</span>' : ""}${p.em ? '<span class="chip az">Emerging</span>' : ""}${!p.avail ? '<span class="chip">Unavailable</span>' : ""}</div></div></div>`;
+  openSheet(`<div class="bh"><h2 style="font-size:22px">Player card</h2><button class="ibtn" data-a="close" aria-label="Close">${ico("x")}</button></div>
+  <div class="pcx">${CARDS[id] ? `<div class="p11">${card11(id)}</div>` : gen}</div>
   ${acts ? `<div class="acts">${acts}</div>` : ""}
-  <div><h3 style="margin-bottom:8px">This season</h3><div class="kv"><div><small>Points</small><span class="g">${sl.pts}</span></div><div><small>Picked by</small><span class="g">${sp}%</span></div><div><small>Matches</small><span class="g">${sl.m}</span></div><div><small>Runs</small><span class="g">${sl.r}</span></div><div><small>Wickets</small><span class="g">${sl.w}</span></div></div></div>
+  <div class="glance">
+    <div><small>Price</small><b>Rs ${fmt(p.price)}m</b></div><div><small>Season points</small><b>${sl.pts}</b></div><div><small>Picked by</small><b>${sp}%</b></div><div><small>Matches</small><b>${sl.m}</b></div>
+    <div><small>Runs</small><b>${sl.r}</b></div><div><small>Wickets</small><b>${sl.w}</b></div><div><small>PSL 10 form</small><b>${f10.length ? sum(f10) : "–"}</b></div><div><small>Next</small><b>${nx ? `${nx.h === p.t ? "v" : "@"} ${nx.h === p.t ? nx.a : nx.h}` : "–"}</b></div>
+  </div>
   <div><h3 style="margin-bottom:8px">PSL 10</h3><div class="kv"><div><small>Matches</small><span class="g">${a[0]}</span></div><div><small>Runs</small><span class="g">${a[1]}</span></div><div><small>Wickets</small><span class="g">${a[2]}</span></div><div><small>Sixes</small><span class="g">${a[3]}</span></div><div><small>Catches</small><span class="g">${a[4]}</span></div></div><div class="row" style="margin-top:10px"><span class="mute" style="font-size:14px">Last 3 games</span>${formBars(id)}</div></div>
-  ${log.length ? `<div><h3 style="margin-bottom:6px">Match log</h3>${log.map(([no, x]) => `<div class="lrow" style="grid-template-columns:minmax(0,1fr) auto">${`<span class="nm">Match ${no}: ${tn(FX[no - 1].h)} v ${tn(FX[no - 1].a)}<small>${x ? `${x.bat ? `${x.r} (${x.b})` : "Did not bat"}${x.o ? ` · ${x.w}/${x.rc} in ${x.o} ov` : ""}${x.ct + x.st ? ` · ${x.ct + x.st} ct` : ""}` : "Not in the XI"}</small></span><span class="pr g" style="font-size:22px">${x ? x.pts : 0}</span>`}</div>`).join("")}</div>` : ""}
-  ${upc.length ? `<div><h3 style="margin-bottom:6px">Next up</h3>${upc.map(f => `<div class="lrow" style="grid-template-columns:34px minmax(0,1fr)">${kit(f.h === p.t ? f.a : f.h)}<span class="nm">${f.h === p.t ? "v" : "@"} ${TEAMS[f.h === p.t ? f.a : f.h].name}<small>Match ${f.no} · round ${f.round} · ${PSL.when(f.ts)}</small></span></div>`).join("")}</div>` : ""}`);
+  ${log.length ? `<div><h3 style="margin-bottom:6px">Match log</h3>${log.map(([no, x]) => `<div class="lrow" style="grid-template-columns:minmax(0,1fr) auto"><span class="nm">Match ${no}: ${tn(FX[no - 1].h)} v ${tn(FX[no - 1].a)}<small>${x ? `${x.bat ? `${x.r} (${x.b})` : "Did not bat"}${x.o ? ` · ${x.w}/${x.rc} in ${x.o} ov` : ""}${x.ct + x.st ? ` · ${x.ct + x.st} ct` : ""}` : "Not in the XI"}</small></span><span class="pr g" style="font-size:22px">${x ? x.pts : 0}</span></div>`).join("")}</div>` : ""}
+  ${upc.length ? `<div><h3 style="margin-bottom:6px">Next up</h3>${upc.map(f => `<div class="lrow" style="grid-template-columns:40px minmax(0,1fr)">${logo(f.h === p.t ? f.a : f.h)}<span class="nm">${f.h === p.t ? "v" : "@"} ${TEAMS[f.h === p.t ? f.a : f.h].name}<small>Match ${f.no} · round ${f.round} · ${PSL.when(f.ts)}</small></span></div>`).join("")}</div>` : ""}`);
 }
 
 /* ---------- sheet ---------- */
@@ -2132,29 +2191,92 @@ function vMD(no) {
   const played = no <= S.played, pool = PL.filter(p => (p.t === f.h || p.t === f.a));
   const head = banner(`${tn(f.h)} <span style="opacity:.5">v</span> ${tn(f.a)}`, played ? `${scoreOf(no, f.h)} · ${scoreOf(no, f.a)} · ${resultLine(no)}` : `${PSL.when(f.ts)} PKT · ${esc(f.city)} · locks at the toss`, [f.h, f.a], `<a href="#matchday">${ico("left", 16)} All matches</a><button class="on">Match ${no}</button>`);
   if (played) {
-    const m = PSL.sim(no), mine = e.xi && e.xi.length === 11 ? PSL.mdScore(e, no) : null;
+    const m = PSL.sim(no), mine = e.sub && e.xi && e.xi.length === 11 ? PSL.mdScore(e, no) : null;
     const others = PSL.SAMPLES.map(s => PSL.mdScore(PSL.sampleMD(s, no), no)).sort((a, b) => b - a);
     const rank = mine == null ? null : others.filter(v => v > mine).length + 1;
     return head + `<section class="band" style="padding-top:16px"><div class="wrap">
-    <div class="tgrid"><div class="card" style="padding:16px">${mine == null ? `<div class="empty">You didn't enter an XI for this match.</div>` : `<div class="kv" style="margin-bottom:12px"><div><small>Your points</small><span class="g">${fmt(mine)}</span></div><div><small>Rank</small><span class="g">${rank} of ${others.length + 1}</span></div><div><small>Best</small><span class="g">${fmt(Math.max(others[0], mine))}</span></div></div>
-      <table class="ft"><tbody>${e.xi.map(id => { const x = m.perf[id], mul = id === e.cap ? 2 : id === e.vc ? 1.5 : 1; return `<tr data-a="player" data-v="${id}"><td><div class="pc">${kit(P[id].t)}<span><b>${esc(P[id].name)}${mul > 1 ? ` (${mul}x)` : ""}</b><small>${x ? `${x.bat ? x.r + " (" + x.b + ")" : "DNB"}${x.o ? ` · ${x.w}/${x.rc}` : ""}` : "Not in the XI"}</small></span></div></td><td class="r g" style="font-size:22px">${fmt((x ? x.pts : 0) * mul)}</td></tr>`; }).join("")}</tbody></table>`}</div>
+    <div class="tgrid"><div class="card" style="padding:16px">${mine == null ? `<div class="empty">You didn't submit an XI for this match.</div>` : `<div class="kv" style="margin-bottom:12px"><div><small>Your points</small><span class="g">${fmt(mine)}</span></div><div><small>Rank</small><span class="g">${rank} of ${others.length + 1}</span></div><div><small>Best</small><span class="g">${fmt(Math.max(others[0], mine))}</span></div></div>
+      <table class="ft"><tbody>${e.xi.map(id => { const x = m.perf[id], mul = id === e.cap ? 2 : id === e.vc ? 1.5 : 1; return `<tr data-a="player" data-v="${id}"><td><div class="pc">${kit(P[id].t)}<span><b>${esc(P[id].name)}${mul > 1 ? ` (${mul}x)` : ""}</b><small>${x ? `${x.bat ? x.r + " (" + x.b + ")" : "DNB"}${x.o ? ` · ${x.w}/${x.rc}` : ""}` : "Not in the XI"}</small></span></div></td><td class="r g" style="font-size:22px">${fmt((x ? x.pts : 0) * mul)}</td></tr>`; }).join("")}</tbody></table>${(e.swaps || []).length ? `<p class="mute" style="font-size:14px;margin:10px 0 0">${e.swaps.map(([o, i2, k]) => `${esc(P[i2].name)} came on for ${esc(P[o].name)}${k === "ss" ? " (super sub)" : ` (Rs ${MDSWAP} swap)`}`).join(". ")}.</p>` : ""}`}</div>
     <div class="side"><div class="card" style="padding:16px"><h3 style="margin-bottom:8px">Challenges</h3><p style="margin:0 0 6px">Top run scorer: <b>${esc(P[m.topBat].name)}</b> (${m.perf[m.topBat].r}). ${e.bat ? (e.bat === m.topBat ? "You got it, +50 XP." : `You picked ${esc(P[e.bat].name)}.`) : "No pick."}</p><p style="margin:0">Best bowler: <b>${esc(P[m.topBowl].name)}</b> (${m.perf[m.topBowl].w}/${m.perf[m.topBowl].rc}). ${e.bowl ? (e.bowl === m.topBowl ? "You got it, +50 XP." : `You picked ${esc(P[e.bowl].name)}.`) : "No pick."}</p><div class="row" style="margin-top:12px"><button class="btn sm" data-a="score" data-v="${no}">Full scorecard</button></div></div></div></div></div></section>`;
   }
-  const side = ui.md.side, role = ui.md.role;
+  const ph = mdPhase(no); mdEntry(no);
+  const side = ui.md.side, role = ui.md.role, editing = ph === "open" && !e.sub, swapping = ph === "toss" && e.sub && ui.md.out;
   const list = pool.filter(p => (!side || p.t === side) && (!role || p.role === role)).sort((a, b) => b.price - a.price);
-  const probs = PSL.mdProblems(e.xi, f), spend = PSL.cost(e.xi);
+  const spend = PSL.cost(e.xi), L = ph === "toss" ? mdLineup(no) : null;
+  const rowBtn = p => {
+    const has = e.xi.includes(p.id), isSS = e.ss.includes(p.id);
+    if (editing && ui.md.ss != null) { const why = has ? "In your XI" : isSS ? "Already a super sub" : !p.avail ? "Not available" : ""; return [why, `<button class="addb ss" data-a="ssadd" data-v="${p.id}" ${why ? "disabled" : ""} aria-label="Make ${esc(p.name)} a super sub">SS</button>`]; }
+    if (editing) { const why = has ? "" : mdCanAdd(no, p.id); return [why, `<button class="addb ${has ? "out" : ""}" data-a="${has ? "mdrm" : "mdadd"}" data-v="${p.id}" ${!has && why ? "disabled" : ""} aria-label="${has ? "Remove" : "Add"} ${esc(p.name)}">${has ? "−" : "+"}</button>`]; }
+    if (swapping) { const why = has ? "In your XI" : mdSwapWhy(no, ui.md.out, p.id); return [why, `<button class="addb in" data-a="mdIn" data-v="${p.id}" ${why ? "disabled" : ""} aria-label="Bring on ${esc(p.name)}">${SSICO}</button>`]; }
+    return [has ? "In your XI" : "", ""];
+  };
   return head + `<section class="band" style="padding-top:16px"><div class="wrap">
-  <div class="stats4 tones"><div><small>Money left</small><span class="g">Rs ${fmt(R.mdBudget - spend)}m</span></div><div><small>Players</small><span class="g">${e.xi.length}/11</span></div><div><small>${tn(f.h)} / ${tn(f.a)}</small><span class="g">${e.xi.filter(id => P[id].t === f.h).length} / ${e.xi.filter(id => P[id].t === f.a).length}</span></div><div><small>Marquee</small><span class="g">${e.xi.filter(id => PSL.isMarquee(P[id])).length}/${R.mdMarquee}</span></div></div>
-  <div class="tgrid"><div class="card" style="padding:14px">
-    <div class="row" style="margin-bottom:6px"><div class="seg">${[["", "Both"], [f.h, tn(f.h)], [f.a, tn(f.a)]].map(([k, l]) => `<button class="${side === k ? "on" : ""}" data-a="mdside" data-v="${k}">${l}</button>`).join("")}</div><div class="seg">${[["", "All"], ...ROLES.map(r => [r, r === "BOWL" ? "BWL" : r])].map(([k, l]) => `<button class="${role === k ? "on" : ""}" data-a="mdrole" data-v="${k}">${l}</button>`).join("")}</div></div>
-    <div class="lst">${list.map(p => { const has = e.xi.includes(p.id), why = has ? "" : mdCanAdd(no, p.id); return `<div class="lrow">${kit(p.t)}<button class="nm" data-a="player" data-v="${p.id}" style="background:none;border:0;padding:0;text-align:left;cursor:pointer">${esc(p.name)}${PSL.isMarquee(p) ? ' <span class="chip lime">M</span>' : ""}<small>${tn(p.t)} · ${RN[p.role]}${why ? " · " + why : ""}</small></button><span class="pr">Rs ${fmt(p.price)}m</span><button class="addb ${has ? "out" : ""}" data-a="${has ? "mdrm" : "mdadd"}" data-v="${p.id}" ${!has && why ? "disabled" : ""} aria-label="${has ? "Remove" : "Add"} ${esc(p.name)}">${has ? "−" : "+"}</button></div>`; }).join("")}</div></div>
-  <div class="side"><div class="card" style="padding:16px"><div class="row" style="margin-bottom:8px"><h3 class="sp">Your XI</h3><button class="btn sm" data-a="mdauto" data-v="${no}">Auto-pick</button><button class="btn sm" data-a="mdclear" data-v="${no}">Clear</button></div>
-    ${probs.length ? `<div class="note">${probs.map(esc).join(". ")}.</div>` : `<div class="note good">Your XI is in. It locks at the toss.</div>`}
-    ${ROLES.map(r => { const ids = e.xi.filter(id => P[id].role === r); return ids.length ? `<div class="rolehd"><span>${RNS[r]}</span><span>${ids.length}</span></div>` + ids.map(id => `<div class="lrow" style="grid-template-columns:34px minmax(0,1fr) auto auto">${kit(P[id].t)}<span class="nm">${esc(P[id].name)}<small>${tn(P[id].t)} · Rs ${fmt(P[id].price)}m</small></span><button class="addb ${e.cap === id ? "on" : ""}" data-a="mdcap" data-v="${id}" aria-label="Make ${esc(P[id].name)} captain">C</button><button class="addb ${e.vc === id ? "on" : ""}" data-a="mdvc" data-v="${id}" aria-label="Make ${esc(P[id].name)} vice-captain">V</button></div>`).join("") : ""; }).join("")}
+  <div class="stats4 tones"><div><small>Money left</small><span class="g">Rs ${fmt(R.mdBudget - spend)}m</span></div><div><small>Players</small><span class="g">${e.xi.length}/11</span></div><div><small>${tn(f.h)} / ${tn(f.a)}</small><span class="g">${e.xi.filter(id => P[id].t === f.h).length} / ${e.xi.filter(id => P[id].t === f.a).length}</span></div><div><small>Wallet</small><span class="g">Rs ${S.wallet.toLocaleString()}</span></div></div>
+  <div class="tgrid"><div class="card mdmain" style="padding:14px">
+    <div class="row" style="margin-bottom:10px"><h3 class="sp">${ph === "toss" ? "Your XI · line-ups out" : "Your XI"}</h3>${editing ? `<button class="btn sm" data-a="mdauto" data-v="${no}">Auto-pick</button><button class="btn sm" data-a="mdclear" data-v="${no}">Clear</button>` : ""}</div>
+    ${mdPitch(no, e, ph)}
+    ${mdSubs(no, e, ph)}
+    ${mdSubmitBar(no, e, ph)}
+    <p class="mute" style="font-size:13px;margin:10px 0 0">Captain 2x, vice-captain 1.5x. Tap a player for his card${editing ? ", captaincy and removal" : ph === "toss" && e.sub ? " and to sub him out" : ""}.</p>
   </div>
+  <div class="side"><div class="card" style="padding:14px">
+    <div class="row" style="margin-bottom:6px"><h3 class="sp">${ui.md.ss != null && editing ? `Pick super sub ${ui.md.ss + 1}` : swapping ? `Bring on for ${esc(P[ui.md.out].name)}` : "Players"}</h3>${ui.md.ss != null && editing ? `<button class="btn sm" data-a="sscancel">Cancel</button>` : ""}</div>
+    <div class="row" style="margin-bottom:6px"><div class="seg">${[["", "Both"], [f.h, tn(f.h)], [f.a, tn(f.a)]].map(([k, l]) => `<button class="${side === k ? "on" : ""}" data-a="mdside" data-v="${k}">${l}</button>`).join("")}</div><div class="seg">${[["", "All"], ...ROLES.map(r => [r, r === "BOWL" ? "BWL" : r])].map(([k, l]) => `<button class="${role === k ? "on" : ""}" data-a="mdrole" data-v="${k}">${l}</button>`).join("")}</div></div>
+    <div class="lst">${list.map(p => { const [why, btn] = rowBtn(p); return `<div class="lrow${e.xi.includes(p.id) ? " mine" : ""}">${kit(p.t)}<button class="nm" data-a="player" data-v="${p.id}" style="background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit">${esc(p.name)}${PSL.isMarquee(p) ? ' <span class="chip lime">M</span>' : ""}${e.ss.includes(p.id) ? ' <span class="chip az">SS</span>' : ""}${L ? (L.has(p.id) ? ' <span class="chip lime">Playing</span>' : "") : ""}<small>${tn(p.t)} · ${RN[p.role]}${why ? " · " + why : ""}</small></button><span class="pr">Rs ${fmt(p.price)}m</span>${btn}</div>`; }).join("")}</div></div>
   <div class="card" style="padding:16px"><h3 style="margin-bottom:8px">Challenges <span class="mute" style="font-family:Inter;font-size:14px">50 XP each</span></h3>
-    <div class="fld"><label for="mdbat">Top run scorer</label><select class="inp" id="mdbat" data-no="${no}"><option value="">Pick a batter</option>${pool.filter(p => p.avail && p.role !== "BOWL").sort((a, b) => b.price - a.price).map(p => `<option value="${p.id}" ${e.bat === p.id ? "selected" : ""}>${esc(p.name)} (${tn(p.t)})</option>`).join("")}</select></div>
-    <div class="fld" style="margin-top:10px"><label for="mdbowl">Best bowler</label><select class="inp" id="mdbowl" data-no="${no}"><option value="">Pick a bowler</option>${pool.filter(p => p.avail && (p.role === "BOWL" || p.role === "AR")).sort((a, b) => b.price - a.price).map(p => `<option value="${p.id}" ${e.bowl === p.id ? "selected" : ""}>${esc(p.name)} (${tn(p.t)})</option>`).join("")}</select></div></div></div></div></div></section>`;
+    <div class="fld"><label for="mdbat">Top run scorer</label><select class="inp" id="mdbat" data-no="${no}" ${editing ? "" : "disabled"}><option value="">Pick a batter</option>${pool.filter(p => p.avail && p.role !== "BOWL").sort((a, b) => b.price - a.price).map(p => `<option value="${p.id}" ${e.bat === p.id ? "selected" : ""}>${esc(p.name)} (${tn(p.t)})</option>`).join("")}</select></div>
+    <div class="fld" style="margin-top:10px"><label for="mdbowl">Best bowler</label><select class="inp" id="mdbowl" data-no="${no}" ${editing ? "" : "disabled"}><option value="">Pick a bowler</option>${pool.filter(p => p.avail && (p.role === "BOWL" || p.role === "AR")).sort((a, b) => b.price - a.price).map(p => `<option value="${p.id}" ${e.bowl === p.id ? "selected" : ""}>${esc(p.name)} (${tn(p.t)})</option>`).join("")}</select></div></div></div></div></div></section>`;
+}
+function mdLocked() { const no = +ui.view.slice(3); if (!no) return false; const e = mdEntry(no); if (e.sub || mdPhase(no) !== "open") { toast(e.sub ? "Your XI is submitted. It's locked until the toss." : "This match has locked."); return true; } return false; }
+function mdSwapWhy(no, out, id) {
+  const e = S.md[no], p = P[id], xi = e.xi.filter(x => x !== out);
+  if (!p.avail) return "Not available"; if (!mdLineup(no).has(id)) return "Not in the line-up"; if (S.wallet < MDSWAP) return `Needs Rs ${MDSWAP} in your wallet`;
+  if (PSL.cost(xi) + p.price > R.mdBudget + 1e-9) return "Too expensive";
+  if (xi.filter(x => P[x].t === p.t).length >= R.mdSideCap) return `${R.mdSideCap} from ${tn(p.t)}`;
+  if (PSL.isMarquee(p) && xi.filter(x => PSL.isMarquee(P[x])).length >= R.mdMarquee) return `${R.mdMarquee} marquee max`;
+  if (PSL.mdProblems([...xi, id], FX[no - 1]).some(x => x.startsWith("At least"))) return "Need other roles";
+  return "";
+}
+
+/* ---------- league: save your team ---------- */
+const teamSig = () => JSON.stringify([S.squad, S.xi, S.bench, S.cap, S.vc]);
+function saveBar() {
+  const ok = !PSL.squadProblems(S.squad).length && S.squad.length === 15, saved = S.savedSig === teamSig(), r1 = S.played < RS[0];
+  return `<div class="savebar${saved ? " saved" : ""}"><div><b>${saved ? "Team saved" : ok ? "Unsaved changes" : "Finish your squad to save"}</b><small>${r1 ? "Unlimited transfers until the round 1 deadline. Save as often as you like." : "Save your changes before the deadline."}</small></div><button class="btn ${saved ? "" : "pri"}" data-a="saveTeam" ${!ok || saved ? "disabled" : ""}>${saved ? `${ico("check", 18)} Saved` : "Save team"}</button></div>`;
+}
+
+/* ---------- match day: phases, super subs, submit, toss, paid swaps ---------- */
+const MDSS = 30, MDSWAP = 100;
+const mdPhase = no => no <= S.played ? "done" : (S.tossed === no ? "toss" : "open");
+const mdLineup = no => new Set(Object.keys(PSL.sim(no).perf));
+function mdEntry(no) { const e = S.md[no] || (S.md[no] = { xi: [], cap: null, vc: null, bat: "", bowl: "" }); e.ss = e.ss || []; return e; }
+function mdApplyToss(no) {
+  if (S.tossed === no) return; S.tossed = no;
+  const e = S.md[no]; if (!e || !e.sub) return;
+  const L = mdLineup(no), pool = (e.ss || []).filter(id => L.has(id)); e.swaps = [];
+  e.xi.forEach((id, i) => { if (L.has(id) || !pool.length) return; const inn = pool.shift(); e.xi[i] = inn; if (e.cap === id) e.cap = inn; if (e.vc === id) e.vc = inn; e.swaps.push([id, inn, "ss"]); });
+  save();
+}
+function mdEmpty(role, label) { return `<button class="pl emp" data-a="mdslot" data-v="${role}" aria-label="Add ${label}"><span class="shirt"><img src="assets/kit-${{ WK: "HK", BAT: "KK", AR: "LQ", BOWL: "QG", ANY: "MS" }[role]}.webp" alt="" width="349" height="420" loading="lazy"><span class="plus" aria-hidden="true">+</span></span><span class="nm">${label}</span><span class="sb">Add</span></button>`; }
+function mdPitch(no, e, ph) {
+  const c = PSL.count(e.xi), m = R.xiMin, L = ph !== "open" ? mdLineup(no) : null;
+  const need = ROLES.map(r => Math.max(0, m[r] - c[r])), anyN = Math.max(0, 11 - e.xi.length - sum(need));
+  const t = id => tile(id, { act: "player", cap: id === e.cap, vc: id === e.vc, sub: L ? (L.has(id) ? "Playing" : "Not playing") : "Rs " + fmt(P[id].price) + "m", cls: L ? (L.has(id) ? "st-in" : "st-out") : "" });
+  const rows = ROLES.map((r, i) => { const ids = e.xi.filter(id => P[id].role === r); const em = ph === "open" && !e.sub ? Array(need[i]).fill(0).map(() => mdEmpty(r, RN[r])).join("") + (r === "AR" ? Array(anyN).fill(0).map(() => mdEmpty("ANY", "Any role")).join("") : "") : ""; return ids.length || em ? `<div class="prow">${ids.map(t).join("")}${em}</div>` : ""; }).join("");
+  return `<div class="ground mdg"><span class="gfx" aria-hidden="true"><i class="strip"></i></span>${rows}</div>`;
+}
+function mdSubs(no, e, ph) {
+  const L = ph !== "open" ? mdLineup(no) : null, locked = e.sub || ph !== "open";
+  const slot = i => { const id = e.ss[i]; if (id) { const used = (e.swaps || []).find(x => x[1] === id); return `<div class="ssl on${used ? " used" : ""}"><span class="ssn">SS${i + 1}</span>${kit(P[id].t)}<span class="nm"><button class="lnk3" data-a="player" data-v="${id}">${esc(P[id].name)}</button><small>${used ? `Came on for ${esc(P[used[0]].name)}` : L ? (L.has(id) ? "In the line-up, not needed" : "Not in the line-up") : `${tn(P[id].t)} · ${RN[P[id].role]}`}</small></span>${locked ? "" : `<button class="ibtn" data-a="ssrm" data-v="${id}" aria-label="Remove ${esc(P[id].name)} as super sub">${ico("x", 16)}</button>`}</div>`; }
+    return locked ? `<div class="ssl empty"><span class="ssn">SS${i + 1}</span><span class="nm">Not used</span></div>` : `<button class="ssl add${ui.md.ss === i ? " pick" : ""}" data-a="sspick" data-v="${i}"><span class="ssn">SS${i + 1}</span><span class="ssi" aria-hidden="true">${SSICO}</span><span class="nm"><b>${ui.md.ss === i ? "Now pick from the list" : "Add a super sub"}</b><small>Rs ${MDSS} from your wallet</small></span></button>`; };
+  return `<div class="ssbar"><div class="ssh"><span class="ssi big" aria-hidden="true">${SSICO}</span><div><b>Super subs</b><small>Up to 2. If one of your XI isn't in the line-up at the toss, your super sub comes on automatically, any role, armband and all. Rs ${MDSS} each.</small></div></div><div class="sss">${slot(0)}${slot(1)}</div></div>`;
+}
+const SSICO = '<svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function mdSubmitBar(no, e, ph) {
+  const probs = PSL.mdProblems(e.xi, FX[no - 1]), cost = e.ss.length * MDSS;
+  if (ph === "toss") return e.sub ? `<div class="note toss"><b>Toss made, line-ups are out.</b> ${(e.swaps || []).length ? `${e.swaps.length} super sub${e.swaps.length > 1 ? "s" : ""} came on. ` : ""}Until the first ball you can sub out any of your XI for Rs ${MDSWAP} each from your wallet. Tap a player, then Sub out.${ui.md.out ? ` <b>Now pick who comes on for ${esc(P[ui.md.out].name)}.</b> <button class="lnk2" data-a="mdOutCancel">Cancel</button>` : ""}</div>` : `<div class="note bad">You didn't submit an XI before the toss, so you're not in this match.</div>`;
+  if (e.sub) return `<div class="savebar saved"><div><b>XI submitted</b><small>Locked until the toss, when the line-ups come out.${e.ss.length ? ` Rs ${cost} paid for ${e.ss.length} super sub${e.ss.length > 1 ? "s" : ""}.` : ""}</small></div><span class="chip lime">${ico("check", 16)} Submitted</span></div>`;
+  return `<div class="savebar"><div><b>${probs.length ? probs.map(esc).join(". ") : "Ready to submit"}</b><small>Once submitted, your XI is locked until the toss.${cost ? ` Super subs: Rs ${cost} from your wallet.` : ""}</small></div><button class="btn pri" data-a="mdSubmit" data-v="${no}" ${probs.length || !e.cap || !e.vc ? "disabled" : ""}>Submit XI${cost ? ` · Rs ${cost}` : ""}</button></div>`;
 }
 function mdAuto(no) {
   const f = FX[no - 1], e = S.md[no], keep = [...e.xi], rnd = PSL.rng(Date.now() % 1e9);
@@ -2192,8 +2314,9 @@ function openScore(no) {
 /* ---------- stats ---------- */
 function vStats() {
   const st = ui.stats, sp = selPct();
-  const stabs = k => [["season", "This season"], ["cards", "PSL 11 cards"], ["p10", "PSL 10"]].map(([v, l]) => v === k ? `<button class="on">${l}</button>` : `<button data-a="stab" data-v="${v}">${l}</button>`).join("");
-  if (st.tab === "cards") return banner("Stats", "PSL 11 player cards, with real 2026 season numbers.", ["MS", "PZ", "KK"], stabs("cards")) + `<section class="band" style="padding-top:16px"><div class="wrap"><div class="cgrid">${Object.keys(CARDS).map(id => `<button data-a="player" data-v="${id}" aria-label="Open ${esc(P[id].name)}">${card11(id)}</button>`).join("")}</div>
+  const stabs = k => [["season", "This season"], ["p10", "PSL 10"]].map(([v, l]) => v === k ? `<button class="on">${l}</button>` : `<button data-a="stab" data-v="${v}">${l}</button>`).join("");
+  if (st.tab === "cards") st.tab = "season";
+  if (false) return banner("Stats", "PSL 11 player cards, with real 2026 season numbers.", ["MS", "PZ", "KK"], stabs("cards")) + `<section class="band" style="padding-top:16px"><div class="wrap"><div class="cgrid">${Object.keys(CARDS).map(id => `<button data-a="player" data-v="${id}" aria-label="Open ${esc(P[id].name)}">${card11(id)}</button>`).join("")}</div>
     <p class="mute" style="font-size:14px;margin-top:14px">Fantasy points on these cards: runs, plus 25 for each wicket and 4 for each appearance. Prices are this game's prices.</p></div></section>`;
   if (st.tab === "p10") return banner("Stats", "PSL 10 leaders and form.", ["MS", "PZ", "KK"], stabs("p10")) + `<section class="band" style="padding-top:16px"><div class="wrap">
     <div class="ll">${leaderList("Most runs", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[1]]), v => v, "PSL 10")}${leaderList("Most wickets", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[2]]), v => v, "PSL 10")}${leaderList("Most sixes", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[3]]), v => v, "PSL 10")}${leaderList("Most catches", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[4]]), v => v, "PSL 10")}</div>
@@ -2332,6 +2455,17 @@ document.addEventListener("click", ev => {
     case "avPick": S.acct = Object.assign(S.acct || {}, { av: +v }); { const tn2 = ($("#atn") || {}).value; if (tn2 != null) S.profile.team = tn2; } save(); showAuth("setup"); { const b = document.querySelector(`[data-a=avPick][data-v="${v}"]`); b && b.focus(); } break;
     case "favSet": S.profile.fav = v; { const tn2 = ($("#atn") || {}).value; if (tn2 != null) S.profile.team = tn2; } save(); showAuth("setup"); { const b = document.querySelector(`[data-a=favSet][data-v="${v}"]`); b && b.focus(); } break;
     case "rival": openRival(v); break;
+    case "saveTeam": S.savedSig = teamSig(); save(); toast(S.played < RS[0] ? "Team saved. Change it as much as you like until the round 1 deadline." : "Team saved"); render(); break;
+    case "mdslot": ui.md.role = v === "ANY" ? "" : v; ui.md.ss = null; render(); { const l = $(".mdmain") && $(".side .lst"); if (l) l.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
+    case "sspick": ui.md.ss = +v; render(); { const l = $(".side .lst"); if (l && innerWidth < 1000) l.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
+    case "sscancel": ui.md.ss = null; render(); break;
+    case "ssadd": { const e = mdEntry(+ui.view.slice(3)); if (e.ss.length < 2 && !e.ss.includes(v) && !e.xi.includes(v)) { e.ss.splice(Math.min(ui.md.ss ?? e.ss.length, e.ss.length), 0, v); } ui.md.ss = null; if (sheetOpen()) closeSheet(); save(); toast(`${P[v].name} is a super sub`); render(); break; }
+    case "ssrm": { const e = mdEntry(+ui.view.slice(3)); e.ss = e.ss.filter(x => x !== v); save(); render(); break; }
+    case "mdSubmit": { const no = +v, e = mdEntry(no), cost = e.ss.length * MDSS; if (S.wallet < cost) { toast(`You need Rs ${cost} in your wallet for super subs`); break; } if (cost) { S.wallet -= cost; txAdd(`Super subs, match ${no}`, -cost); } e.sub = true; ui.md.ss = null; save(); toast("XI submitted. Locked until the toss."); render(); break; }
+    case "toss": { const no = nextNo(); if (!no) break; mdApplyToss(no); const e = S.md[no]; toast(`Toss made in match ${no}. Line-ups are out.${e && e.swaps && e.swaps.length ? ` ${e.swaps.length} super sub${e.swaps.length > 1 ? "s" : ""} came on.` : ""}`); render(); break; }
+    case "mdOut": ui.md.out = v; if (sheetOpen()) closeSheet(); render(); { const l = $(".side .lst"); if (l && innerWidth < 1000) l.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
+    case "mdOutCancel": ui.md.out = null; render(); break;
+    case "mdIn": { const no = +ui.view.slice(3), e = S.md[no], out = ui.md.out; if (!out || mdSwapWhy(no, out, v)) break; e.xi[e.xi.indexOf(out)] = v; if (e.cap === out) e.cap = v; if (e.vc === out) e.vc = v; S.wallet -= MDSWAP; txAdd(`Match ${no} swap: ${P[v].name} on for ${P[out].name}`, -MDSWAP); (e.swaps = e.swaps || []).push([out, v, "paid"]); ui.md.out = null; save(); toast(`${P[v].name} is on. Rs ${MDSWAP} from your wallet.`); render(); break; }
     case "chPick": { const [k, id] = v.split(":"), c = chState(nextNo()), a = c[k]; const i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else if (a.length < 3) a.push(id); save(); render(); { const b = document.querySelector(`[data-a=chPick][data-v="${v}"]`); b && b.focus(); } break; }
     case "chCatch": chState(nextNo()).catch = v; save(); toast("Catches pick saved"); render(); break;
     case "tvAns": tvAnswer(v); break;
@@ -2378,8 +2512,8 @@ document.addEventListener("click", ev => {
     case "mdf": ui.mdf = v; render(); break;
     case "mdside": ui.md.side = v; render(); break;
     case "mdrole": ui.md.role = v; render(); break;
-    case "mdadd": { const no = +ui.view.slice(3), why = mdCanAdd(no, v); if (why) { toast(why); break; } const e = S.md[no]; e.xi.push(v); if (!e.cap) e.cap = v; else if (!e.vc) e.vc = v; if (sheetOpen()) closeSheet(); after(); break; }
-    case "mdrm": { const no = +ui.view.slice(3), e = S.md[no]; e.xi = e.xi.filter(x => x !== v); if (e.cap === v) e.cap = null; if (e.vc === v) e.vc = null; if (sheetOpen()) closeSheet(); after(); break; }
+    case "mdadd": { if (mdLocked()) break; const no = +ui.view.slice(3), why = mdCanAdd(no, v); if (why) { toast(why); break; } const e = S.md[no]; e.xi.push(v); if (!e.cap) e.cap = v; else if (!e.vc) e.vc = v; if (sheetOpen()) closeSheet(); after(); break; }
+    case "mdrm": { if (mdLocked()) break; const no = +ui.view.slice(3), e = S.md[no]; e.xi = e.xi.filter(x => x !== v); if (e.cap === v) e.cap = null; if (e.vc === v) e.vc = null; if (sheetOpen()) closeSheet(); after(); break; }
     case "mdcap": { const e = S.md[+ui.view.slice(3)]; if (e.vc === v) e.vc = e.cap; e.cap = v; after(); break; }
     case "mdvc": { const e = S.md[+ui.view.slice(3)]; if (e.cap === v) e.cap = e.vc; e.vc = v; after(); break; }
     case "mdauto": mdAuto(+v); after(); break;
