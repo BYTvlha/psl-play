@@ -1307,6 +1307,17 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 .lgc .vs b svg{width:26px;height:26px}
 .lgc .vs b svg{width:32px;height:32px;color:#083645}
 .lgc .vs b svg{width:26px;height:26px;color:#083645}
+/* ===== v7.6: favourite team tiles — soft stroke, pop + reflection, tick after the pop ===== */
+.ob .tg button,.auth .tg button{overflow:visible;border:1.5px solid rgba(8,54,69,.12);transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .25s,background-color .25s}
+.ob .tg button.on,.auth .tg button.on{border-color:transparent;box-shadow:none;animation:tgPop .5s cubic-bezier(.34,1.56,.64,1)}
+.ob .tg.has-pill>.pill,.auth .tg.has-pill>.pill{box-shadow:0 0 0 1px rgba(8,54,69,.18),0 8px 18px rgba(170,200,0,.35);overflow:hidden}
+.ob .tg button.on::before,.auth .tg button.on::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.85) 45%,rgba(255,255,255,.2) 55%,transparent 70%);background-size:250% 100%;background-position:120% 0;animation:tgShine .8s .12s ease-out forwards;mix-blend-mode:soft-light}
+.ob .tg button.on::after,.auth .tg button.on::after{top:-9px;right:-9px;width:24px;height:24px;z-index:3;box-shadow:0 0 0 2.5px #F8F4ED,0 4px 10px rgba(8,54,69,.3);transform:scale(0);animation:tgTick .4s .38s cubic-bezier(.34,1.8,.64,1) forwards}
+@keyframes tgPop{0%{transform:scale(1)}40%{transform:scale(1.1)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes tgShine{to{background-position:-120% 0}}
+@keyframes tgTick{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.2) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.ob .tg button.on,.auth .tg button.on{animation:none}.ob .tg button.on::before,.auth .tg button.on::before{display:none}.ob .tg button.on::after,.auth .tg button.on::after{animation:none;transform:none}}
+.ob .tg button.on::before,.auth .tg button.on::before{mix-blend-mode:normal;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 46%,rgba(255,255,255,.15) 56%,transparent 68%);background-size:250% 100%;background-position:120% 0}
 
 </style>
 </head>
@@ -2814,7 +2825,7 @@ function pills(root = document) {
 }
 /* ---------- button press: ripple + colour flash ---------- */
 document.addEventListener("pointerdown", ev => {
-  const b = ev.target.closest && ev.target.closest(".btn, .vbtn, .seg button, .rb, .chipc .btn, .tg button");
+  const b = ev.target.closest && ev.target.closest(".btn, .vbtn, .seg button, .rb, .chipc .btn");
   if (!b || b.disabled) return;
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, w = document.createElement("span");
