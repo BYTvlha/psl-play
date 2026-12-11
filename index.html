@@ -1414,6 +1414,21 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 .xp i{flex:none;margin-left:2px}
 @keyframes wFly{0%{opacity:0;transform:translateY(-16px) scale(.5) rotate(-20deg)}18%{opacity:1;transform:translateY(2px) scale(1.12) rotate(0)}40%{transform:translateY(8px) scale(1)}100%{opacity:0;transform:translateY(52px) scale(.85) rotate(12deg)}}
 @keyframes wFlyIn{0%{opacity:0;transform:translateY(40px) scale(.7)}35%{opacity:1;transform:translateY(0) scale(1.12)}70%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-18px) scale(.6)}}
+/* v7.15 player intelligence shortcut */
+.xbtns{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn.intb{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#083645,#057BC1);color:#fff;border-color:transparent}
+.btn.intb svg{color:#4DD8FF}
+.btn.intb:hover{background:linear-gradient(135deg,#0A4559,#0690E0)}
+.thead .xbtns{margin-left:auto}
+@media (max-width:520px){.btn.intb span{display:none}.btn.intb{padding-left:11px;padding-right:11px}}
+.iscope{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.iback{font-weight:600;text-decoration:none;color:inherit;margin-right:auto}
+.iback:hover{text-decoration:underline}
+.btn.intb .sh{display:none}
+@media (max-width:520px){.btn.intb span.lg{display:inline}.btn.intb{padding-left:12px;padding-right:12px}
+ .mdmain .btn.intb .lg{display:none}.mdmain .btn.intb .sh{display:inline}}
+.mdmain>.row h3.sp{white-space:nowrap}
+@media (max-width:520px){.mdmain .xbtns{gap:6px}.mdmain .xbtns .btn.sm{padding-left:11px;padding-right:11px}}
 
 </style>
 </head>
@@ -2219,9 +2234,9 @@ function intelStats(id) {
 function teamStrength() { const s = {}; TK.forEach(t => { const top = PL.filter(p => p.t === t).sort((a, b) => b.price - a.price).slice(0, 11); s[t] = sum(top.map(p => p.price)); }); const v = Object.values(s).sort((a, b) => a - b); TK.forEach(t => s[t] = s[t] >= v[5] ? 3 : s[t] >= v[2] ? 2 : 1); return s; }
 function vIntel() {
   S.intel = S.intel || {};
-  const q = ui.iq || "", list = PL.filter(p => p.avail && (!q || p.name.toLowerCase().includes(q.toLowerCase()))).sort((a, b) => seasonPts(b.id) - seasonPts(a.id) || b.price - a.price).slice(0, 30);
+  const q = ui.iq || "", sc = ui.intelScope, list = PL.filter(p => p.avail && (!q || p.name.toLowerCase().includes(q.toLowerCase())) && (!sc || !sc.ids || sc.ids.includes(p.id))).sort((a, b) => seasonPts(b.id) - seasonPts(a.id) || b.price - a.price).slice(0, 30);
   const id = ui.intelId && P[ui.intelId] ? ui.intelId : list[0] && list[0].id, p = P[id];
-  const side = `<div class="card ilist"><label class="sr" for="iq">Search players</label><input class="inp" id="iq" placeholder="Search players (e.g. Shadab Khan)" value="${esc(q)}" data-in="iq"><div class="ilr">${list.map(x => `<button class="${x.id === id ? "on" : ""}" data-a="intelSel" data-v="${x.id}">${kit(x.t)}<span><b>${esc(x.name)}</b><small>${tn(x.t)} · ${RN[x.role]}</small></span>${S.intel[x.id] ? `<span class="chip lime">Open</span>` : `<span class="chip">Rs 50</span>`}</button>`).join("")}</div></div>`;
+  const side = `<div class="card ilist">${sc ? `<div class="iscope"><a class="iback" href="#${sc.from}">‹ ${sc.back}</a>${sc.ids ? `<span class="chip lime">${esc(sc.label)}</span><button class="btn sm" data-a="intelAll">Show all</button>` : `<span class="mute">All players</span>`}</div>` : ""}<label class="sr" for="iq">Search players</label><input class="inp" id="iq" placeholder="Search players (e.g. Shadab Khan)" value="${esc(q)}" data-in="iq"><div class="ilr">${list.map(x => `<button class="${x.id === id ? "on" : ""}" data-a="intelSel" data-v="${x.id}">${kit(x.t)}<span><b>${esc(x.name)}</b><small>${tn(x.t)} · ${RN[x.role]}</small></span>${S.intel[x.id] ? `<span class="chip lime">Open</span>` : `<span class="chip">Rs 50</span>`}</button>`).join("")}</div></div>`;
   if (!p) return banner("Player intelligence", "Deeper numbers on every player.", ["HK"]) + `<section class="band"><div class="wrap">${side}</div></section>`;
   const open = !!S.intel[id], st = intelStats(id), sp = selPct()[id] || 0, slug = PCSLUG[p.name], str = teamStrength();
   const up = []; for (let no = S.played + 1; no <= NM && up.length < 5; no++) { const f = FX[no - 1]; if (f.h === p.t || f.a === p.t) up.push(f); }
@@ -2313,7 +2328,7 @@ function vTeam() {
   const tab = table(), me = tab.find(r => r.id === "me");
   const stars = [...new Set(S.squad.filter(id => PHOTO_OF[id]).map(id => PHOTO_OF[id]))].slice(0, 3);
   return banner(building ? "Build your squad" : esc(S.profile.team || "My team"), dl ? `Round ${er} deadline: ${PSL.when(dl.ts)} PKT` : "The season is over.", stars.length ? stars : ["IU", "PZ", "LQ"], building ? `<button class="on">Build squad</button>` : `<button class="${mode === "pick" ? "on" : ""}" data-a="tm" data-v="pick" ${squadDone() ? "" : "disabled"}>Pick team</button><button class="${mode === "transfers" ? "on" : ""}" data-a="tm" data-v="transfers">Transfers</button><a href="#points">Points</a>`) + `<section class="band" style="padding-top:16px"><div class="wrap">
-    <div class="thead"><div class="seg"><button class="${!ui.list ? "on" : ""}" data-a="list" data-v="0">Pitch</button><button class="${ui.list ? "on" : ""}" data-a="list" data-v="1">List</button></div>${S.squad.length && !ui.list ? viewMenu() : ""}</div>
+    <div class="thead"><div class="seg"><button class="${!ui.list ? "on" : ""}" data-a="list" data-v="0">Pitch</button><button class="${ui.list ? "on" : ""}" data-a="list" data-v="1">List</button></div><span class="xbtns">${S.squad.length && !ui.list ? viewMenu() : ""}<button class="btn sm intb" data-a="intelGo" data-v="team" aria-label="Player intelligence">${fico("intel", 18)}<span class="lg">Player intelligence</span><span class="sh" aria-hidden="true">Intel</span></button></span></div>
     <div class="stats4 tones"><div><small>Money left</small><span class="g ${left < 0 ? "warn" : ""}">Rs ${fmt(left)}m</span></div><div><small>Squad</small><span class="g">${S.squad.length}/15</span></div><div><small>Free transfers</small><span class="g">${ti.unlimited ? "Unlimited" : (S.chipNext === "wc" ? "Wildcard" : Math.max(0, S.ft - ti.used) + " left")}</span></div><div><small>${ti.extra ? "Transfer cost" : "Wallet"}</small><span class="g ${ti.extra ? "warn" : ""}">Rs ${ti.extra ? ti.cost : S.wallet.toLocaleString()}</span></div></div>
     <div class="tgrid"><div>${ui.list ? list : pitch}${ui.swap ? `<div class="note good" style="margin-top:12px">Pick a player to swap with ${esc(P[ui.swap].name)}. <button class="btn sm" data-a="cancelSwap">Cancel</button></div>` : ""}</div>
     <div class="side">
@@ -2474,7 +2489,7 @@ function vMD(no) {
   <div class="stats4 tones"><div><small>Money left</small><span class="g">Rs ${fmt(R.mdBudget - spend)}m</span></div><div><small>Players</small><span class="g">${e.xi.length}/11</span></div><div><small>${tn(f.h)} / ${tn(f.a)}</small><span class="g">${e.xi.filter(id => P[id].t === f.h).length} / ${e.xi.filter(id => P[id].t === f.a).length}</span></div><div class="wtile"><small>Wallet</small><span class="g">Rs ${S.wallet.toLocaleString()}</span></div></div>
   ${mqBar(no, e, editing)}
   <div class="tgrid"><div class="card mdmain" style="padding:14px">
-    <div class="row" style="margin-bottom:10px"><h3 class="sp">${ph === "toss" ? "Your XI · line-ups out" : "Your XI"}</h3>${editing ? `<button class="btn sm" data-a="mdauto" data-v="${no}">Auto-pick</button><button class="btn sm" data-a="mdclear" data-v="${no}">Clear</button>` : ""}</div>
+    <div class="row" style="margin-bottom:10px"><h3 class="sp">${ph === "toss" ? "Your XI · line-ups out" : "Your XI"}</h3><span class="xbtns"><button class="btn sm intb" data-a="intelGo" data-v="md-${no}" aria-label="Player intelligence">${fico("intel", 18)}<span class="lg">Player intelligence</span><span class="sh" aria-hidden="true">Intel</span></button>${editing ? `<button class="btn sm" data-a="mdauto" data-v="${no}">Auto-pick</button><button class="btn sm" data-a="mdclear" data-v="${no}">Clear</button>` : ""}</span></div>
     ${mdPitch(no, e, ph)}
     ${mdSubs(no, e, ph)}
     ${mdSubmitBar(no, e, ph)}
@@ -2725,7 +2740,7 @@ function route() {
   const h = (location.hash || "#home").slice(1);
   const ok = VIEWS[h] || /^md-\d+$/.test(h);
   const nv = ok ? h : "home";
-  const changed = nv !== ui.view, prev = ui.view; ui.view = nv; ui.swap = null;
+  const changed = nv !== ui.view, prev = ui.view; ui.view = nv; ui.swap = null; if (nv !== "intel") ui.intelScope = null;
   if (sheetOpen()) closeSheet();
   const order = k => { const i = TABS.findIndex(([t]) => t === k || (t === "matchday" && k.startsWith("md-")) || (t === "more" && ["points", "stats", "leagues", "how", "predict", "quiz", "more"].includes(k))); return i < 0 ? 0 : i; };
   const go = () => { render(); };
@@ -2783,6 +2798,10 @@ document.addEventListener("click", ev => {
     case "chSpan": ui.chs = v; render(); break;
     case "badge": { const b = badgesList().find(x => x[0] === v); if (b) toast(`${b[1]}: ${b[3] ? "earned" : b[2]}`); break; }
     case "redeem": toast(`Demo code: PSLPLAY-${(1000 + (+v) * 731) % 9000 + 1000}. Not a real voucher.`); break;
+    case "intelGo": { const f = v.startsWith("md-") ? FX[+v.slice(3) - 1] : null;
+      ui.intelScope = f ? { from: v, back: "Back to your XI", label: `${tn(f.h)} v ${tn(f.a)} players`, ids: PL.filter(p => p.t === f.h || p.t === f.a).map(p => p.id) } : { from: "team", back: "Back to my team", label: S.squad.length ? "Your squad" : "All players", ids: S.squad.length ? [...S.squad] : null };
+      ui.intelId = null; ui.iq = ""; location.hash = "#intel"; break; }
+    case "intelAll": ui.intelScope = ui.intelScope && { ...ui.intelScope, ids: null, all: true }; ui.intelId = null; render(); break;
     case "intelSel": ui.intelId = v; render(); { const d = $(".idet"); if (d && innerWidth < 980) d.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
     case "intelBuy": if (S.wallet >= 50) { S.wallet -= 50; S.intel = S.intel || {}; S.intel[v] = true; txAdd(`Player report: ${P[v].name}`, -50); save(); toast("Report unlocked"); render(); } break;
     case "topup": openTopup(); break;
