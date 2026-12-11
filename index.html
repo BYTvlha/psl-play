@@ -1329,6 +1329,8 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 .ob .badge.lgb{width:auto;height:auto;padding:12px 18px;border-radius:22px;background:#083645;display:grid;place-items:center;box-shadow:0 10px 24px rgba(8,54,69,.28)}
 .ob .badge.lgb img{height:44px;width:auto;display:block}
 @media (min-width:821px){.ob .badge.lgb{padding:10px 16px;border-radius:18px}.ob .badge.lgb img{height:40px}}
+.ob .badge.lgb .lgl{display:none}
+@media (min-width:821px){.ob .badge.lgb{background:none;box-shadow:none;padding:0;border-radius:0}.ob .badge.lgb .lgd{display:none}.ob .badge.lgb .lgl{display:block;height:50px}}
 
 </style>
 </head>
@@ -1955,7 +1957,7 @@ function formTable(n) {
 /* ---------- splash & onboarding ---------- */
 function obHTML(i) {
   const dots = `<div class="dots">${[1, 2, 3].map(k => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div>`;
-  const badge = `<span class="badge lgb"><img src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392"></span>`;
+  const badge = `<span class="badge lgb"><img class="lgd" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392"><img class="lgl" src="assets/logo-light.svg" alt="" width="1150" height="392"></span>`;
   if (i === 0) return `<div class="ph s0"><button class="skip" data-a="obDone">Skip</button>
     <div class="art"><picture><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="1200px"><img class="full" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi"></picture><img class="obl" src="assets/logo-light.svg" alt="" width="1150" height="392"></div>
     <div class="low panel2">${badge}<h2>Your XI.<br>Every ball.</h2><p>The fantasy game of the HBL PSL. Two games, one season.</p><button class="btn dark" data-a="ob" data-v="1">Get started</button><button class="lnk" data-a="authLogin">I already play</button></div></div>`;
