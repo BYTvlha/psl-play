@@ -1298,6 +1298,14 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 .lgc .stage .top .lgl{background:rgba(8,54,69,.82);color:#F8F4ED;padding:4px 10px;border-radius:99px;font-size:13px}
 .lgc .teams .mid .g{font-size:32px}
 .ob .s3.two .sc .act .btn{max-width:none;width:100%;margin-top:0}
+/* v7.5: shining game labels */
+.obk.shine{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 4px 12px rgba(8,54,69,.25)}
+.obk.shine::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(77,216,255,.55) 45%,rgba(255,255,255,.9) 50%,rgba(77,216,255,.55) 55%,transparent 70%);transform:translateX(-120%);animation:obkShine 3s ease-in-out infinite}
+.dcol:nth-child(3) .obk.shine::after{animation-delay:1.5s}
+@keyframes obkShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.obk.shine::after{animation:none;display:none}}
+.lgc .vs b svg{width:26px;height:26px}
+.lgc .vs b svg{width:32px;height:32px;color:#083645}
 
 </style>
 </head>
@@ -1934,14 +1942,14 @@ function obHTML(i) {
     <div class="low panel2">${badge}${dots}<h2>Who's your<br>favourite team?</h2><p>Pick one. We'll show their matches first.</p>${grid}<button class="btn dark" data-a="ob" data-v="2" ${pick ? "" : "disabled"}>${pick ? `Next: back the ${esc(TEAMS[pick].short)}` : "Next"}</button></div></div>`; }
   if (i === 2) return `<div class="ph s2"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="full" src="assets/splash-2.webp" alt="Shadab Khan"><span class="x2">2x</span><span class="capt">Captain</span></div>
     <div class="low panel2">${badge}${dots}<span class="obk lg">Season league</span><h2>Pick your XI and captain</h2><p>Your captain scores double. Your team locks at the toss of each round's first match.</p><button class="btn dark" data-a="ob" data-v="3">Next</button></div></div>`;
-  const n3 = nextNo() || 1, TROPHY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0zM12 12v4M8 20h8M6 5H4v2a3 3 0 0 0 3 3M18 5h2v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const league = `<article class="sc lgc" aria-label="Season league"><div class="stage"><img class="lgart" src="assets/ob-league.webp" alt="Babar Azam and Shaheen Shah Afridi" width="1200" height="505"><div class="top"><span class="lgl">Season league</span><span class="chip live">10 rounds</span></div></div><span class="vs" aria-hidden="true"><b>${TROPHY}</b></span>
+  const n3 = nextNo() || 1, TROPHY = '<svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="m55.37 5.96a6.635 6.635 0 0 0 -5.72 3.29h-35.3a6.63 6.63 0 1 0 0 6.7h.6l1.83 32.7a1.008 1.008 0 0 0 .48.8l14.23 8.45a1 1 0 0 0 1.02 0l14.23-8.45a1.008 1.008 0 0 0 .48-.8l1.83-32.7h.6a6.632 6.632 0 1 0 5.72-9.99zm-46.74 11.27a4.635 4.635 0 1 1 4.63-4.63 4.639 4.639 0 0 1 -4.63 4.63zm36.63 30.77-13.26 7.87-13.26-7.87-1.79-32.05h30.1zm3.61-34.05h-33.74a7.075 7.075 0 0 0 0-2.7h33.74a7.075 7.075 0 0 0 0 2.7zm6.5 3.28a4.635 4.635 0 1 1 4.63-4.63 4.633 4.633 0 0 1 -4.63 4.63z"/><path fill="currentColor" d="m21.48 46.89 10.01 5.94a1 1 0 0 0 1.02 0l10.01-5.94a1.018 1.018 0 0 0 .49-.8l1.49-26.73a.985.985 0 0 0 -.27-.75 1 1 0 0 0 -.73-.31h-23a1 1 0 0 0 -.73.31.985.985 0 0 0 -.27.75l1.49 26.73a1.018 1.018 0 0 0 .49.8zm4.36-10.37-.57-5.94 2.61 2.94a1.017 1.017 0 0 0 .85.33.991.991 0 0 0 .77-.49l2.5-4.32 2.5 4.32a.974.974 0 0 0 .76.49 1 1 0 0 0 .85-.33l2.61-2.94-.57 5.94zm12.12 2-.14 1.44h-11.65l-.13-1.44z"/></svg>';
+  const league = `<article class="sc lgc" aria-label="Season league"><div class="stage"><img class="lgart" src="assets/ob-league.webp" alt="Babar Azam and Shaheen Shah Afridi" width="1200" height="505"><div class="top"><span></span><span class="chip live">10 rounds</span></div></div><span class="vs" aria-hidden="true"><b>${TROPHY}</b></span>
     <div class="body"><div class="teams"><span class="t"><span class="g">15</span><small>players</small></span><span class="mid"><span class="g">Rs 100m</span><small>to spend</small></span><span class="t"><span class="g">10</span><small>rounds</small></span></div>
     <div class="res"><span>Round 1 locks ${esc(FX[0].date)}, ${PSL.time(FX[0].ts)}</span></div>
     <div class="act"><button class="btn" data-a="obGo">Build my team ${ico("chev", 18)}</button></div></div></article>`;
   return `<div class="ph s3 two"><button class="skip" data-a="obDone">Skip</button>
     <div class="s3h">${dots}<h2>Two ways to play</h2><p>A season-long league, and a game for every match. Play one or both.</p></div>
-    <div class="duo"><div class="dcol"><span class="obk lg">Season league</span>${league}</div><div class="dsep" aria-hidden="true"><span>or</span></div><div class="dcol"><span class="obk md">Match day game</span>${mcard(n3)}</div></div>
+    <div class="duo"><div class="dcol"><span class="obk md shine">Season league</span>${league}</div><div class="dsep" aria-hidden="true"><span>or</span></div><div class="dcol"><span class="obk md shine">Match day game</span>${mcard(n3)}</div></div>
     <div class="s3f"><button class="lnk" data-a="obDone">Look around first</button></div></div>`;
 }
 function showOb(i = 0) { let o = $("#ob"); if (!o) { o = document.createElement("div"); o.id = "ob"; o.className = "ob"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Welcome to PSL PLAY"); document.body.appendChild(o); } o.innerHTML = obHTML(i); [["assets/splash-3.webp"], ["assets/splash-2.webp"], []][i]?.forEach(u => { const im = new Image(); im.src = u; }); o.tabIndex = -1; o.focus({ preventScroll: true }); pills(o); }
