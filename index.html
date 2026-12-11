@@ -1225,6 +1225,47 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 @keyframes xiFlow{from{background-position:0 0}to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.sc .act .btn:not(.done)::before{transition:none}.sc .act .btn:not(.done):is(:hover,:focus-visible,:active)::before{animation:none}}
 .mqu small{font-size:12px;font-weight:600;line-height:1;opacity:.85}.mqu span{line-height:1.1}
+/* ===== v7.3: league vs match day — clear difference ===== */
+.modesw{margin-top:18px;padding:22px;border-radius:30px;background:linear-gradient(110deg,#B9F86B 0%,#D9F7A0 30%,#EEF2D9 60%,#F4EDE4 100%);color:#083645}
+:root[data-theme=dark] .modesw{background:linear-gradient(110deg,#1E5A3C 0%,#164A45 40%,#0F3E4B 75%,#0B3846 100%);color:#F8F4ED}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .modesw{background:linear-gradient(110deg,#1E5A3C 0%,#164A45 40%,#0F3E4B 75%,#0B3846 100%);color:#F8F4ED}}
+.mhd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.mhd h2{font-size:clamp(26px,3vw,36px);font-weight:700}.mhd p{margin:0;opacity:.8;font-size:15px}
+.modesw .modes{margin-top:0;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:14px}
+.msep{display:grid;place-items:center;position:relative;width:44px}
+.msep::before{content:"";position:absolute;top:8px;bottom:8px;left:50%;width:2px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,rgba(8,54,69,.35) 0 6px,transparent 6px 12px)}
+:root[data-theme=dark] .msep::before{background:repeating-linear-gradient(180deg,rgba(248,244,237,.35) 0 6px,transparent 6px 12px)}
+.msep span{position:relative;width:44px;height:44px;border-radius:50%;background:#083645;color:#E3FF00;display:grid;place-items:center;font-family:Garp,sans-serif;font-weight:700;font-size:16px;box-shadow:0 0 0 5px rgba(248,244,237,.7)}
+.mode .tag{grid-column:1;justify-self:start;font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:5px 10px;border-radius:99px}
+.mode.lead{background:#F8F4ED;color:#083645;border:2px solid #083645;box-shadow:0 10px 0 -2px #E3FF00}
+.mode.lead .tag{background:#E3FF00;color:#083645}
+.mode.lead .go{background:#E3FF00;color:#083645}
+.mode.alt{background:linear-gradient(120deg,#083645 0%,#0A4A5E 55%,#057BC1 100%);color:#F8F4ED;border:2px solid #083645;box-shadow:0 10px 0 -2px #4DD8FF}
+.mode.alt .tag{background:#4DD8FF;color:#083645}
+.mode.alt .go{background:#4DD8FF;color:#083645}
+.mode.alt .m,.mode.alt .k{color:rgba(248,244,237,.85)}
+.mode .m{font-size:14px}
+@media (hover:hover) and (pointer:fine){.mode{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}.mode:hover{transform:translateY(-4px)}}
+@media (max-width:760px){.modesw{padding:16px}.modesw .modes{grid-template-columns:1fr}.msep{width:auto;height:34px}.msep::before{top:50%;bottom:auto;left:8px;right:8px;width:auto;height:2px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,rgba(8,54,69,.35) 0 6px,transparent 6px 12px)}.msep span{width:38px;height:38px;font-size:14px}}
+/* onboarding: label each game, and give match day its own green to Angelic White look */
+.obk{display:inline-block;align-self:inherit;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:99px;margin-bottom:-4px}
+.obk.lg{background:#E3FF00;color:#083645}
+.obk.md{background:#083645;color:#4DD8FF}
+.ob .s3{background:linear-gradient(160deg,#B9F86B 0%,#D9F7A0 35%,#EEF2D9 65%,#F4EDE4 100%);color:#083645;color-scheme:light}
+.ob .s3 .low h2,.ob .s3 .low p{color:#083645}
+.ob .s3 .skip{background:rgba(8,54,69,.1);color:#083645}
+.ob .s3 .dots i{background:rgba(8,54,69,.25)}.ob .s3 .dots i.on{background:#083645}
+.ob .s3 .lnk{color:#083645}
+.ob .s3 .btn.pri{background:#083645;color:#E3FF00;border-color:#083645;background-image:none}
+.modesw .mode{padding-top:20px;min-height:170px}
+.modesw .mode .v{grid-row:2/4;align-self:end;padding-top:8px}
+.modesw .mode .go{top:14px;right:14px}
+.modesw .mode .tag{white-space:nowrap;margin-right:52px}
+.modesw .mode h3{margin-top:6px}
+.modesw .mode{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;align-items:end}
+.modesw .mode .tag{grid-area:1/1/2/2;align-self:start}
+.modesw .mode h3{grid-area:2/1/3/3;padding-right:4px}
+.modesw .mode .m{grid-area:3/1/4/2;align-self:end}
+.modesw .mode .v{grid-area:3/2/4/3;align-self:end}
 
 </style>
 </head>
@@ -1781,10 +1822,11 @@ function vHome() {
       <div class="row"><a class="btn pri" href="#team">${squadDone() ? "Pick your team" : "Build your team"} ${ico("arrow", 18)}</a><a class="btn glass" href="#how">How to play</a></div></div></div>
     
   </div>
-  <div class="modes">
-    <a class="mode lead" href="#team"><span class="go">${ico("arrow", 20)}</span><span class="k">Season league</span><h3>${squadDone() ? esc(S.profile.team || "Your team") : "Build your squad"}</h3><span class="m">${squadDone() ? (me && S.played ? `Rank ${me.rank} of ${tab.length}` : "Ready for round " + (er || 1)) : "15 players · Rs 100m · 10 rounds"}</span><span class="v"><span class="g">${me ? me.total : "100m"}</span>${me ? "points" : "to spend"}</span></a>
-    <a class="mode alt" href="${n ? "#md-" + n : "#matchday"}"><span class="go">${ico("arrow", 20)}</span><span class="k">Match day</span><h3>${n ? `${tn(FX[n - 1].h)} v ${tn(FX[n - 1].a)}` : "All played"}</h3><span class="m">${n ? (S.md[n] && S.md[n].xi && S.md[n].xi.length === 11 ? "Your XI is in" : "Pick eleven · captain 2x") : "See your results"}</span><span class="v"><span class="g">Lv ${level(x)}</span>${x} XP</span></a>
-  </div>
+  <section class="modesw" aria-label="Two ways to play"><div class="mhd"><h2>Two ways to play</h2><p>One season-long league. One game for every match. Play both.</p></div><div class="modes">
+    <a class="mode lead" href="#team"><span class="go">${ico("arrow", 20)}</span><span class="tag">Season league · 10 rounds</span><h3>${squadDone() ? esc(S.profile.team || "Your team") : "Build your squad"}</h3><span class="m">${squadDone() ? (me && S.played ? `Rank ${me.rank} of ${tab.length}` : "Ready for round " + (er || 1)) : "15 players · Rs 100m · transfers between rounds"}</span><span class="v"><span class="g">${me ? me.total : "100m"}</span>${me ? "points" : "to spend"}</span></a>
+    <div class="msep" aria-hidden="true"><span>or</span></div>
+    <a class="mode alt" href="${n ? "#md-" + n : "#matchday"}"><span class="go">${ico("arrow", 20)}</span><span class="tag">Match day · one match</span><h3>${n ? `${tn(FX[n - 1].h)} v ${tn(FX[n - 1].a)}` : "All played"}</h3><span class="m">${n ? (S.md[n] && S.md[n].sub ? "Your XI is submitted" : "Pick eleven · locks at the toss") : "See your results"}</span><span class="v"><span class="g">Lv ${level(x)}</span>${x} XP</span></a>
+  </div></section>
   ${comp("More ways to play", featStrip())}
   ${lastSc ? scoreCard(lastR, lastSc) : ""}
   ${comp("Match day", `<div class="car" id="car">${up.map(mcard).join("")}${done.map(mcard).join("")}</div>`, `<button class="ibtn" data-a="car" data-v="-1" aria-label="Previous matches">${ico("left")}</button><button class="ibtn" data-a="car" data-v="1" aria-label="Next matches">${ico("arrow")}</button>`, "Pick eleven from the two teams playing. Locks at the toss.")}
@@ -1859,9 +1901,9 @@ function obHTML(i) {
     return `<div class="ph s1"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="fit" src="assets/splash-3.webp" alt="Player cards for Faheem Ashraf, Maaz Sadaqat and Haris Rauf" width="860" height="1147"></div>
     <div class="low panel2">${badge}${dots}<h2>Who's your<br>favourite team?</h2><p>Pick one. We'll show their matches first.</p>${grid}<button class="btn dark" data-a="ob" data-v="2" ${pick ? "" : "disabled"}>${pick ? `Next: back the ${esc(TEAMS[pick].short)}` : "Next"}</button></div></div>`; }
   if (i === 2) return `<div class="ph s2"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="full" src="assets/splash-2.webp" alt="Shadab Khan"><span class="x2">2x</span><span class="capt">Captain</span></div>
-    <div class="low panel2">${badge}${dots}<h2>Pick your XI and captain</h2><p>Your captain scores double. Your team locks at the toss of each round's first match.</p><button class="btn dark" data-a="ob" data-v="3">Next</button></div></div>`;
+    <div class="low panel2">${badge}${dots}<span class="obk lg">Season league</span><h2>Pick your XI and captain</h2><p>Your captain scores double. Your team locks at the toss of each round's first match.</p><button class="btn dark" data-a="ob" data-v="3">Next</button></div></div>`;
   return `<div class="ph s3 grain"><button class="skip" data-a="obDone">Skip</button><div class="art"><div style="position:absolute;inset:14% 8% 4%">${mcard(nextNo() || 1)}</div></div>
-    <div class="low" style="padding-top:28px">${dots}<h2>A game every match day</h2><p>Pick eleven from both teams, call the top scorer, earn XP and climb levels.</p><button class="btn pri" data-a="obGo">Build my team</button><button class="lnk" data-a="obDone">Look around first</button></div></div>`;
+    <div class="low" style="padding-top:28px">${dots}<span class="obk md">Match day game</span><h2>A game every match day</h2><p>Pick eleven from both teams, add up to two super subs, earn XP and climb levels.</p><button class="btn pri" data-a="obGo">Build my team</button><button class="lnk" data-a="obDone">Look around first</button></div></div>`;
 }
 function showOb(i = 0) { let o = $("#ob"); if (!o) { o = document.createElement("div"); o.id = "ob"; o.className = "ob"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Welcome to PSL PLAY"); document.body.appendChild(o); } o.innerHTML = obHTML(i); [["assets/splash-3.webp"], ["assets/splash-2.webp"], []][i]?.forEach(u => { const im = new Image(); im.src = u; }); o.tabIndex = -1; o.focus({ preventScroll: true }); pills(o); }
 function closeOb() { const o = $("#ob"); if (o) o.remove(); S.ob = true; save(); try { sessionStorage.setItem("psl-intro", "1"); } catch (e) { } const h = $("#main h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
