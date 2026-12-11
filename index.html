@@ -1325,6 +1325,10 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 .ob .tg.has-pill>.pill,.auth .tg.has-pill>.pill{box-shadow:0 12px 24px -8px rgba(150,190,0,.6),0 2px 6px rgba(8,54,69,.08);transition:transform .42s cubic-bezier(.34,1.3,.5,1),width .42s cubic-bezier(.34,1.3,.5,1),height .3s ease,box-shadow .3s}
 .ob .tg button.on img,.auth .tg button.on img{filter:drop-shadow(0 4px 6px rgba(8,54,69,.18))}
 .ob .tg button.on,.auth .tg button.on{border-color:transparent;background:transparent}
+/* v7.8: PSL PLAY logo badge on onboarding slides */
+.ob .badge.lgb{width:auto;height:auto;padding:12px 18px;border-radius:22px;background:#083645;display:grid;place-items:center;box-shadow:0 10px 24px rgba(8,54,69,.28)}
+.ob .badge.lgb img{height:44px;width:auto;display:block}
+@media (min-width:821px){.ob .badge.lgb{padding:10px 16px;border-radius:18px}.ob .badge.lgb img{height:40px}}
 
 </style>
 </head>
@@ -1951,7 +1955,7 @@ function formTable(n) {
 /* ---------- splash & onboarding ---------- */
 function obHTML(i) {
   const dots = `<div class="dots">${[1, 2, 3].map(k => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div>`;
-  const badge = `<span class="badge"><span style="font-family:Garp;font-weight:700;color:var(--lj);font-size:19px">PLAY</span></span>`;
+  const badge = `<span class="badge lgb"><img src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392"></span>`;
   if (i === 0) return `<div class="ph s0"><button class="skip" data-a="obDone">Skip</button>
     <div class="art"><picture><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="1200px"><img class="full" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi"></picture><img class="obl" src="assets/logo-light.svg" alt="" width="1150" height="392"></div>
     <div class="low panel2">${badge}<h2>Your XI.<br>Every ball.</h2><p>The fantasy game of the HBL PSL. Two games, one season.</p><button class="btn dark" data-a="ob" data-v="1">Get started</button><button class="lnk" data-a="authLogin">I already play</button></div></div>`;
@@ -1960,7 +1964,7 @@ function obHTML(i) {
     return `<div class="ph s1"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="fit" src="assets/splash-3.webp" alt="Player cards for Faheem Ashraf, Maaz Sadaqat and Haris Rauf" width="860" height="1147"></div>
     <div class="low panel2">${badge}${dots}<h2>Who's your<br>favourite team?</h2><p>Pick one. We'll show their matches first.</p>${grid}<button class="btn dark" data-a="ob" data-v="2" ${pick ? "" : "disabled"}>${pick ? `Next: back the ${esc(TEAMS[pick].short)}` : "Next"}</button></div></div>`; }
   if (i === 2) return `<div class="ph s2"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="full" src="assets/splash-2.webp" alt="Shadab Khan"><span class="x2">2x</span><span class="capt">Captain</span></div>
-    <div class="low panel2">${badge}${dots}<span class="obk lg">Season league</span><h2>Pick your XI and captain</h2><p>Your captain scores double. Your team locks at the toss of each round's first match.</p><button class="btn dark" data-a="ob" data-v="3">Next</button></div></div>`;
+    <div class="low panel2">${badge}${dots}<span class="obk md shine">Season league</span><h2>Pick your XI and captain</h2><p>Your captain scores double. Your team locks at the toss of each round's first match.</p><button class="btn dark" data-a="ob" data-v="3">Next</button></div></div>`;
   const n3 = nextNo() || 1, TROPHY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0zM12 12v4M8 20h8M6 5H4v2a3 3 0 0 0 3 3M18 5h2v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const league = `<article class="sc lgc" aria-label="Season league"><div class="stage"><img class="lgart" src="assets/ob-league.webp" alt="Babar Azam and Shaheen Shah Afridi" width="1200" height="505"><div class="top"><span></span><span class="chip live">10 rounds</span></div></div><span class="vs" aria-hidden="true"><b>${TROPHY}</b></span>
     <div class="body"><div class="teams"><span class="t"><span class="g">15</span><small>players</small></span><span class="mid"><span class="g">Rs 100m</span><small>to spend</small></span><span class="t"><span class="g">10</span><small>rounds</small></span></div>
