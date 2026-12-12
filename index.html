@@ -1693,6 +1693,74 @@ a>.ts{display:none}
 .fx .tm .lg{width:46px;height:42px;padding:4px;border-radius:12px;background:var(--surf)}
 .fx .mid{min-width:132px}
 @media (max-width:520px){.fx{gap:8px}.fx .tm .lg{width:36px;height:34px;padding:3px;border-radius:10px}.fx .tm b{font-size:18px}.fx .mid{min-width:96px}.fx .mid .g{font-size:19px}.fx .mid small{font-size:11.5px}.fx .tm small{font-size:12px}}
+/* v7.27 My Leagues dropdown + page */
+.ndd{position:relative;flex:none}
+.nddb{display:flex;align-items:center;gap:7px;padding:10px 10px;border:0;border-radius:14px;background:none;font:inherit;font-weight:500;font-size:15px;color:var(--mute);white-space:nowrap;cursor:pointer;line-height:1}
+.nddb svg{width:19px;height:19px;flex:none}.nddb .cv{width:12px;height:12px;padding:0;margin:0;transition:transform .2s}
+.nddb:hover,.ndd.open .nddb,.ndd:focus-within .nddb{color:var(--ink);background:var(--surf)}
+.nddb.on{color:#083645;background:var(--lj)}
+.ndd:hover .cv,.ndd.open .cv{transform:rotate(180deg)}
+.nddp{position:absolute;top:calc(100% + 8px);left:50%;width:390px;transform:translate(-50%,6px);opacity:0;visibility:hidden;pointer-events:none;z-index:60;padding:8px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 48px -16px rgba(8,54,69,.35);transition:opacity .18s,transform .22s cubic-bezier(.3,1.3,.5,1),visibility .18s}
+.nddp::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.ndd:hover .nddp,.ndd.open .nddp,.ndd:focus-within .nddp{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.pvit{padding:10px;border-radius:16px;transition:background .15s}
+.pvit:hover{background:var(--surf)}
+.pvmain{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink)}
+.pvmain>span:last-child{display:grid;gap:2px}.pvmain b{font-size:16px;font-weight:700}.pvmain small{color:var(--mute);font-size:13px;line-height:1.35;white-space:normal}
+.pvic{--pvbg:#E3FF00;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#E3FF00,#B8F04A);color:#083645;flex:none}
+.pvic svg{width:24px;height:24px}.pvic.big{width:58px;height:58px;border-radius:18px}.pvic.big svg{width:32px;height:32px}
+.pvit:nth-child(2) .pvic,.pvhero.room .pvic,.pvdh.room .pvprev .pvic{--pvbg:#4DD8FF;background:linear-gradient(135deg,#4DD8FF,#057BC1);color:#083645}
+.pvacts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0 54px}
+.pvacts button,.pvacts a{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer}
+.pvacts svg{width:14px;height:14px}
+.pvacts button:first-child{background:#083645;color:#E3FF00;border-color:#083645}
+.pvacts button:hover,.pvacts a:hover{transform:translateY(-1px)}
+@media (max-width:1460px){.nddb svg:not(.cv){display:none}.nddb{padding:10px 9px}}
+@media (max-width:1180px){.nddb{padding:9px 6px;font-size:14px}}
+@media (max-width:1060px){.nddb{padding:8px 4px;font-size:13px}}
+.pvb{display:grid;place-items:center;border-radius:30%;background:var(--c);color:var(--i);font-family:Garp,Inter,sans-serif;font-weight:700;font-size:calc(var(--s,44px)*.4);flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.pvw{display:grid;gap:14px;max-width:900px}
+.pvhero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;padding:18px;border-radius:24px;background:linear-gradient(135deg,#083645,#06507A 60%,#057BC1);color:#F8F4ED}
+.pvhero h2{font-size:28px;margin:0;color:#fff}.pvhero p{margin:4px 0 0;opacity:.9}
+.pvha{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.pvha .btn{display:inline-flex;align-items:center;gap:6px}.pvha .btn svg{width:18px;height:18px}
+.pvha .btn:not(.pri){background:rgba(248,244,237,.12);color:#F8F4ED;border-color:rgba(248,244,237,.35)}
+.pvlist{display:grid;gap:8px}
+.pvcard{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .18s,border-color .2s}
+.pvcard:hover{transform:translateY(-2px);border-color:#057BC1}
+.pvct{flex:1;min-width:0;display:grid}.pvct b{font-size:17px}.pvct small{color:var(--mute);font-size:13px}
+.pvrk{display:grid;justify-items:end}.pvrk small{font-size:11.5px;color:var(--mute)}.pvrk b{font-family:Garp,Inter,sans-serif;font-size:26px}.pvrk i{font-style:normal;font-size:14px;opacity:.55}
+.pvdh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border-radius:22px;background:var(--surf)}
+.pvdt h2{font-size:clamp(24px,3vw,32px);margin:4px 0 2px}.pvdt small{color:var(--mute)}
+.pvcode{display:grid;justify-items:end;gap:4px;text-align:right}.pvcode small{font-size:12px;color:var(--mute)}.pvcode b{font-family:ui-monospace,Menlo,monospace;font-size:24px;letter-spacing:.12em;padding:4px 10px;border-radius:10px;border:1.5px dashed #057BC1;background:var(--card)}
+.pvcode .row{gap:6px}.pvcode .btn svg{width:14px;height:14px;margin-right:4px}
+@media (max-width:640px){.pvdh{grid-template-columns:auto minmax(0,1fr)}.pvcode{grid-column:1/-1;justify-items:start;text-align:left}}
+.mv{display:inline-flex;align-items:center;gap:1px;font-size:11px;font-weight:700;margin-left:4px;vertical-align:middle}.mv svg{width:10px;height:10px}.mv.u{color:#2E9E4F}.mv.d{color:#E53935}
+.crown{display:inline-flex;vertical-align:-2px;color:#F2A100}.crown svg{width:16px;height:16px}
+.pvx{border:0;background:var(--surf);color:var(--mute);width:28px;height:28px;border-radius:8px;cursor:pointer}.pvx:hover{background:#E53935;color:#fff}
+.pvadm{gap:8px}.pvadm .btn.dgr{width:auto}
+.pvform{display:grid;gap:8px}
+.pvprev{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.pvcols{display:flex;gap:8px}.pvcols button{width:34px;height:34px;border-radius:30%;border:2px solid transparent;background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.pvcols button.on{border-color:var(--ink);transform:scale(1.08)}
+.pvjc{font-family:ui-monospace,Menlo,monospace;font-size:26px;letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.pvform .big{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}.pvform .big svg{width:18px;height:18px}
+.pvstrip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);margin-bottom:14px}
+.pvstrip>span:nth-child(2){flex:1;min-width:180px;display:grid}.pvstrip small{color:var(--mute);font-size:13px}
+.pvstrip .btn{display:inline-flex;align-items:center;gap:6px}.pvstrip .btn svg{width:16px;height:16px}
+.pvstrip .row{gap:6px;flex-wrap:wrap}
+.nav{align-items:center}
+.nav .nddp svg{display:block}
+.nav .nddp .pvacts svg{display:inline-block}
+.nav .nddp .pvic svg{width:24px;height:24px}
+.nav .ndd{display:flex;align-items:center}.nav .nddb{height:auto;min-height:0;max-height:44px}
+/* nav fit with My Leagues */
+.hdr .wrap{max-width:1640px}
+.nav .ns{display:none}
+@media (max-width:1700px){.nav a svg{display:none}.nddb svg:not(.cv){display:none}.nav a{padding:10px 9px}.nddb{padding:10px 9px}}
+@media (max-width:1700px){.nav a.nmore svg{display:block}}
+@media (max-width:1300px){.nav .nl{display:none}.nav .ns{display:inline}.nav a.nmore{padding:10px 8px}.nav a.nmore .ns{display:none}.nav a{padding:9px 7px}.nddb{padding:9px 7px;font-size:14px}}
+@media (max-width:1060px){.nav a,.nddb{padding:8px 5px;font-size:13.5px}}
 
 </style>
 </head>
@@ -2190,7 +2258,7 @@ const formSum = id => sum((PSL.D.form[id] || []).map(v => v || 0));
 const p10 = id => PSL.D.psl10[id] || [0, 0, 0, 0, 0];
 
 /* ---------- shell ---------- */
-const NAV = [["home", "Home", "home"], ["team", "League squad", "team"], ["matchday", "Match day squad", "md"], ["points", "Points", "pts"], ["fixtures", "Fixtures", "fx"], ["stats", "Stats", "stats"], ["leagues", "Leaderboards", "lg"], ["more", "More", "more"]];
+const NAV = [["home", "Home", "home"], ["team", "League squad", "team", "League"], ["matchday", "Match day squad", "md", "Match day"], ["points", "Points", "pts"], ["fixtures", "Fixtures", "fx"], ["stats", "Stats", "stats"], ["leagues", "Leaderboards", "lg", "Ranks"], ["more", "More", "more", ""]];
 const TABS = [["home", "Home", "home"], ["team", "League squad", "team", "League"], ["matchday", "Match day squad", "md", "Match day"], ["fixtures", "Fixtures", "fx"], ["more", "More", "more"]];
 const navi = (k, s = 22) => `<svg viewBox="${NAVI[k][0]}" width="${s}" height="${s}" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${NAVI[k][1]}</svg>`;
 const STAR = { MS: "p80", PZ: "p36", KK: "p95", HK: "p3", RP: "p129", QG: "p66", IU: "p19", LQ: "p108" };
@@ -2203,8 +2271,8 @@ const PHOTO_OF = Object.fromEntries(Object.entries(STAR).map(([t, id]) => [id, t
 const PLW = { HK: 430, IU: 547, KK: 496, LQ: 504, MS: 480, PZ: 399, QG: 491, RP: 466 }, LGW = { HK: 100, IU: 105, KK: 174, LQ: 116, MS: 168, PZ: 99, QG: 94, RP: 120 };
 const photo = (t, cls = "") => `<img src="assets/pl-${t}.webp" alt="${esc(P[STAR[t]].name)}, ${esc(TEAMS[t].name)}" class="${cls}" loading="lazy" width="${PLW[t]}" height="900">`;
 function shell() {
-  const x = xp(), isOn = k => ui.view === k || (k === "matchday" && ui.view.startsWith("md-")) || (k === "more" && ["how", "predict", "quiz", "challenges", "trivia", "rewards", "intel", "wallet", "more"].includes(ui.view) && !(ui.view === "more" && false));
-  $("#nav").innerHTML = NAV.map(([k, l, i]) => `<a href="#${k}" class="${isOn(k) ? "on" : ""}">${i ? navi(i, 18) : ""}${l}</a>`).join("");
+  const x = xp(), isOn = k => ui.view === k || (k === "matchday" && ui.view.startsWith("md-")) || (k === "more" && ["how", "predict", "quiz", "challenges", "trivia", "rewards", "intel", "wallet", "more", "private"].includes(ui.view) && !(ui.view === "more" && false));
+  $("#nav").innerHTML = NAV.map(([k, l, i, sh]) => `<a href="#${k}" class="${isOn(k) && !(k === "more" && ui.view === "private") ? "on" : ""}${sh === "" ? " nmore" : ""}" aria-label="${l}">${i ? navi(i, 18) : ""}${sh != null ? `<span class="nl">${l}</span><span class="ns">${sh}</span>` : l}</a>${k === "leagues" ? pvMenu() : ""}`).join("");
   const tabs = $("#tabs");
   if (!tabs.querySelector("a")) { tabs.innerHTML = `<i class="ind" aria-hidden="true"></i>` + TABS.map(([k, l, i, sh]) => `<a href="#${k}" data-k="${k}" aria-label="${l}">${navi(i)}<span>${sh ? `<i class="tl">${l}</i><i class="ts">${sh}</i>` : l}</span></a>`).join(""); if (window.ResizeObserver) new ResizeObserver(moveInd).observe(tabs); tabs.querySelectorAll("a").forEach(a => a.addEventListener("transitionend", moveInd)); }
   tabs.querySelectorAll("a").forEach(a => { const on = isOn(a.dataset.k); a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
@@ -2713,6 +2781,139 @@ const fico = (k, s = 22) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}"
 const FREEFEAT = 1;
 const featStrip = () => `<div class="fstrip">${FEATS.map(([k, l, d, i]) => `<a class="ftile" href="#${k}"><span class="fi">${fico(i, 24)}</span><b>${l}</b><small>${d}</small></a>`).join("")}</div>`;
 
+/* ---------- v7.27: My Leagues — Friends Leagues (season) and Match Day Rooms (one match) ---------- */
+const PVI = {
+  my: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="7.5" r="3.3" fill="currentColor"/><path d="M2 19.2c0-3.7 2.9-6.3 6.5-6.3S15 15.5 15 19.2c0 .5-.4.8-.8.8H2.8c-.4 0-.8-.3-.8-.8z" fill="currentColor"/><circle cx="16.6" cy="6.8" r="2.7" fill="currentColor" opacity=".75"/><path d="M14.2 12.7a6 6 0 0 1 2.4-.5c3.1 0 5.4 2.2 5.4 5.4 0 .4-.3.7-.7.7h-4.6c-.2-2.2-1.1-4.2-2.5-5.6z" fill="currentColor" opacity=".75"/></svg>`,
+  league: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v4.2a5 5 0 0 1-3.7 4.8v2.7h2.9a1 1 0 0 1 1 1V18H6.8v-1.8a1 1 0 0 1 1-1h2.9v-2.7A5 5 0 0 1 7 7.7z" fill="currentColor"/><path d="M7 5H4.2v1.6A3.6 3.6 0 0 0 7.4 10M17 5h2.8v1.6a3.6 3.6 0 0 1-3.2 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="5.5" y="19" width="13" height="2.2" rx="1.1" fill="currentColor"/><circle cx="9.9" cy="6.6" r="1.2" fill="var(--pvbg,#fff)"/><circle cx="14.1" cy="6.6" r="1.2" fill="var(--pvbg,#fff)"/></svg>`,
+  room: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10.5a8 8 0 0 1 16 0V21h-3.4v-10a4.6 4.6 0 0 0-9.2 0v10z" fill="currentColor"/><circle cx="12" cy="16.6" r="2.9" fill="currentColor"/><path d="M10.2 15.2c1.2.9 1.2 2.1 0 3M13.8 15.2c-1.2.9-1.2 2.1 0 3" fill="none" stroke="var(--pvbg,#fff)" stroke-width=".9" stroke-linecap="round"/><path d="M2.5 21h19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 1.6l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1 1.5-.2z" fill="currentColor"/></svg>`,
+  join: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l4 4-4 4M14 12H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  share: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.6" fill="currentColor"/><circle cx="18" cy="5.5" r="2.6" fill="currentColor"/><circle cx="18" cy="18.5" r="2.6" fill="currentColor"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4" stroke="currentColor" stroke-width="1.8"/></svg>`,
+  up: `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5l4 5H2z" fill="currentColor"/></svg>`,
+  down: `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5l4-5H2z" fill="currentColor"/></svg>`,
+  crown: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/></svg>`
+};
+const PVCOL = ["#E3FF00", "#4DD8FF", "#057BC1", "#083645", "#0B6B3A", "#F28A00"];
+const PVINK = ["#083645", "#083645", "#F8F4ED", "#E3FF00", "#F8F4ED", "#3E1A00"];
+function pvStore() { S.pv = S.pv || { leagues: [], rooms: [] }; return S.pv; }
+function pvCode(kind) { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let c = kind === "room" ? "R" : "F"; for (let i = 0; i < 5; i++) c += A[Math.floor(Math.random() * A.length)]; return c; }
+function pvSeedMembers(code, n) { const rnd = PSL.rng(seedOf("pv:" + code)), pool = [...PSL.SAMPLES]; const out = []; while (out.length < n && pool.length) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0].id); return out; }
+const pvBadge = (g, size = 44) => `<span class="pvb" style="--c:${PVCOL[g.col % 6]};--i:${PVINK[g.col % 6]};--s:${size}px;width:${size}px;height:${size}px">${esc((g.name || "?").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase())}</span>`;
+const smp = id => PSL.SAMPLES.find(s => s.id === id);
+/* Friends League table: points from its start round */
+function pvLeagueTable(g) {
+  const me = { id: "me", name: S.profile.name || "You", team: S.profile.team || "Your team", fav: S.profile.fav };
+  const rowsAt = upTo => {
+    const lr = upTo ? fxRound(upTo) : 0;
+    const rs = [me, ...g.members.map(smp).filter(Boolean)].map(m => {
+      let total = 0, last = 0;
+      if (m.id === "me") { for (let r = g.from; r <= NR; r++) { if (!upTo || RS[r - 1] > upTo) continue; const s = r <= lastRoundStarted() ? myRound(r) : null; const v = s ? s.total : 0; total += v; if (r === lr) last = v; } }
+      else { const ss = PSL.sampleSeason(m, upTo); ss.byR.forEach((v, i) => { if (i + 1 >= g.from && v != null) { total += v; if (i + 1 === lr) last = v; } }); }
+      return { ...m, total, last };
+    });
+    rs.sort((a, b) => b.total - a.total || (a.id === "me" ? -1 : b.id === "me" ? 1 : a.name.localeCompare(b.name))); rs.forEach((r, i) => r.rank = i + 1); return rs;
+  };
+  const now = rowsAt(S.played), lr = S.played ? fxRound(S.played) : 0, prevUp = lr > g.from ? RS[lr - 1] - 1 : 0, prev = prevUp ? rowsAt(prevUp) : null;
+  if (prev) now.forEach(r => { const p = prev.find(x => x.id === r.id); r.mv = p ? p.rank - r.rank : 0; });
+  return now;
+}
+/* Match Day Room table: one match */
+function pvRoomTable(g) {
+  const played = g.no <= S.played, rows = [];
+  const e = S.md[g.no], mine = e && e.xi && e.xi.length === 11;
+  rows.push({ id: "me", name: S.profile.name || "You", team: S.profile.team || "Your XI", fav: S.profile.fav, ok: mine, total: played && mine ? PSL.mdScore(e, g.no) : 0, sub: !!(e && e.sub) });
+  g.members.map(smp).filter(Boolean).forEach(s => { const x = PSL.sampleMD(s, g.no); rows.push({ id: s.id, name: s.name, team: s.team, fav: s.fav, ok: !!x, total: played && x ? PSL.mdScore(x, g.no) : 0, sub: true }); });
+  if (played) { rows.sort((a, b) => b.total - a.total || (a.id === "me" ? -1 : 1)); rows.forEach((r, i) => r.rank = i + 1); } else rows.forEach((r, i) => r.rank = i + 1);
+  return rows;
+}
+function pvMenu() {
+  const st = pvStore();
+  const it = (k, ic, title, desc, n, what) => `<div class="pvit"><a class="pvmain" href="#private" data-a="pvTab" data-v="${k}"><span class="pvic">${ic}</span><span><b>${title}</b><small>${desc}</small></span></a><div class="pvacts"><button data-a="pvNew" data-v="${k}">${PVI.plus}Create</button><button data-a="pvJoin" data-v="${k}">${PVI.join}Join with code</button><a href="#private" data-a="pvTab" data-v="${k}">${n ? `Yours (${n})` : `My ${what}`}</a></div></div>`;
+  return `<div class="ndd" id="ndd"><button class="nddb${ui.view === "private" ? " on" : ""}" data-a="nddT" aria-haspopup="true" aria-expanded="false" aria-controls="nddp">${PVI.my}<span>My Leagues</span><svg class="cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="nddp" id="nddp" role="menu">${it("league", PVI.league, "Friends League", "Play the whole season with friends. One table, your league squads.", st.leagues.length, "leagues")}${it("room", PVI.room, "Match Day Room", "One match, your crew. Match day XIs, settled at the final ball.", st.rooms.length, "rooms")}</div></div>`;
+}
+function vPrivate() {
+  const st = pvStore(), tab = ui.pvt || "league", sel = ui.pvId ? [...st.leagues, ...st.rooms].find(g => g.id === ui.pvId) : null;
+  const tabs = [["league", "Friends Leagues"], ["room", "Match Day Rooms"]].map(([k, l]) => `<button class="${tab === k && !sel ? "on" : ""}" data-a="pvTab" data-v="${k}">${l}</button>`).join("");
+  const head = banner("My Leagues", "Private competitions with your friends: a Friends League for the season, or a Match Day Room for one match.", ["LQ", "KK"], tabs);
+  const wrap = h => head + `<section class="band" style="padding-top:16px"><div class="wrap pvw">${h}</div></section>`;
+  if (sel) return wrap(pvDetail(sel));
+  const list = tab === "league" ? st.leagues : st.rooms, isL = tab === "league";
+  const card = g => { const t = isL ? pvLeagueTable(g) : pvRoomTable(g), me = t.find(r => r.id === "me"), f = isL ? null : FX[g.no - 1]; return `<button class="pvcard" data-a="pvOpen" data-v="${g.id}">${pvBadge(g)}<span class="pvct"><b>${esc(g.name)}</b><small>${isL ? `From round ${g.from} · ${g.members.length + 1} managers` : `Match ${g.no} · ${tn(f.h)} v ${tn(f.a)} · ${g.members.length + 1} in the room`}</small></span><span class="pvrk"><small>${isL ? "Your rank" : g.no <= S.played ? "Finished" : "Your rank"}</small><b>${(isL ? S.played : g.no <= S.played) ? `${me.rank}<i>/${t.length}</i>` : "–"}</b></span></button>`; };
+  const hero = `<div class="pvhero ${tab}"><span class="pvic big">${isL ? PVI.league : PVI.room}</span><div><h2>${isL ? "Friends League" : "Match Day Room"}</h2><p>${isL ? "Your league squads go head to head all season. Same points as the main game, your own table." : "Pick a match, invite your crew, and settle it with match day XIs. The table is final after the last ball."}</p></div><div class="pvha"><button class="btn pri" data-a="pvNew" data-v="${tab}">${PVI.plus}Create ${isL ? "league" : "room"}</button><button class="btn" data-a="pvJoin" data-v="${tab}">${PVI.join}Join with code</button></div></div>`;
+  return wrap(`${hero}${list.length ? `<div class="pvlist">${list.map(card).join("")}</div>` : `<div class="empty">No ${isL ? "Friends Leagues" : "Match Day Rooms"} yet. Create one and share the code, or join a friend's with theirs.</div>`}`);
+}
+function pvDetail(g) {
+  const isL = g.kind === "league", t = isL ? pvLeagueTable(g) : pvRoomTable(g), f = isL ? null : FX[g.no - 1], played = isL ? S.played > 0 : g.no <= S.played;
+  const status = isL ? (S.played ? `After round ${fxRound(S.played)}` : "Starts when round " + g.from + " is played") : played ? `${tn(PSL.sim(g.no).winner)} won · final table` : S.tossed === g.no ? "Locked at the toss · waiting for the result" : `Locks at the toss · ${esc(f.date)}, ${PSL.time(f.ts)} PKT`;
+  const rows = t.map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td><span class="rk${played && r.rank <= 3 ? " t" + r.rank : ""}">${played ? r.rank : "–"}</span>${isL && r.mv ? `<span class="mv ${r.mv > 0 ? "u" : "d"}" aria-label="${r.mv > 0 ? "Up" : "Down"} ${Math.abs(r.mv)}">${r.mv > 0 ? PVI.up : PVI.down}${Math.abs(r.mv)}</span>` : ""}</td><td><div class="pc">${r.fav ? kit(r.fav) : ""}<span><b>${esc(r.team)}${!isL && played && r.rank === 1 ? ` <i class="crown">${PVI.crown}</i>` : ""}</b><small>${esc(r.name)}${!isL && !played ? (r.id === "me" ? (r.ok ? (r.sub ? " · XI submitted" : " · XI picked") : " · no XI yet") : " · XI in") : ""}</small></span></div></td>${isL ? `<td class="r hm">${r.last}</td>` : ""}<td class="r g" style="font-size:22px">${played ? fmt(Math.round(r.total)) : "–"}</td>${g.own && r.id !== "me" ? `<td class="r"><button class="pvx" data-a="pvKick" data-v="${r.id}" aria-label="Remove ${esc(r.team)}">✕</button></td>` : g.own ? "<td></td>" : ""}</tr>`).join("");
+  const me = t.find(r => r.id === "me");
+  return `<button class="cxback" data-a="pvBack">‹ All ${isL ? "Friends Leagues" : "Match Day Rooms"}</button>
+  <div class="pvdh ${g.kind}">${pvBadge(g, 64)}<div class="pvdt"><span class="chip">${isL ? "Friends League" : "Match Day Room"}</span><h2>${esc(g.name)}</h2><small>${isL ? `Season, from round ${g.from}` : `Match ${g.no} · ${tn(f.h)} v ${tn(f.a)}`} · ${status}</small></div>
+  <div class="pvcode"><small>Invite code</small><b>${g.code}</b><div class="row"><button class="btn sm" data-a="pvCopy" data-v="${g.id}">Copy</button><button class="btn sm pri" data-a="pvShare" data-v="${g.id}">${PVI.share}Share</button></div></div></div>
+  ${played && me ? `<div class="note good">You're <b>${ord(me.rank)}</b> of ${t.length}${isL ? "" : " in this room"}.</div>` : ""}
+  ${!isL && !played && !(me && me.ok) ? `<div class="note">Pick your match day XI for match ${g.no} to play in this room. <a href="#md-${g.no}">Pick my XI</a></div>` : ""}
+  <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb pvt"><thead><tr><th>#</th><th>Manager</th>${isL ? `<th class="r hm">${S.played ? "Round " + fxRound(S.played) : "Last round"}</th>` : ""}<th class="r">${isL ? "Total" : "Points"}</th>${g.own ? "<th></th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div></div>
+  ${g.own && t.length < 3 ? `<div class="note">Only you so far. Share the code with friends. <button class="btn sm" data-a="pvDemo" data-v="${g.id}">Add 5 sample friends (demo)</button></div>` : ""}
+  <div class="row pvadm">${g.own ? `<button class="btn sm" data-a="pvRename" data-v="${g.id}">Rename</button><button class="btn sm dgr" data-a="pvDel" data-v="${g.id}"><span>Delete ${isL ? "league" : "room"}</span></button>` : `<button class="btn sm dgr" data-a="pvDel" data-v="${g.id}"><span>Leave</span></button>`}</div>
+  <p class="mute" style="font-size:13px">Friends who join are sample managers in this demo, scored by the same simulation on this device.</p>`;
+}
+function pvNewSheet(kind, name = "", col = 0, extra) {
+  const isL = kind === "league", er = editRound() || 1, ups = FX.filter(f => f.no > S.played).slice(0, 8);
+  const pick = isL ? `<label class="m" for="pvfrom">Starts from</label><select class="inp" id="pvfrom">${Array.from({ length: NR - er + 1 }, (_, i) => er + i).map(r => `<option value="${r}" ${r === (extra || er) ? "selected" : ""}>Round ${r}${r === er ? " (next)" : ""}</option>`).join("")}</select>`
+    : `<label class="m" for="pvmatch">Match</label><select class="inp" id="pvmatch">${ups.map(f => `<option value="${f.no}" ${f.no === (extra || ups[0].no) ? "selected" : ""}>Match ${f.no} · ${tn(f.h)} v ${tn(f.a)} · ${esc(f.date)}</option>`).join("")}</select>`;
+  openSheet(`<div class="bh"><h2>${isL ? "Create a Friends League" : "Create a Match Day Room"}</h2><button class="ibtn" data-a="close" aria-label="Close">${ico("x")}</button></div>
+  <div class="pvform"><div class="pvprev">${pvBadge({ name: name || (isL ? "Friends League" : "Match Day Room"), col }, 56)}<span class="pvic">${isL ? PVI.league : PVI.room}</span></div>
+  <label class="m" for="pvname">Name</label><input class="inp" id="pvname" maxlength="28" placeholder="${isL ? "e.g. Office Tape Ball XI" : "e.g. Friday night crew"}" value="${esc(name)}">
+  ${pick}
+  <span class="m">Badge colour</span><div class="pvcols" role="radiogroup" aria-label="Badge colour">${PVCOL.map((c, i) => `<button role="radio" aria-checked="${i === col}" class="${i === col ? "on" : ""}" style="--c:${c}" data-a="pvCol" data-v="${kind}:${i}" aria-label="Colour ${i + 1}"></button>`).join("")}</div>
+  <button class="btn pri big" data-a="pvCreate" data-v="${kind}">${PVI.plus}Create ${isL ? "league" : "room"}</button></div>`);
+}
+function pvJoinSheet(kind, code = "") {
+  openSheet(`<div class="bh"><h2>Join with a code</h2><button class="ibtn" data-a="close" aria-label="Close">${ico("x")}</button></div>
+  <div class="pvform"><p class="mute" style="margin:0">Ask your friend for the 6-character code. Friends League codes start with <b>F</b>, Match Day Room codes with <b>R</b>.</p>
+  <label class="sr" for="pvjc">Invite code</label><input class="inp pvjc" id="pvjc" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="${kind === "room" ? "R7KQ2X" : "F7KQ2X"}" value="${esc(code)}">
+  <button class="btn pri big" data-a="pvJoinGo">${PVI.join}Join</button></div>`);
+  setTimeout(() => { const i = $("#pvjc"); i && i.focus(); }, 60);
+}
+function pvAct(a, v, el) {
+  const st = pvStore();
+  const find = id => [...st.leagues, ...st.rooms].find(g => g.id === id);
+  const go = () => { if (location.hash !== "#private") location.hash = "#private"; else render(); };
+  switch (a) {
+    case "nddT": { const d = $("#ndd"), open = !d.classList.contains("open"); d.classList.toggle("open", open); el.setAttribute("aria-expanded", open); return true; }
+    case "pvTab": ui.pvt = v; ui.pvId = null; $("#ndd") && $("#ndd").classList.remove("open"); go(); return true;
+    case "pvOpen": ui.pvId = v; render(); scrollTo(0, 0); return true;
+    case "pvBack": ui.pvId = null; render(); return true;
+    case "pvNew": $("#ndd") && $("#ndd").classList.remove("open"); if (v === "room" && !FX.some(f => f.no > S.played)) { toast("The season is over: no matches left for a room."); return true; } pvNewSheet(v); return true;
+    case "pvCol": { const [k, i] = v.split(":"), n = $("#pvname") ? $("#pvname").value : "", x = k === "league" ? +($("#pvfrom") || {}).value : +($("#pvmatch") || {}).value; pvNewSheet(k, n, +i, x); return true; }
+    case "pvCreate": {
+      const isL = v === "league", name = ($("#pvname").value || "").trim(); if (!name) { toast("Give it a name first"); $("#pvname").focus(); return true; }
+      const col = Math.max(0, [...document.querySelectorAll(".pvcols button")].findIndex(b => b.classList.contains("on")));
+      const g = { id: "pv" + Date.now().toString(36), kind: v, name, col, code: pvCode(v), own: true, members: [] };
+      if (isL) { g.from = +$("#pvfrom").value; st.leagues.unshift(g); } else { g.no = +$("#pvmatch").value; st.rooms.unshift(g); }
+      save(); closeSheet(); ui.pvt = v; ui.pvId = g.id; go(); toast(`${isL ? "Friends League" : "Match Day Room"} created. Code ${g.code}`); return true;
+    }
+    case "pvJoin": $("#ndd") && $("#ndd").classList.remove("open"); pvJoinSheet(v); return true;
+    case "pvJoinGo": {
+      const code = ($("#pvjc").value || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); if (code.length !== 6 || !/^[FR]/.test(code)) { toast("Codes are 6 characters and start with F or R"); return true; }
+      const ex = [...st.leagues, ...st.rooms].find(g => g.code === code); if (ex) { closeSheet(); ui.pvt = ex.kind; ui.pvId = ex.id; go(); toast("You're already in this one"); return true; }
+      const isL = code[0] === "F", rnd = PSL.rng(seedOf("pvn:" + code)), names = isL ? ["Gali Champions", "Office Tape Ball XI", "Sunday Sixers", "Hostel Legends", "Chai Break League", "Mohalla Masters"] : ["Friday Night Crew", "Cousins Room", "Last Ball Club", "Super Over Squad", "Boundary Bros", "Night Match Room"];
+      const g = { id: "pv" + Date.now().toString(36), kind: isL ? "league" : "room", name: names[Math.floor(rnd() * names.length)], col: Math.floor(rnd() * 6), code, own: false, members: pvSeedMembers(code, 5 + Math.floor(rnd() * 7)) };
+      if (isL) { g.from = Math.max(1, Math.min(NR, (S.played ? fxRound(S.played) : 1) - Math.floor(rnd() * 2))); st.leagues.unshift(g); } else { const ups = FX.filter(f => f.no > S.played); if (!ups.length) { toast("No matches left for a room."); return true; } g.no = ups[Math.floor(rnd() * Math.min(4, ups.length))].no; st.rooms.unshift(g); }
+      save(); closeSheet(); ui.pvt = g.kind; ui.pvId = g.id; go(); toast(`Joined ${g.name}`); return true;
+    }
+    case "pvCopy": { const g = find(v); if (!g) return true; const t = g.code; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(`Code ${t} copied`), () => toast(`Your code: ${t}`)); return true; }
+    case "pvShare": { const g = find(v); if (!g) return true; const url = location.origin + location.pathname + "?join=" + g.code, text = `Join my ${g.kind === "league" ? "Friends League" : "Match Day Room"} "${g.name}" on PSL PLAY. Code: ${g.code}`; if (navigator.share) navigator.share({ title: "PSL PLAY", text, url }).catch(() => { }); else (navigator.clipboard ? navigator.clipboard.writeText(text + " " + url) : Promise.reject()).then(() => toast("Invite copied: paste it in WhatsApp"), () => toast(text)); return true; }
+    case "pvDemo": { const g = find(v); if (!g) return true; const add = pvSeedMembers(g.code + ":demo", 12).filter(id => !g.members.includes(id)).slice(0, 5); g.members.push(...add); save(); render(); toast("5 sample friends joined"); return true; }
+    case "pvKick": { const g = find(ui.pvId); if (!g || !g.own) return true; g.members = g.members.filter(x => x !== v); save(); render(); toast("Removed from the league"); return true; }
+    case "pvRename": { const g = find(v); if (!g) return true; openSheet(`<div class="bh"><h2>Rename</h2><button class="ibtn" data-a="close" aria-label="Close">${ico("x")}</button></div><div class="pvform"><label class="m" for="pvrn">Name</label><input class="inp" id="pvrn" maxlength="28" value="${esc(g.name)}"><button class="btn pri big" data-a="pvRenameGo" data-v="${g.id}">Save name</button></div>`); return true; }
+    case "pvRenameGo": { const g = find(v), n = ($("#pvrn").value || "").trim(); if (g && n) { g.name = n; save(); closeSheet(); render(); toast("Name saved"); } return true; }
+    case "pvDel": { const g = find(v); if (!g) return true; if (!el.dataset.ok) { el.dataset.ok = 1; el.classList.add("arm"); const sp = el.querySelector("span"); (sp || el).textContent = "Tap again to confirm"; return true; } st.leagues = st.leagues.filter(x => x.id !== v); st.rooms = st.rooms.filter(x => x.id !== v); ui.pvId = null; save(); render(); toast(g.own ? "Deleted" : "You left " + g.name); return true; }
+  }
+  return false;
+}
+
 /* ---------- my team ---------- */
 function shortName(p) { const n = p.name; if (n.length <= 12) return n; const w = n.split(" "), last = w[w.length - 1], s2 = w[0][0] + ". " + last; return s2.length <= 13 ? s2 : last; }
 const ph = r => "_" + r;
@@ -3142,7 +3343,7 @@ function vLeagues() {
     ${S.played ? `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th>#</th><th>Manager</th><th class="r hm">Matches</th><th class="r">Points</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td>${rk(r)}</td><td>${mgr(r)}</td><td class="r hm">${r.n}</td><td class="r g" style="font-size:22px">${fmt(Math.round(r.total))}</td></tr>`).join("")}</tbody></table></div></div>` : `<div class="empty">No matches played yet. The match day leaderboard starts after match 1.</div>`}
     ${!me ? `<div class="note" style="margin-top:12px">You're not on this board yet. <a href="#matchday">Pick a match day XI</a>.</div>` : ""}`;
   } else body = cxBoardHTML(ui.chs || "season");
-  return banner("Leaderboards", sub, ["IU", "LQ"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap"><a class="rdxbar" href="#rewards">${coin("sm")}<span><b>${xp().toLocaleString()} XP</b><small>Turn it into a PSL ticket or PCB Shop gear</small></span><em>Redeem XP ${ico("arrow", 16)}</em></a>${body}<p class="mute" style="font-size:13px;margin-top:12px">The other managers are sample teams, scored by the same simulation on this device.</p></div></section>`;
+  return banner("Leaderboards", sub, ["IU", "LQ"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap"><div class="pvstrip"><span class="pvic">${PVI.my}</span><span><b>Play with friends</b><small>Your own table for the season or for one match.</small></span><div class="row"><button class="btn sm" data-a="pvNew" data-v="league">${PVI.league}Friends League</button><button class="btn sm" data-a="pvNew" data-v="room">${PVI.room}Match Day Room</button><button class="btn sm" data-a="pvJoin" data-v="league">${PVI.join}Join</button></div></div><a class="rdxbar" href="#rewards">${coin("sm")}<span><b>${xp().toLocaleString()} XP</b><small>Turn it into a PSL ticket or PCB Shop gear</small></span><em>Redeem XP ${ico("arrow", 16)}</em></a>${body}<p class="mute" style="font-size:13px;margin-top:12px">The other managers are sample teams, scored by the same simulation on this device.</p></div></section>`;
 }
 
 /* ---------- predict six & quiz ---------- */
@@ -3179,7 +3380,7 @@ function vHow() {
   <div class="row" style="margin-top:20px"><a class="btn pri" href="#team">Build your team</a><a class="btn" href="#home">Back home</a></div></div></section>`;
 }
 function vMore() {
-  const items = [["challenges", "Challenges", "Batter, bowler and catches picks for every match"], ["trivia", "Daily trivia", "Five questions a day, keep your streak"], ["rewards", "Rewards", "PSL ticket and PCB Shop gear for your XP"], ["intel", "Player intelligence", "Form, matchups and fixtures"], ["wallet", "Wallet", "Your game balance"], ["points", "Points", "Your score round by round"], ["stats", "Stats", "Every player, sorted your way"], ["leagues", "Leagues", "Where you rank"], ["predict", "Predict Six", "Call the next six winners"], ["quiz", "Kit Quiz", "Name the shirts, daily"], ["how", "How to play", "Rules and scoring"]];
+  const items = [["challenges", "Challenges", "Batter, bowler and catches picks for every match"], ["trivia", "Daily trivia", "Five questions a day, keep your streak"], ["rewards", "Rewards", "PSL ticket and PCB Shop gear for your XP"], ["intel", "Player intelligence", "Form, matchups and fixtures"], ["wallet", "Wallet", "Your game balance"], ["points", "Points", "Your score round by round"], ["stats", "Stats", "Every player, sorted your way"], ["private", "My Leagues", "Friends Leagues and Match Day Rooms"], ["leagues", "Leaderboards", "Where you rank"], ["predict", "Predict Six", "Call the next six winners"], ["quiz", "Kit Quiz", "Name the shirts, daily"], ["how", "How to play", "Rules and scoring"]];
   const ac = S.acct, acct = `<div class="card acct" style="margin-bottom:14px">${avatar(S.profile.name || "You", ac ? ac.av || 0 : 0, 56)}<div class="who"><b>${esc(S.profile.name || "Guest manager")}</b><small>${ac && ac.in ? `Signed in${ac.method && ac.method !== "email" ? " with " + esc(ac.method) : ""} · demo` : "Not signed in · your team is saved on this device"}</small></div><div class="row">${ac && ac.in ? `<button class="btn sm" data-a="editProfile">Edit profile</button><button class="btn sm" data-a="signOut">Sign out</button>` : `<button class="btn sm pri" data-a="authGo" data-v="signup">Create account</button><button class="btn sm" data-a="authGo" data-v="login">Log in</button>`}</div></div>`;
   return banner("More", "", ["KK"]) + `<section class="band" style="padding-top:16px"><div class="wrap">${acct}<div class="lst card" style="padding:4px 14px"><button class="lrow" data-a="obShow" style="grid-template-columns:minmax(0,1fr) auto;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;min-height:60px;cursor:pointer"><span class="nm">Watch the intro<small>The four welcome screens again</small></span>${ico("arrow")}</button>${items.map(([k, l, d]) => `<a class="lrow" href="#${k}" style="grid-template-columns:minmax(0,1fr) auto;text-decoration:none;min-height:60px"><span class="nm">${l}<small>${d}</small></span>${ico("arrow")}</a>`).join("")}<button class="lrow" data-a="profile" style="grid-template-columns:minmax(0,1fr) auto;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;min-height:60px;cursor:pointer"><span class="nm">Profile<small>Your name, team name and club</small></span>${ico("arrow")}</button></div></div></section>`;
 }
@@ -3196,7 +3397,7 @@ function openProfile() {
 }
 
 /* ---------- render & routing ---------- */
-const VIEWS = { home: vHome, team: vTeam, points: vPoints, matchday: vMatchday, fixtures: vFixtures, stats: vStats, leagues: vLeagues, predict: vPredict, quiz: vQuiz, how: vHow, more: vMore, challenges: vChallenges, trivia: vTrivia, rewards: vRewards, intel: vIntel, wallet: vWallet };
+const VIEWS = { home: vHome, team: vTeam, points: vPoints, matchday: vMatchday, fixtures: vFixtures, stats: vStats, leagues: vLeagues, predict: vPredict, quiz: vQuiz, how: vHow, more: vMore, challenges: vChallenges, trivia: vTrivia, rewards: vRewards, intel: vIntel, wallet: vWallet, private: vPrivate };
 function render() {
   const v = ui.view, y = scrollY;
   let html;
@@ -3227,6 +3428,7 @@ document.addEventListener("click", ev => {
   const el = ev.target.closest("[data-a]"); if (!el) { if (ev.target.id === "sheet") closeSheet(); return; }
   const a = el.dataset.a, v = el.dataset.v;
   const after = () => { save(); render(); if (sheetOpen() && $("#plist")) pickList(); };
+  if ((a.startsWith("pv") || a === "nddT") && pvAct(a, v, el)) { if (el.tagName === "A") ev.preventDefault(); return; }
   switch (a) {
     case "close": closeSheet(); break;
     case "ob": showOb(+v); break;
@@ -3448,6 +3650,9 @@ function authSubmit(kind) {
   showAuth("setup");
 }
 document.addEventListener("click", ev => { const a = ev.target.closest && ev.target.closest("#ob .sc a[href^='#md-']"); if (a) { closeOb(); } });
+document.addEventListener("click", ev => { const d = $("#ndd"); if (d && d.classList.contains("open") && !ev.target.closest("#ndd")) { d.classList.remove("open"); const b = d.querySelector(".nddb"); b && b.setAttribute("aria-expanded", "false"); } });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") { const d = $("#ndd"); if (d && d.classList.contains("open")) { d.classList.remove("open"); d.querySelector(".nddb").focus(); } } });
+setTimeout(() => { try { const j = new URLSearchParams(location.search).get("join"); if (j) { pvJoinSheet(j[0] === "R" ? "room" : "league", j.toUpperCase().slice(0, 6)); history.replaceState(null, "", location.pathname + location.hash); } } catch (e) { } }, 900);
 document.addEventListener("submit", ev => { const f = ev.target.closest(".aform"); if (!f) return; ev.preventDefault(); authSubmit(f.dataset.k); });
 /* ---------- sliding selection pill (segments, round tiles, banner tabs) ---------- */
 const PILLS = new Map();
