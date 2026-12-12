@@ -1637,6 +1637,25 @@ button .ts{display:none}
 :root[data-theme=dark] .pcbart{background:radial-gradient(120% 90% at 50% 100%,#1F5A44,#0E3B47 70%)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pcbart{background:radial-gradient(120% 90% at 50% 100%,#1F5A44,#0E3B47 70%)}}
 .pcbart img{max-width:64%}
+/* leaderboards: redeem XP tab */
+a.rdx{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#083645!important;font-weight:600;background:linear-gradient(135deg,#E3FF00,#B8F04A)!important;box-shadow:0 6px 16px -6px rgba(155,212,0,.7);position:relative;overflow:hidden}
+a.rdx .coin.sm{margin:0;width:22px;height:22px}
+a.rdx::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);animation:rdxShine 3.6s ease-in-out infinite}
+@keyframes rdxShine{0%,60%{left:-60%}85%,100%{left:130%}}
+a.rdx:hover{filter:brightness(1.04)}
+a>.ts{display:none}
+@media (max-width:600px){a>.tl{display:none}a>.ts{display:inline}}
+@media (prefers-reduced-motion:reduce){a.rdx::after{animation:none}}
+.banner .btabs>*{flex:none}
+@media (max-width:600px){.banner .btabs{gap:4px}.btabs a,.btabs button{padding:0 11px;font-size:14px}a.rdx{gap:5px}a.rdx .coin.sm{width:18px;height:18px}}
+.rdxbar{display:none}
+@media (max-width:600px){
+ .btabs a.rdx{display:none}
+ .rdxbar{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:14px;border-radius:18px;background:linear-gradient(120deg,#01411C,#0B6B3A 60%,#13924F);color:#F8F4ED;text-decoration:none}
+ .rdxbar .coin.sm{margin:0;width:30px;height:30px}
+ .rdxbar span:not(.coin){flex:1;display:grid;line-height:1.25}.rdxbar b{color:#E3FF00;font-size:16px}.rdxbar small{font-size:12px;opacity:.85}
+ .rdxbar em{font-style:normal;display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:13px;background:#E3FF00;color:#083645;padding:7px 10px;border-radius:12px;white-space:nowrap}
+}
 
 </style>
 </head>
@@ -3060,7 +3079,7 @@ function mdBoard(span) {
 }
 function vLeagues() {
   const lb = ui.lb || "league", fav = S.profile.fav;
-  const tabs = [["league", "League squad", "League"], ["md", "Match day squad", "Match day"], ["cx", "Challenges", "Challenges"]].map(([k, l, s]) => `<button class="${lb === k ? "on" : ""}" data-a="lb" data-v="${k}" aria-label="${l}"><span class="tl">${l}</span><span class="ts" aria-hidden="true">${s}</span></button>`).join("");
+  const tabs = [["league", "League squad", "League"], ["md", "Match day squad", "Match day"], ["cx", "Challenges", "Challenges"]].map(([k, l, s]) => `<button class="${lb === k ? "on" : ""}" data-a="lb" data-v="${k}" aria-label="${l}"><span class="tl">${l}</span><span class="ts" aria-hidden="true">${s}</span></button>`).join("") + `<a class="rdx" href="#rewards" aria-label="Redeem your XP for rewards">${coin("sm")}<span class="tl">Redeem XP</span><span class="ts" aria-hidden="true">Redeem</span></a>`;
   const segs = (key, opts) => `<div class="seg">${opts.map(([k, l]) => `<button class="${(ui[key] || opts[0][0]) === k ? "on" : ""}" data-a="lbs" data-v="${key}:${k}">${l}</button>`).join("")}</div>`;
   const rk = r => `<span class="rk${r.rank <= 3 ? " t" + r.rank : ""}">${r.rank}</span>`;
   const mgr = r => `<div class="pc">${r.fav ? kit(r.fav) : ""}<span><b>${esc(r.team)}</b><small>${esc(r.name)}</small></span></div>`;
@@ -3078,7 +3097,7 @@ function vLeagues() {
     ${S.played ? `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th>#</th><th>Manager</th><th class="r hm">Matches</th><th class="r">Points</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td>${rk(r)}</td><td>${mgr(r)}</td><td class="r hm">${r.n}</td><td class="r g" style="font-size:22px">${fmt(Math.round(r.total))}</td></tr>`).join("")}</tbody></table></div></div>` : `<div class="empty">No matches played yet. The match day leaderboard starts after match 1.</div>`}
     ${!me ? `<div class="note" style="margin-top:12px">You're not on this board yet. <a href="#matchday">Pick a match day XI</a>.</div>` : ""}`;
   } else body = cxBoardHTML(ui.chs || "season");
-  return banner("Leaderboards", sub, ["IU", "LQ"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">${body}<p class="mute" style="font-size:13px;margin-top:12px">The other managers are sample teams, scored by the same simulation on this device.</p></div></section>`;
+  return banner("Leaderboards", sub, ["IU", "LQ"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap"><a class="rdxbar" href="#rewards">${coin("sm")}<span><b>${xp().toLocaleString()} XP</b><small>Turn it into a PSL ticket or PCB Shop gear</small></span><em>Redeem XP ${ico("arrow", 16)}</em></a>${body}<p class="mute" style="font-size:13px;margin-top:12px">The other managers are sample teams, scored by the same simulation on this device.</p></div></section>`;
 }
 
 /* ---------- predict six & quiz ---------- */
