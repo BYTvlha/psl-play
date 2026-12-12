@@ -1937,6 +1937,46 @@ tr.me .xpc b{color:#083645}
 @media (prefers-reduced-motion:reduce){.popc>.ct::before{animation:none!important}.popc>.ct .cxcut{transition:none}.popc>.ct.hov .cxcut{transform:none}}
 .popc>.ct::before{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.0) 40%,rgba(255,255,255,.65) 48%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.65) 52%,rgba(255,255,255,0) 60%,transparent 65%);background-size:260% 100%;mix-blend-mode:normal}
 @keyframes popshine{0%{opacity:0;background-position:140% 0}12%{opacity:.85}80%{opacity:.85}100%{opacity:0;background-position:-40% 0}}
+/* v7.36 Matchday Fantasy match card */
+.modesw .mode.mdx{display:flex;flex-direction:column;padding:0;gap:0;min-height:0;background:linear-gradient(120deg,#083645 0%,#0A4A5E 55%,#057BC1 100%)}
+.mdx .mdart{position:relative;display:block;aspect-ratio:1400/590;max-height:200px;width:100%;overflow:hidden;background:linear-gradient(90deg,#E3FF00,#4DD8FF 60%,#E6EEEC)}
+.mdx .mdart img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mdx .mdart::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(180deg,rgba(8,54,69,0),rgba(8,54,69,.55));pointer-events:none}
+.mdx.noart .mdart{display:grid;place-items:center}.mdx .mdlg{display:flex;gap:26px}.mdx .mdlg img{height:72px;width:auto}
+.modesw .mode.mdx .tag{position:absolute;top:14px;left:16px;margin:0;z-index:1;background:#083645;color:#4DD8FF;box-shadow:0 6px 16px -6px rgba(8,54,69,.5)}
+.modesw .mode.mdx .go{z-index:1;background:#083645;color:#4DD8FF;top:12px;right:12px}
+.mdx .mdb{display:flex;flex-direction:column;gap:8px;padding:14px 20px 18px}
+.mdx .mdteams{display:flex;align-items:center;gap:10px}
+.mdx .mdteams h3{margin:0;font-size:28px;line-height:1;flex:0 1 auto;white-space:nowrap}
+.mdx .mdteams h3 i{font-style:normal;color:#4DD8FF;margin:0 2px}
+.mdx .mdl{height:34px;width:auto;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.mdx .mdmeta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;color:rgba(248,244,237,.8)}
+.mdx .mdt{color:#F8F4ED}.mdx .mdt b{font-family:Garp,sans-serif;font-size:20px;color:#E3FF00;margin-right:4px}
+.modesw .mode.mdx .m{font-size:14px;color:rgba(248,244,237,.85)}
+@media (hover:hover) and (pointer:fine){.mdx:hover .mdart img{transform:scale(1.04)}}
+.modesw .modes{align-items:stretch}
+.modesw .mode.lead{align-self:stretch}
+@media (max-width:520px){.mdx .mdteams h3{font-size:22px;white-space:normal}.mdx .mdl{height:28px}}
+.modesw .mode.mdx>*{align-self:stretch;grid-area:auto}
+.mdx .mdb>*{align-self:stretch}
+.modesw .mode.mdx .mdb .m{grid-area:auto;align-self:stretch}
+.modesw .mode.lead.mdx{background:#F8F4ED;color:#083645}
+.mode.lead.mdx .mdart{background:linear-gradient(90deg,#4DD8FF,#E3FF00)}
+.mode.lead.mdx .mdart img{object-position:50% 18%}
+.mode.lead.mdx .mdart::after{background:linear-gradient(180deg,rgba(248,244,237,0),rgba(248,244,237,.35))}
+.modesw .mode.lead.mdx .tag{background:#083645;color:#E3FF00}
+.modesw .mode.lead.mdx .go{background:#083645;color:#E3FF00}
+.mode.lead.mdx .mdmeta{color:rgba(8,54,69,.75)}
+.mode.lead.mdx .mdt{color:#083645}.mode.lead.mdx .mdt b{color:#083645}
+.modesw .mode.lead.mdx .m{color:rgba(8,54,69,.8)}
+:root[data-theme=dark] .modesw .mode.lead.mdx{background:#F8F4ED}
+@media (max-width:760px){
+ .mdx .mdart{aspect-ratio:auto;max-height:none;padding-top:56px}
+ .mdx .mdart img{height:auto;aspect-ratio:1400/590}
+ .modesw .mode.mdx .tag{top:14px}
+}
+@media (max-width:520px){.mdx .mdl{display:none}.mdx .mdteams h3{white-space:nowrap;font-size:24px}}
+@media (max-width:520px){.mdx .mdteams h3{font-size:clamp(18px,6.2vw,24px)}}
 
 </style>
 </head>
@@ -2495,19 +2535,33 @@ function vHome() {
       <div class="row"><a class="btn pri" href="#team">${squadDone() ? "Pick your team" : "Build your team"} ${ico("arrow", 18)}</a><a class="btn glass" href="#how">How to play</a></div></div></div>
     
   </div>
-  <section class="modesw" aria-label="Two ways to play"><div class="mhd"><h2>Two ways to play</h2><p>One season-long league. One game for every match. Play both.</p></div><div class="modes">
-    <a class="mode lead" href="#team"><span class="go">${ico("arrow", 20)}</span><span class="tag">Season league · 10 rounds</span><h3>${squadDone() ? esc(S.profile.team || "Your team") : "Build your squad"}</h3><span class="m">${squadDone() ? (me && S.played ? `Rank ${me.rank} of ${tab.length}` : "Ready for round " + (er || 1)) : "15 players · Rs 100m · transfers between rounds"}</span><span class="v"><span class="g">${me ? me.total : "100m"}</span>${me ? "points" : "to spend"}</span></a>
-    <div class="msep" aria-hidden="true"><span>or</span></div>
-    <a class="mode alt" href="${n ? "#md-" + n : "#matchday"}"><span class="go">${ico("arrow", 20)}</span><span class="tag">Match day · one match</span><h3>${n ? `${tn(FX[n - 1].h)} v ${tn(FX[n - 1].a)}` : "All played"}</h3><span class="m">${n ? (S.md[n] && S.md[n].sub ? "Your XI is submitted" : "Pick eleven · locks at the toss") : "See your results"}</span><span class="v"><span class="g">Lv ${level(x)}</span>${x} XP</span></a>
-  </div></section>
-  ${comp("More ways to play", featStrip())}
-  ${lastSc ? scoreCard(lastR, lastSc) : ""}
-  ${comp("Match day", `<div class="car" id="car">${up.map(mcard).join("")}${done.map(mcard).join("")}</div>`, `<button class="ibtn" data-a="car" data-v="-1" aria-label="Previous matches">${ico("left")}</button><button class="ibtn" data-a="car" data-v="1" aria-label="Next matches">${ico("arrow")}</button>`, "Pick eleven from the two teams playing. Locks at the toss.")}
   ${comp("Challenges", `<div class="two three popc"><div class="popfl" data-still aria-hidden="true"></div>${chCards()}</div>`, `<button class="btn sm" data-a="lbGo" data-v="cx">Challenges leaderboard</button>`)}
+  ${comp("Match day", `<div class="car" id="car">${up.map(mcard).join("")}${done.map(mcard).join("")}</div>`, `<button class="ibtn" data-a="car" data-v="-1" aria-label="Previous matches">${ico("left")}</button><button class="ibtn" data-a="car" data-v="1" aria-label="Next matches">${ico("arrow")}</button>`, "Pick eleven from the two teams playing. Locks at the toss.")}
+  ${comp("More ways to play", featStrip())}
+  <section class="modesw" aria-label="Two ways to play"><div class="mhd"><h2>Two ways to play</h2><p>Season-long Fantasy and Matchday Fantasy. Play both.</p></div><div class="modes">
+    <a class="mode lead mdx" href="#team">
+    <span class="mdart"><img src="assets/ob-league.webp" alt="Babar Azam and Shaheen Shah Afridi" width="1200" height="505" loading="lazy" decoding="async"><span class="tag">Season-long Fantasy</span><span class="go">${ico("arrow", 20)}</span></span>
+    <span class="mdb"><span class="mdteams"><h3>${squadDone() ? esc(S.profile.team || "Your team") : "Build your squad"}</h3></span>
+    <span class="mdmeta"><span>${squadDone() ? (me && S.played ? `Rank ${me.rank} of ${tab.length}` : "Ready for round " + (er || 1)) : "15 players · 10 rounds · transfers between rounds"}</span><span class="mdt"><b>${me ? me.total : "Rs 100m"}</b> ${me ? "points" : "to spend"}</span></span>
+    <span class="m">All season long · your eleven score from every ball</span></span></a>
+    <div class="msep" aria-hidden="true"><span>or</span></div>
+    ${mdModeCard(n)}
+  </div></section>
+  ${lastSc ? scoreCard(lastR, lastSc) : ""}
   ${comp(`Round ${Math.min(cr, NR)}`, `<div class="two" style="align-items:start"><div class="fxl">${PSL.roundFx(Math.min(cr, NR)).map(fxRow).join("")}</div>${clockCard()}</div>`, `<a class="btn sm" href="#fixtures">All fixtures</a>`)}
   ${comp("Stats centre", `<div class="ll">${leaderList("Most picked", PL.map(p => [p.id, selPct()[p.id]]), v => v + "%", "Sample")}${leaderList("Most runs", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[1]]), v => v, "PSL 10")}${leaderList("Most wickets", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[2]]), v => v, "PSL 10")}${leaderList("Most sixes", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[3]]), v => v, "PSL 10")}</div>`, `<a class="btn sm" href="#stats">All stats</a>`)}
   ${comp("Who's in form", `<div class="seg" role="tablist" style="margin-bottom:10px">${[["", "All"], ["BAT", "Batters"], ["BOWL", "Bowlers"], ["AR", "All-rounders"], ["WK", "Keepers"]].map(([k, l]) => `<button class="${ui.formRole === k ? "on" : ""}" data-a="formRole" data-v="${k}">${l}</button>`).join("")}</div><div class="card scroll" style="padding:6px 14px">${formTable(8)}</div>`, "", "Fantasy points in each player's last three PSL 10 games.")}
   </section>`;
+}
+const MDART = { "LQ-HK": "assets/md-LQ-HK.webp" };
+function mdModeCard(n) {
+  if (!n) return `<a class="mode alt" href="#matchday"><span class="go">${ico("arrow", 20)}</span><span class="tag">Matchday Fantasy</span><h3>All played</h3><span class="m">See your results</span></a>`;
+  const f = FX[n - 1], art = MDART[f.h + "-" + f.a] || MDART[f.a + "-" + f.h], sub = S.md[n] && S.md[n].sub;
+  return `<a class="mode alt mdx${art ? "" : " noart"}" href="#md-${n}">
+    <span class="mdart">${art ? `<img src="${art}" alt="${esc(TEAMS[f.h].name)} v ${esc(TEAMS[f.a].name)}" width="1400" height="590" loading="lazy" decoding="async">` : `<span class="mdlg">${logo(f.h)}${logo(f.a)}</span>`}<span class="tag">Matchday Fantasy</span><span class="go">${ico("arrow", 20)}</span></span>
+    <span class="mdb"><span class="mdteams">${logo(f.h, "lg mdl")}<h3>${tn(f.h)} <i>v</i> ${tn(f.a)}</h3>${logo(f.a, "lg mdl")}</span>
+    <span class="mdmeta"><span>Match ${f.no} · ${esc(f.city)}</span><span class="mdt"><b>${PSL.time(f.ts)}</b> ${esc(f.date)}</span></span>
+    <span class="m">${sub ? "Your XI is submitted" : "Pick eleven · locks at the toss"}</span></span></a>`;
 }
 function scoreCard(r, sc) {
   const all = PSL.SAMPLES.map(s => PSL.sampleSeason(s, S.played).byR[r - 1] || 0);
@@ -2580,15 +2634,15 @@ function obHTML(i) {
     return `<div class="ph s1"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="obtl" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392"><img class="fit" src="assets/splash-3.webp" alt="Player cards for Faheem Ashraf, Maaz Sadaqat and Haris Rauf" width="860" height="1147"></div>
     <div class="low panel2">${badge}${dots}<h2>Who's your<br>favourite team?</h2><p>Pick one. We'll show their matches first.</p>${grid}<button class="btn dark" data-a="ob" data-v="2" ${pick ? "" : "disabled"}>${pick ? `Next: back the ${esc(TEAMS[pick].short)}` : "Next"}</button></div></div>`; }
   if (i === 2) return `<div class="ph s2"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="full" src="assets/splash-2.webp" alt="Shadab Khan"><img class="obtl" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392"><span class="x2">2x</span><span class="capt">Captain</span></div>
-    <div class="low panel2">${badge}${dots}<span class="obk md shine">Season league</span><h2>Pick your XI and captain</h2><p>Your captain scores double. Your team locks at the toss of each round's first match.</p><button class="btn dark" data-a="ob" data-v="3">Next</button></div></div>`;
+    <div class="low panel2">${badge}${dots}<span class="obk md shine">Season-long Fantasy</span><h2>Pick your XI and captain</h2><p>Your captain scores double. Your team locks at the toss of each round's first match.</p><button class="btn dark" data-a="ob" data-v="3">Next</button></div></div>`;
   const n3 = nextNo() || 1, TROPHY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0zM12 12v4M8 20h8M6 5H4v2a3 3 0 0 0 3 3M18 5h2v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const league = `<article class="sc lgc" aria-label="Season league"><div class="stage"><img class="lgart" src="assets/ob-league.webp" alt="Babar Azam and Shaheen Shah Afridi" width="1200" height="505"><div class="top"><span></span><span class="chip live">10 rounds</span></div></div><span class="vs" aria-hidden="true"><b>${TROPHY}</b></span>
+  const league = `<article class="sc lgc" aria-label="Season-long Fantasy"><div class="stage"><img class="lgart" src="assets/ob-league.webp" alt="Babar Azam and Shaheen Shah Afridi" width="1200" height="505"><div class="top"><span></span><span class="chip live">10 rounds</span></div></div><span class="vs" aria-hidden="true"><b>${TROPHY}</b></span>
     <div class="body"><div class="teams"><span class="t"><span class="g">15</span><small>players</small></span><span class="mid"><span class="g">Rs 100m</span><small>to spend</small></span><span class="t"><span class="g">10</span><small>rounds</small></span></div>
     <div class="res"><span>Round 1 locks ${esc(FX[0].date)}, ${PSL.time(FX[0].ts)}</span></div>
     <div class="act"><button class="btn" data-a="obGo">Build my team ${ico("chev", 18)}</button></div></div></article>`;
   return `<div class="ph s3 two"><button class="skip" data-a="obDone">Skip</button>
     <div class="s3h">${dots}<h2>Two ways to play</h2><p>A season-long league, and a game for every match. Play one or both.</p></div>
-    <div class="duo"><div class="dcol"><div class="dhead"><span class="dhi">${TROPHY}</span><div><h3>Season league</h3><small>All season · 15 players · 10 rounds</small></div></div>${league}</div><div class="dsep" aria-hidden="true"><span>or</span></div><div class="dcol"><div class="dhead md"><span class="dhi">VS</span><div><h3>Match day game</h3><small>One match · a fresh XI every game</small></div></div>${mcard(n3)}</div></div>
+    <div class="duo"><div class="dcol"><div class="dhead"><span class="dhi">${TROPHY}</span><div><h3>Season-long Fantasy</h3><small>All season · 15 players · 10 rounds</small></div></div>${league}</div><div class="dsep" aria-hidden="true"><span>or</span></div><div class="dcol"><div class="dhead md"><span class="dhi">VS</span><div><h3>Matchday Fantasy</h3><small>One match · a fresh XI every game</small></div></div>${mcard(n3)}</div></div>
     <div class="s3f"><button class="lnk" data-a="obDone">Look around first</button></div></div>`;
 }
 function showOb(i = 0) { let o = $("#ob"); if (!o) { o = document.createElement("div"); o.id = "ob"; o.className = "ob"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Welcome to PSL PLAY"); document.body.appendChild(o); } o.innerHTML = obHTML(i); [["assets/splash-3.webp"], ["assets/splash-2.webp"], []][i]?.forEach(u => { const im = new Image(); im.src = u; }); o.tabIndex = -1; o.focus({ preventScroll: true }); pills(o); }
@@ -2947,7 +3001,7 @@ function vIntel() {
     <div class="isec"><h3>Season numbers</h3>${all.n ? `<div class="ibd"><span><small>Runs</small><b>${all.r}</b></span><span><small>Average</small><b>${n1(all.bavg)}</b></span><span><small>Strike rate</small><b>${all.sr == null ? "–" : Math.round(all.sr)}</b></span><span><small>Best score</small><b>${all.hs}</b></span><span><small>Fours / sixes</small><b>${all.f4} / ${all.s6}</b></span><span><small>Wickets</small><b>${all.w}</b></span><span><small>Economy</small><b>${n1(all.eco)}</b></span><span><small>Best bowling</small><b>${all.best ? all.best.join("/") : "–"}</b></span><span><small>Catches, stumpings, run-outs</small><b>${all.ct}</b></span></div>` : `<p class="mute" style="margin:0">No PSL 11 games yet.</p>`}</div>
     <div class="isec"><h3>PSL 10</h3><div class="ibd"><span><small>Matches</small><b>${a10[0]}</b></span><span><small>Runs</small><b>${a10[1]}</b></span><span><small>Wickets</small><b>${a10[2]}</b></span><span><small>Sixes</small><b>${a10[3]}</b></span><span><small>Catches</small><b>${a10[4]}</b></span></div></div>
     <div class="isec"><h3>Points against each team</h3>${Object.keys(vsAll).length ? `<div class="ivs">${Object.entries(vsAll).sort((a, b) => b[1] - a[1]).map(([t, v]) => `<span class="${t === opp ? "on" : ""}">${logo(t)}<b>${v}</b><small>${t}</small></span>`).join("")}</div>` : `<p class="mute">No games played yet this season.</p>`}</div>
-    <div class="isec"><h3>Next fixtures</h3>${up.length ? `<div class="ifx">${up.map(x => { const o = x.h === p.t ? x.a : x.h; return `<span class="fd d${str[o]}"><b>${x.h === p.t ? "v" : "@"} ${o}</b><small>R${x.round || ""} · ${x.city}</small></span>`; }).join("")}</div><p class="mute" style="font-size:13px;margin:8px 0 0">Colour shows how strong the other side is: lime easier, azure middle, blue harder.</p>` : `<p class="mute">No fixtures left.</p>`}</div>
+    <div class="isec"><h3>Next fixtures</h3>${up.length ? `<div class="ifx">${up.map(x => { const o = x.h === p.t ? x.a : x.h; return `<span class="fd d${str[o]}"><b>v ${o}</b><small>R${x.round || ""} · ${x.city}</small></span>`; }).join("")}</div><p class="mute" style="font-size:13px;margin:8px 0 0">Colour shows how strong the other side is: lime easier, azure middle, blue harder.</p>` : `<p class="mute">No fixtures left.</p>`}</div>
   </article>`;
   return banner("Player intelligence", "A free 360 report on every player: form, the opposition, the venue and more.", ["HK"]) + `<section class="band" style="padding-top:16px"><div class="wrap igrid">${side}${detail}</div></section>`;
 }
@@ -3302,7 +3356,7 @@ function popInit(root = document) {
 /* ---------- my team ---------- */
 function shortName(p) { const n = p.name; if (n.length <= 12) return n; const w = n.split(" "), last = w[w.length - 1], s2 = w[0][0] + ". " + last; return s2.length <= 13 ? s2 : last; }
 const ph = r => "_" + r;
-function nextOpp(id, r) { if (!r) return "–"; const t = P[id].t, fx = PSL.teamFx(t, r); if (!fx.length) return "No game"; return fx.map(f => (f.h === t ? "v " : "@ ") + f[f.h === t ? "a" : "h"]).join(", "); }
+function nextOpp(id, r) { if (!r) return "–"; const t = P[id].t, fx = PSL.teamFx(t, r); if (!fx.length) return "No game"; return fx.map(f => "v " + f[f.h === t ? "a" : "h"]).join(", "); }
 function chemNote() {
   const ct = PSL.chemTeams(S.xi);
   return ct.length ? `<div class="note chem" style="margin-top:8px"><b>Team chemistry on:</b> ${ct.map(t => `${R.chemAt}+ ${esc(TEAMS[t].short)}`).join(", ")} in your eleven score ${R.chemMult}x.</div>` : `<p class="mute" style="font-size:13px;margin:8px 0 0">Team chemistry: start ${R.chemAt} players from one team and they all score ${R.chemMult}x.</p>`;
@@ -3431,11 +3485,11 @@ function openPlayer(id) {
   <button class="btn intb big i360" data-a="intelP" data-v="${id}">${fico("intel", 18)}<span class="lg">360 report${md && md > S.played ? ` v ${tn(FX[md - 1].h === p.t ? FX[md - 1].a : FX[md - 1].h)}` : ""}</span><small>Free</small></button>
   <div class="glance">
     <div><small>Price</small><b>Rs ${fmt(p.price)}m</b></div><div><small>Season points</small><b>${sl.pts}</b></div><div><small>Picked by</small><b>${sp}%</b></div><div><small>Matches</small><b>${sl.m}</b></div>
-    <div><small>Runs</small><b>${sl.r}</b></div><div><small>Wickets</small><b>${sl.w}</b></div><div><small>PSL 10 form</small><b>${f10.length ? sum(f10) : "–"}</b></div><div><small>Next</small><b>${nx ? `${nx.h === p.t ? "v" : "@"} ${nx.h === p.t ? nx.a : nx.h}` : "–"}</b></div>
+    <div><small>Runs</small><b>${sl.r}</b></div><div><small>Wickets</small><b>${sl.w}</b></div><div><small>PSL 10 form</small><b>${f10.length ? sum(f10) : "–"}</b></div><div><small>Next</small><b>${nx ? `${nx.h === p.t ? "v" : "v"} ${nx.h === p.t ? nx.a : nx.h}` : "–"}</b></div>
   </div>
   <div><h3 style="margin-bottom:8px">PSL 10</h3><div class="kv"><div><small>Matches</small><span class="g">${a[0]}</span></div><div><small>Runs</small><span class="g">${a[1]}</span></div><div><small>Wickets</small><span class="g">${a[2]}</span></div><div><small>Sixes</small><span class="g">${a[3]}</span></div><div><small>Catches</small><span class="g">${a[4]}</span></div></div><div class="row" style="margin-top:10px"><span class="mute" style="font-size:14px">Last 3 games</span>${formBars(id)}</div></div>
   ${log.length ? `<div><h3 style="margin-bottom:6px">Match log</h3>${log.map(([no, x]) => `<div class="lrow" style="grid-template-columns:minmax(0,1fr) auto"><span class="nm">Match ${no}: ${tn(FX[no - 1].h)} v ${tn(FX[no - 1].a)}<small>${x ? `${x.bat ? `${x.r} (${x.b})` : "Did not bat"}${x.o ? ` · ${x.w}/${x.rc} in ${x.o} ov` : ""}${x.ct + x.st ? ` · ${x.ct + x.st} ct` : ""}` : "Not in the XI"}</small></span><span class="pr g" style="font-size:22px">${x ? x.pts : 0}</span></div>`).join("")}</div>` : ""}
-  ${upc.length ? `<div><h3 style="margin-bottom:6px">Next up</h3>${upc.map(f => `<div class="lrow" style="grid-template-columns:40px minmax(0,1fr)">${logo(f.h === p.t ? f.a : f.h)}<span class="nm">${f.h === p.t ? "v" : "@"} ${TEAMS[f.h === p.t ? f.a : f.h].name}<small>Match ${f.no} · round ${f.round} · ${PSL.when(f.ts)}</small></span></div>`).join("")}</div>` : ""}`);
+  ${upc.length ? `<div><h3 style="margin-bottom:6px">Next up</h3>${upc.map(f => `<div class="lrow" style="grid-template-columns:40px minmax(0,1fr)">${logo(f.h === p.t ? f.a : f.h)}<span class="nm">v ${TEAMS[f.h === p.t ? f.a : f.h].name}<small>Match ${f.no} · round ${f.round} · ${PSL.when(f.ts)}</small></span></div>`).join("")}</div>` : ""}`);
 }
 
 /* ---------- sheet ---------- */
