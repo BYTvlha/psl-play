@@ -1783,6 +1783,35 @@ a>.ts{display:none}
 :root[data-theme=dark] .xpc b{color:#B8F04A}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .xpc b{color:#B8F04A}}
 tr.me .xpc b{color:#083645}
+/* v7.31 challenges dropdown */
+.chdd .nddp{width:420px;padding:10px}
+.chg{display:grid;gap:2px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.chgt{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:4px 10px}
+.chmi{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;text-decoration:none;color:var(--ink)!important;background:none!important;white-space:normal}
+.chmi:hover{background:var(--surf)!important}
+.chmi>span:last-child{display:grid;gap:1px}.chmi b{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}.chmi small{color:var(--mute);font-size:12.5px;font-weight:400}
+.chmi .pvic{width:38px;height:38px;border-radius:12px}
+.chg:nth-of-type(2) .chmi .pvic{background:linear-gradient(135deg,#4DD8FF,#057BC1);--pvbg:#4DD8FF}
+.chf .chmi .pvic{background:#083645;color:#E3FF00}
+.chok{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--lj);color:#083645}
+.chdd .nddb>svg:first-child{width:19px;height:19px}
+/* rewards: jerseys + ticket sheet */
+.pcbart img{max-height:170px}
+.k-signed .pcbart{background:radial-gradient(120% 90% at 50% 100%,#F8E7A8,#F8F4ED 70%)}
+.pcbart .sigs{position:absolute;left:50%;top:52%;width:120px;transform:translate(-50%,-50%) rotate(-10deg);filter:none!important}
+.pcbsig{position:absolute;top:10px;right:10px;font-weight:700;font-size:12px;padding:4px 10px;border-radius:99px;background:linear-gradient(135deg,#F7D774,#C9A227);color:#3E2A00;box-shadow:0 4px 10px -4px rgba(201,162,39,.7)}
+.k-signed.ok{border-color:#C9A227}
+.k-signed .pcbs{color:#9A7A12}.k-pe .pcbs{color:#057BC1}
+.pcbv{border:0;background:none;padding:0;cursor:pointer;font:inherit;text-align:left}
+.tixh{display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;background:linear-gradient(135deg,#E3FF00,#4DD8FF);color:#083645;margin-bottom:10px}
+.tixh>svg{width:110px;flex:none}.tixh small{font-size:12px;opacity:.8}.tixh b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:.06em}.tixh p{margin:4px 0 0;font-size:13px}
+.tixl{display:grid;gap:6px;margin-bottom:10px}
+.tixr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--surf)}
+.tixn{font-weight:700;font-size:12px;padding:4px 7px;border-radius:8px;background:#083645;color:#E3FF00}
+.tixt{display:flex;align-items:center;gap:6px;min-width:0}.tixt img{width:26px;height:24px;object-fit:contain;flex:none}.tixt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tixt i{font-style:normal;opacity:.5}
+.tixd{display:grid;text-align:right;line-height:1.2}.tixd b{font-size:13px}.tixd small{font-size:11.5px;color:var(--mute)}
+@media (max-width:520px){.tixr{grid-template-columns:auto minmax(0,1fr) auto}.tixd{grid-column:2;text-align:left}.tixr .btn{grid-row:1/3;grid-column:3}.tixh>svg{width:80px}}
+@media (max-width:990px){.nav a,.nddb{padding:8px 3px;font-size:13px}.hdr .wrap{gap:8px}}
 
 </style>
 </head>
@@ -2278,7 +2307,7 @@ const formSum = id => sum((PSL.D.form[id] || []).map(v => v || 0));
 const p10 = id => PSL.D.psl10[id] || [0, 0, 0, 0, 0];
 
 /* ---------- shell ---------- */
-const NAV = [["home", "Home", "home"], ["team", "League squad", "team", "League"], ["matchday", "Match day squad", "md", "Match day"], ["points", "Points", "pts"], ["fixtures", "Fixtures", "fx"], ["stats", "Stats", "stats"], ["leagues", "Leaderboards", "lg", "Ranks"], ["more", "More", "more", ""]];
+const NAV = [["home", "Home", "home"], ["team", "League squad", "team", "League"], ["matchday", "Match day squad", "md", "Match day"], ["stats", "Stats", "stats"], ["leagues", "Leaderboards", "lg", "Ranks"], ["more", "More", "more", ""]];
 const TABS = [["home", "Home", "home"], ["team", "League squad", "team", "League"], ["matchday", "Match day squad", "md", "Match day"], ["fixtures", "Fixtures", "fx"], ["more", "More", "more"]];
 const navi = (k, s = 22) => `<svg viewBox="${NAVI[k][0]}" width="${s}" height="${s}" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${NAVI[k][1]}</svg>`;
 const STAR = { MS: "p80", PZ: "p36", KK: "p95", HK: "p3", RP: "p129", QG: "p66", IU: "p19", LQ: "p108" };
@@ -2292,7 +2321,7 @@ const PLW = { HK: 430, IU: 547, KK: 496, LQ: 504, MS: 480, PZ: 399, QG: 491, RP:
 const photo = (t, cls = "") => `<img src="assets/pl-${t}.webp" alt="${esc(P[STAR[t]].name)}, ${esc(TEAMS[t].name)}" class="${cls}" loading="lazy" width="${PLW[t]}" height="900">`;
 function shell() {
   const x = xp(), isOn = k => ui.view === k || (k === "matchday" && ui.view.startsWith("md-")) || (k === "more" && ["how", "predict", "quiz", "challenges", "trivia", "rewards", "intel", "wallet", "more", "private"].includes(ui.view) && !(ui.view === "more" && false));
-  $("#nav").innerHTML = NAV.map(([k, l, i, sh]) => `<a href="#${k}" class="${isOn(k) && !(k === "more" && ui.view === "private") ? "on" : ""}${sh === "" ? " nmore" : ""}" aria-label="${l}">${i ? navi(i, 18) : ""}${sh != null ? `<span class="nl">${l}</span><span class="ns">${sh}</span>` : l}</a>${k === "leagues" ? pvMenu() : ""}`).join("");
+  $("#nav").innerHTML = NAV.map(([k, l, i, sh]) => `<a href="#${k}" class="${isOn(k) && !(k === "more" && ["private", "challenges", "trivia", "predict", "quiz"].includes(ui.view)) ? "on" : ""}${sh === "" ? " nmore" : ""}" aria-label="${l}">${i ? navi(i, 18) : ""}${sh != null ? `<span class="nl">${l}</span><span class="ns">${sh}</span>` : l}</a>${k === "leagues" ? pvMenu() : k === "matchday" ? chMenu() : ""}`).join("");
   const tabs = $("#tabs");
   if (!tabs.querySelector("a")) { tabs.innerHTML = `<i class="ind" aria-hidden="true"></i>` + TABS.map(([k, l, i, sh]) => `<a href="#${k}" data-k="${k}" aria-label="${l}">${navi(i)}<span>${sh ? `<i class="tl">${l}</i><i class="ts">${sh}</i>` : l}</span></a>`).join(""); if (window.ResizeObserver) new ResizeObserver(moveInd).observe(tabs); tabs.querySelectorAll("a").forEach(a => a.addEventListener("transitionend", moveInd)); }
   tabs.querySelectorAll("a").forEach(a => { const on = isOn(a.dataset.k); a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
@@ -2536,7 +2565,7 @@ function cxBoardHTML(span) {
   return `<div class="row cxbh"><p class="mute">Challenge points from your batter, bowler and catches picks. ${span === "round" ? `Round ${rows.lr}: XP paid by your rank band.` : "XP = challenge XP from every round plus daily trivia XP."}${lbDemo() ? " Sample points." : ""}</p>${seg}</div>${ui.view === "challenges" ? demoNote("leaderboard") : ""}
   ${me ? `<div class="note good" style="margin-bottom:12px">You're <b>${ord(me.rank)}</b> of ${rows.length} with ${me.total} points and ${me.xp.toLocaleString()} XP.</div>` : `<div class="note" style="margin-bottom:12px">You're not on this board yet. <a href="#challenges">Enter a challenge</a> for the next match.</div>`}
   <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="r hm">Batter</th><th scope="col" class="r hm">Bowler</th><th scope="col" class="r hm">Catches</th><th scope="col" class="r">Points</th><th scope="col" class="r">XP</th></tr></thead><tbody>${rows.slice(0, 50).map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td><span class="rk${r.rank <= 3 ? " t" + r.rank : ""}">${r.rank}</span></td><td><div class="pc">${r.fav ? kit(r.fav) : ""}<span><b>${esc(r.team)}</b><small>${esc(r.name)}</small></span></div></td><td class="r hm">${r.bat}</td><td class="r hm">${r.bowl}</td><td class="r hm">${r.catch}</td><td class="r g" style="font-size:22px">${r.total}</td>${xpCell(r.xp, r.band)}</tr>`).join("")}</tbody></table></div></div>
-  <p class="mute" style="font-size:13px;margin-top:8px">Challenge XP is paid when each round ends: Top 1% 300 · Top 5% 200 · Top 10% 150 · Top 25% 100 · Top 50% 60 · everyone who entered 20. <a href="#how">How XP works</a></p>`;
+  <p class="mute" style="font-size:13px;margin-top:8px">Challenge XP is paid when each round ends: Top 1% 100 · Top 5% 75 · Top 10% 50 · Top 25% 30 · Top 50% 20 · everyone who entered 10. Free games pay the least. <a href="#how">How XP works</a></p>`;
 }
 function cxAv(id) { const p = P[id], sl = PCSLUG[p.name]; return `<span class="cxav">${sl ? pcut(sl, "") : kit(p.t)}</span>`; }
 function vChallenges() {
@@ -2659,34 +2688,42 @@ const RWART = {
   bag: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M44 26v-6a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v6" fill="none" stroke="#222" stroke-width="5"/><rect x="14" y="26" width="92" height="52" rx="14" fill="#1C1C1C"/><path d="M14 46h92" stroke="#3A3A3A" stroke-width="3"/><rect x="50" y="40" width="20" height="12" rx="3" fill="${RWG}"/><path d="M60 42l1.4 2.8 3 .4-2.2 2.1.5 3-2.7-1.4-2.7 1.4.5-3-2.2-2.1 3-.4z" fill="#F8F4ED"/><path d="M22 72h76" stroke="#C9A227" stroke-width="2"/></svg>`,
   jacket: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M44 8l-22 10-8 64h22l2-30v32h44V52l2 30h22l-8-64-22-10-6 8H50z" fill="#C9A227"/><path d="M60 16v68" stroke="#8C6D14" stroke-width="3"/><path d="M26 30h68M24 44h72M22 58h76M21 72h78" stroke="#A8871F" stroke-width="2.4" opacity=".7"/><path d="M50 16l10 10 10-10" fill="none" stroke="#8C6D14" stroke-width="3"/><path d="M70 34l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="${RWG}"/></svg>`
 };
-const PCBP = u => `${PCB_URL}products/${u}`;
+const TIX_URL = "https://pcb.tcs.com.pk/";
 const PCBR = [
-  ["tix", 1000, "HBL PSL match ticket", "A seat at an HBL PSL 11 match", "ticket", null],
-  ["hat", 5000, "Test Hat · Green", "The green Pakistan Test hat", "hat", "test-hat-green"],
-  ["shorts", 6500, "PCT Training Shorts", "Green Pakistan training shorts", "shorts", ""],
-  ["tshirt", 8000, "PCT Training Shirt", "Pakistan Cricket Team shirt", "jersey", "pct-training-shirt"],
-  ["trouser", 10000, "PCT Training Trouser", "Pakistan Cricket Team training trousers", "trouser", "pct-training-trouser"],
-  ["polo", 12000, "PCT Pink Travel Polo (Women)", "Limited edition pink travel polo shirt", "polo", "pct-%E2%80%93-limited-edition-pink-travel-polo-shirt-women"],
-  ["bag", 15000, "PCT Travel Bag · Black Edition", "Black Pakistan Cricket Team travel bag", "bag", "pct-travel-bag-black-edition"],
-  ["jacket", 20000, "Padded Jacket · Gold", "Black and gold padded jacket", "vest", "padded-jacket-gold"]
+  ["tix", 1000, "HBL PSL match ticket", "A seat at one of the first 10 HBL PSL 11 matches", "ticket", "tix"],
+  ["j-IU", 5000, "Islamabad United jersey", "PSL 11 player edition shirt", "IU", "pe"],
+  ["j-PZ", 5000, "Peshawar Zalmi jersey", "PSL 11 player edition shirt", "PZ", "pe"],
+  ["j-QG", 5000, "Quetta Gladiators jersey", "PSL 11 player edition shirt", "QG", "pe"],
+  ["j-MS", 5000, "Multan Sultans jersey", "PSL 11 player edition shirt", "MS", "pe"],
+  ["j-HK", 5000, "Hyderabad Kingsmen jersey", "PSL 11 player edition shirt", "HK", "pe"],
+  ["s-LQ", 15000, "Lahore Qalandars signed jersey", "Signed by the squad · collector's piece", "LQ", "signed"],
+  ["s-KK", 20000, "Karachi Kings signed jersey", "Signed by the squad · collector's piece", "KK", "signed"]
 ];
+const SIGN = `<svg class="sigs" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 38c8-14 14-16 16-8s-4 14 2 10 10-22 16-18-2 20 4 16 8-12 12-10 2 8 8 6M58 30c6-8 12-10 12-4s-6 10 0 8 10-14 16-12-4 12 2 12 12-8 18-10" fill="none" stroke="#0B2A60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="M20 50c14-4 30-2 44-6M70 46c12-2 24-6 36-4" fill="none" stroke="#0B2A60" stroke-width="1.8" stroke-linecap="round" opacity=".7"/></svg>`;
+function tixSheet() {
+  const code = (S.rwc || {}).tix, list = FX.slice(0, 10);
+  openSheet(`<div class="bh"><h2>Pick your match</h2><button class="ibtn" data-a="close" aria-label="Close">${ico("x")}</button></div>
+  <div class="tixh">${RWART.ticket}<div><small>Your ticket code</small><b>${code || "Redeem first"}</b><p>Choose one of the first 10 HBL PSL 11 matches and book your seat on PCB Ticketing (pcb.tcs.com.pk). Use your code at checkout.</p></div></div>
+  <div class="tixl">${list.map(f => `<div class="tixr"><span class="tixn">M${f.no}</span><span class="tixt">${logo(f.h)}<b>${tn(f.h)} <i>v</i> ${tn(f.a)}</b>${logo(f.a)}</span><span class="tixd"><b>${esc(f.date)}</b><small>${PSL.time(f.ts)} PKT · ${esc(f.city)}</small></span><a class="btn sm pri" href="${TIX_URL}" target="_blank" rel="noopener">Book ↗</a></div>`).join("")}</div>
+  <p class="mute" style="font-size:12.5px;margin:0">Demo: the code is a sample and no seat is held. Booking happens on the official PCB ticketing site.</p>`);
+}
 function pcbHTML(x, earned) {
-  const nxt = PCBR.find(r => x < r[1]), prev = [...PCBR].reverse().find(r => x >= r[1]), lo = prev ? prev[1] : 0, pct = nxt ? Math.round((x - lo) / (nxt[1] - lo) * 100) : 100;
-  const C = S.rwc || {};
-  return `<div class="pcbh"><div class="pcbx"><small>Your XP balance</small><span class="g">${x.toLocaleString()} XP</span><small class="pcbern">${(earned || 0).toLocaleString()} earned this season · +${XP_BONUS.toLocaleString()} bonus · ${(S.xpSpent || 0).toLocaleString()} redeemed</small><p>${nxt ? `<b>${(nxt[1] - x).toLocaleString()} XP</b> to ${esc(nxt[2])}` : "Every reward unlocked. Legend."}</p><div class="pcbbar"><i style="width:${pct}%"></i></div></div><a class="btn pcbgo" href="${PCB_URL}" target="_blank" rel="noopener">Visit PCB Shop ${ico("arrow", 18)}</a></div>
-  <div class="pcbg">${PCBR.map(([k, need, name, desc, art, slug]) => { const ok = x >= need, code = C[k]; const href = slug ? PCBP(slug) : slug === "" ? PCB_URL : null; return `<article class="pcbc${ok ? " ok" : ""}${code ? " got" : ""}${slug == null ? " tix" : ""}"><div class="pcbart">${art === "ticket" ? RWART.ticket : `<img src="assets/rw-${art}.webp" alt="${esc(name)}" loading="lazy">`}<span class="pcbxp">${need.toLocaleString()} XP</span></div><div class="pcbb"><span class="pcbs">${slug == null ? "HBL PSL" : "PCB Shop"}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
-    ${code ? `<div class="pcbcode"><small>Your demo code</small><b>${code}</b></div>${href ? `<a class="btn sm" href="${href}" target="_blank" rel="noopener">View on PCB Shop</a>` : ""}` : ok ? `<button class="btn pri" data-a="pcbClaim" data-v="${k}">Redeem for ${need.toLocaleString()} XP</button>` : `<div class="pcbl"><i style="width:${Math.min(100, Math.round(x / need * 100))}%"></i></div><small class="mute">${(need - x).toLocaleString()} XP to go</small>`}${!code && href ? `<a class="pcbv" href="${href}" target="_blank" rel="noopener">See it on the PCB Shop ↗</a>` : ""}</div></article>`; }).join("")}</div>
-  <div class="note" style="margin-top:14px"><b>Demo rewards.</b> Redeeming spends XP from your balance and gives a sample code only: no real order is placed. The PCB Shop button opens the official store.</div>
-  <h3 style="margin:20px 0 8px">How to earn XP</h3><div class="pcbe">${[["Match day squad", "Every match, by your rank: up to 300 XP"], ["League squad", "Every round, by your rank: up to 800 XP, plus up to 5,000 at season end"], ["Challenges + trivia", "Every round, by your rank: up to 300 XP, plus 2 XP a trivia answer"], ["Everyone who plays", "Small XP just for taking part"]].map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`).join("")}</div><p style="margin-top:10px"><a class="btn sm" href="#how">Full XP rules</a></p>`;
+  const nxt = PCBR.find(r => x < r[1]), C = S.rwc || {};
+  const art = (a, kind) => a === "ticket" ? RWART.ticket : `<img src="assets/kit-${a}.webp" alt="" loading="lazy">${kind === "signed" ? SIGN : ""}`;
+  return `<div class="pcbh"><div class="pcbx"><small>Your XP balance</small><span class="g">${x.toLocaleString()} XP</span><small class="pcbern">${(earned || 0).toLocaleString()} earned this season · +${XP_BONUS.toLocaleString()} bonus · ${(S.xpSpent || 0).toLocaleString()} redeemed</small><p>${nxt ? `<b>${(nxt[1] - x).toLocaleString()} XP</b> to ${esc(nxt[2])}` : "You can redeem anything in the shop."}</p></div><a class="btn pcbgo" href="${TIX_URL}" target="_blank" rel="noopener">PSL tickets ${ico("arrow", 18)}</a></div>
+  <div class="pcbg">${PCBR.map(([k, need, name, desc, a, kind]) => { const ok = x >= need, code = C[k]; return `<article class="pcbc${ok ? " ok" : ""}${code ? " got" : ""} k-${kind}"><div class="pcbart">${art(a, kind)}<span class="pcbxp">${need.toLocaleString()} XP</span>${kind === "signed" ? `<span class="pcbsig">Signed</span>` : ""}</div><div class="pcbb"><span class="pcbs">${kind === "tix" ? "HBL PSL" : kind === "signed" ? "Signed jersey" : "Player edition"}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
+    ${code ? `<div class="pcbcode"><small>Your demo code</small><b>${code}</b></div>${kind === "tix" ? `<button class="btn sm pri" data-a="tixPick">Pick your match &amp; book</button>` : ""}` : ok ? `<button class="btn pri" data-a="pcbClaim" data-v="${k}">Redeem for ${need.toLocaleString()} XP</button>` : `<div class="pcbl"><i style="width:${Math.min(100, Math.round(x / need * 100))}%"></i></div><small class="mute">${(need - x).toLocaleString()} XP to go</small>`}${kind === "tix" && !code ? `<button class="pcbv" data-a="tixPick">See the first 10 matches</button>` : ""}</div></article>`; }).join("")}</div>
+  <div class="note" style="margin-top:14px"><b>Demo rewards.</b> Redeeming spends XP from your balance and gives a sample code only: no real order is placed. Tickets link to the official PCB ticketing site.</div>
+  <h3 style="margin:20px 0 8px">How to earn XP</h3><div class="pcbe">${[["Match day squad", "Every match, by your rank: up to 300 XP"], ["League squad", "Every round, by your rank: up to 800 XP, plus up to 5,000 at season end"], ["Challenges + trivia", "Every round, by your rank: up to 100 XP, plus 2 XP a trivia answer"], ["Everyone who plays", "Small XP just for taking part"]].map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`).join("")}</div><p style="margin-top:10px"><a class="btn sm" href="#how">Full XP rules</a></p>`;
 }
 function vRewards() {
   const x = xpEarned(), bal = xpBal(), lvl = level(x), into = x % 500, tab = ui.rw || "shop", bl = badgesList(), got = bl.filter(b => b[3]).length;
-  const tabs = [["shop", "PCB Shop"], ["badges", "Badges"], ["coll", "Collectibles"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-a="rw" data-v="${k}">${l}</button>`).join("");
+  const tabs = [["shop", "Shop"], ["badges", "Badges"], ["coll", "Collectibles"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-a="rw" data-v="${k}">${l}</button>`).join("");
   let body = "";
   if (tab === "shop") body = pcbHTML(bal, x);
   else if (tab === "badges") body = `<p class="mute" style="margin:0 0 12px">${got} of ${bl.length} earned.</p><div class="bgrid">${bl.map(([k, n, how, on], i) => `<button class="bcell${on ? "" : " off"}" data-a="badge" data-v="${k}" aria-label="${esc(n)}: ${on ? "earned" : "locked"}. ${esc(how)}">${badgeSvg(k, i, on)}<b>${esc(n)}</b><small>${esc(how)}</small></button>`).join("")}</div>`;
   else body = `<p class="mute" style="margin:0 0 12px">One PSL 11 card unlocks with every level. Commons first, legends last.</p><div class="cgrid">${cardsOrder().map(c => { const own = lvl >= c.need; return `<button class="ccell r-${c.rar.toLowerCase()}${own ? "" : " lock"}" ${own ? `data-a="player" data-v="${c.id}"` : "disabled"} aria-label="${esc(P[c.id].name)}, ${c.rar}${own ? "" : ", unlocks at level " + c.need}">${card11(c.id)}<span class="rar">${c.rar}</span>${own ? "" : `<span class="need">Level ${c.need}</span>`}</button>`; }).join("")}</div>`;
-  return banner("Rewards", "Turn your XP into an HBL PSL ticket and Pakistan cricket gear from the PCB Shop.", ["KK"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">
+  return banner("Rewards", "Turn your XP into HBL PSL match tickets and team jerseys, including two signed ones.", ["KK"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">
     ${tab === "shop" ? "" : `<div class="lvc"><div><small>Your level</small><span class="g">Level ${lvl}</span></div><div class="lvb"><div class="lvf" style="width:${into / 5}%"></div></div><p>${x.toLocaleString()} XP · ${500 - into} XP to level ${lvl + 1}</p></div>`}${body}</div></section>`;
 }
 
@@ -2904,7 +2941,7 @@ function pvAct(a, v, el) {
   const find = id => [...st.leagues, ...st.rooms].find(g => g.id === id);
   const go = () => { if (location.hash !== "#private") location.hash = "#private"; else render(); };
   switch (a) {
-    case "nddT": { const d = $("#ndd"), open = !d.classList.contains("open"); d.classList.toggle("open", open); el.setAttribute("aria-expanded", open); return true; }
+    case "nddT": { const d = el.closest(".ndd"), open = !d.classList.contains("open"); document.querySelectorAll(".ndd.open").forEach(x => x !== d && x.classList.remove("open")); d.classList.toggle("open", open); el.setAttribute("aria-expanded", open); return true; }
     case "pvTab": ui.pvt = v; ui.pvId = null; $("#ndd") && $("#ndd").classList.remove("open"); go(); return true;
     case "pvOpen": ui.pvId = v; render(); scrollTo(0, 0); return true;
     case "pvBack": ui.pvId = null; render(); return true;
@@ -2938,7 +2975,7 @@ function pvAct(a, v, el) {
 }
 
 /* ---------- v7.29: XP by leaderboard rank (percentile bands), redeemable balance ---------- */
-const XPB = { md: [300, 200, 150, 100, 60, 25], lg: [800, 500, 400, 250, 150, 50], cx: [300, 200, 150, 100, 60, 20] }, XPEND = [5000, 3000, 2000, 1000];
+const XPB = { md: [300, 200, 150, 100, 60, 25], lg: [800, 500, 400, 250, 150, 50], cx: [100, 75, 50, 30, 20, 10] }, XPEND = [5000, 3000, 2000, 1000];
 const BANDS = ["Top 1%", "Top 5%", "Top 10%", "Top 25%", "Top 50%", "Played"];
 const bandOf = (rank, n) => { const p = (rank - 1) / n; return p < .01 ? 0 : p < .05 ? 1 : p < .1 ? 2 : p < .25 ? 3 : p < .5 ? 4 : 5; };
 function rankMap(list) { const s = [...list].sort((a, b) => b.v - a.v), out = {}; s.forEach((r, i) => { out[r.id] = { rank: i && s[i - 1].v === r.v ? out[s[i - 1].id].rank : i + 1, v: r.v, n: s.length }; }); return out; }
@@ -2982,6 +3019,24 @@ function xpEarned() {
 const XP_BONUS = 30000; /* bonus XP added to every account (testing / launch bonus) */
 const xpBal = () => Math.max(0, xpEarned() + XP_BONUS - (S.xpSpent || 0));
 const xpCell = (x, band, pre = "") => `<td class="r xpc"><b>${x ? "+" + x.toLocaleString() : "–"}</b>${band != null ? `<small>${pre}${BANDS[band]}</small>` : ""}</td>`;
+
+/* ---------- v7.31: Challenges dropdown in the top menu ---------- */
+const CHMI = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="8.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="13" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="13" r="1.4" fill="currentColor"/><path d="M11 13l9-9M16.5 3.5H20.5V7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function chMenu() {
+  const on = ["challenges", "trivia", "predict", "quiz"].includes(ui.view), no = nextNo(), E = no ? ((S.cx || {})[no] || {}) : {};
+  const st = k => E[k] && E[k].ok ? `<em class="chok">Entered</em>` : "";
+  const item = (act, v, href, ic, t, d, extra = "") => `<a class="chmi" href="${href}" ${act ? `data-a="${act}" data-v="${v}"` : ""}><span class="pvic">${ic}</span><span><b>${t}${extra}</b><small>${d}</small></span></a>`;
+  return `<div class="ndd chdd"><button class="nddb${on ? " on" : ""}" data-a="nddT" aria-haspopup="true" aria-expanded="false">${CHMI}<span>Challenges</span><svg class="cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="nddp chp" role="menu"><div class="chg"><small class="chgt">Free every match${no ? ` · ${FX[no - 1].h} v ${FX[no - 1].a}` : ""}</small>
+  ${item("cxGo", "bat", "#challenges", CXI.bat, "Batter challenge", "Sixes or strike rate · pick 3 batters", st("bat"))}
+  ${item("cxGo", "bowl", "#challenges", CXI.ball, "Bowler challenge", "Wickets or economy · pick 3 bowlers", st("bowl"))}
+  ${item("cxGo", "catch", "#challenges", CXI.glove, "Catches challenge", "Pick 3 fielders", st("catch"))}</div>
+  <div class="chg"><small class="chgt">Daily and quick games</small>
+  ${item("", "", "#trivia", fico("triv", 24), "Daily trivia", "Five questions a day, keep your streak")}
+  ${item("", "", "#predict", `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v5l3.2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`, "Predict Six", "Call the next six winners")}
+  ${item("", "", "#quiz", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l4 2 4-2 4 3-2.5 3V20h-11V10L4 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`, "Kit Quiz", "Name the shirts, daily")}</div>
+  <div class="chf">${item("lbGo", "cx", "#leagues", fico("intel", 22), "Challenges leaderboard", "Points, ranks and XP every round")}</div></div></div>`;
+}
 
 /* ---------- my team ---------- */
 function shortName(p) { const n = p.name; if (n.length <= 12) return n; const w = n.split(" "), last = w[w.length - 1], s2 = w[0][0] + ". " + last; return s2.length <= 13 ? s2 : last; }
@@ -3414,7 +3469,7 @@ function vLeagues() {
   } else body = cxBoardHTML(ui.chs || "season");
   if (lb === "league") body += `<p class="mute" style="font-size:13px;margin-top:8px">League XP is paid after every round by your rank band: Top 1% 800 · Top 5% 500 · Top 10% 400 · Top 25% 250 · Top 50% 150 · everyone who played 50. Season-end bonus up to 5,000. <a href="#how">How XP works</a></p>`;
   if (lb === "md") body += `<p class="mute" style="font-size:13px;margin-top:8px">Match day XP is paid after every match by your rank band: Top 1% 300 · Top 5% 200 · Top 10% 150 · Top 25% 100 · Top 50% 60 · everyone who played 25. <a href="#how">How XP works</a></p>`;
-  return banner("Leaderboards", sub, ["IU", "LQ"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">${demoNote()}<div class="pvstrip"><span class="pvic">${PVI.my}</span><span><b>Play with friends</b><small>Your own table for the season or for one match.</small></span><div class="row"><button class="btn sm" data-a="pvNew" data-v="league">${PVI.league}Friends League</button><button class="btn sm" data-a="pvNew" data-v="room">${PVI.room}Match Day Room</button><button class="btn sm" data-a="pvJoin" data-v="league">${PVI.join}Join</button></div></div><a class="rdxbar" href="#rewards">${coin("sm")}<span><b>${xp().toLocaleString()} XP</b><small>Turn it into a PSL ticket or PCB Shop gear</small></span><em>Redeem XP ${ico("arrow", 16)}</em></a>${body}<p class="mute" style="font-size:13px;margin-top:12px">The other managers are sample teams, scored by the same simulation on this device.</p></div></section>`;
+  return banner("Leaderboards", sub, ["IU", "LQ"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">${demoNote()}<div class="pvstrip"><span class="pvic">${PVI.my}</span><span><b>Play with friends</b><small>Your own table for the season or for one match.</small></span><div class="row"><button class="btn sm" data-a="pvNew" data-v="league">${PVI.league}Friends League</button><button class="btn sm" data-a="pvNew" data-v="room">${PVI.room}Match Day Room</button><button class="btn sm" data-a="pvJoin" data-v="league">${PVI.join}Join</button></div></div><a class="rdxbar" href="#rewards">${coin("sm")}<span><b>${xp().toLocaleString()} XP</b><small>Turn it into a PSL ticket or a team jersey</small></span><em>Redeem XP ${ico("arrow", 16)}</em></a>${body}<p class="mute" style="font-size:13px;margin-top:12px">The other managers are sample teams, scored by the same simulation on this device.</p></div></section>`;
 }
 
 /* ---------- predict six & quiz ---------- */
@@ -3474,12 +3529,12 @@ function vHow() {
   <ul><li><b>League season-end bonus</b>: Top 1% +5,000 · Top 5% +3,000 · Top 10% +2,000 · Top 25% +1,000.</li>
   <li><b>Daily trivia</b>: 2 XP a right answer, +5 for 5/5.</li>
   <li><b>Extras</b>: top batter or bowler call 20 XP each, Predict Six 10 XP a winner, Kit Quiz 5 XP a kit.</li>
-  <li>Free games pay the least, so the skill games always matter most. Money from your wallet never buys XP.</li></ul>
+  <li>Challenges and trivia are free and easy, so they pay the least: at most 100 XP a round. The skill games always matter most. Money from your wallet never buys XP.</li></ul>
   <h3>What a season can bring</h3>
-  <table><tr><td>Plays only the free challenges and trivia</td><td>~600–1,000 XP</td></tr><tr><td>Average player who plays everything</td><td>~4,500 XP</td></tr><tr><td>Good player, top 10%</td><td>~13,500 XP</td></tr><tr><td>Top 1%</td><td>~28,000 XP</td></tr></table>
+  <table><tr><td>Plays only the free challenges and trivia</td><td>~300–600 XP</td></tr><tr><td>Average player who plays everything</td><td>~4,300 XP</td></tr><tr><td>Good player, top 10%</td><td>~12,500 XP</td></tr><tr><td>Top 1%</td><td>~26,000 XP</td></tr></table>
 
   <h2 id="h-rw">Rewards</h2>
-  <p>XP is a balance you spend. Redeem it on the Rewards page for an HBL PSL match ticket (1,000 XP) or Pakistan cricket gear from the PCB Shop, from the Test Hat (5,000 XP) to the Padded Jacket (20,000 XP). Redeeming takes the XP from your balance; your leaderboard points never change. Levels and collectible cards follow the XP you've earned in total, so spending never lowers your level.</p>
+  <p>XP is a balance you spend. Redeem it on the Rewards page for an HBL PSL match ticket (1,000 XP) for one of the first 10 matches, booked on PCB Ticketing, a team jersey in PSL 11 player edition (5,000 XP each) or a signed jersey (15,000 and 20,000 XP). Redeeming takes the XP from your balance; your leaderboard points never change. Levels and collectible cards follow the XP you've earned in total, so spending never lowers your level.</p>
 
   <h2 id="h-wallet">Wallet</h2>
   <p>The wallet holds rupees for paid extras: extra transfers, marquee slots, super subs and swaps. It starts at Rs 1,000. It's a demo: no real money moves.</p>
@@ -3488,7 +3543,7 @@ function vHow() {
   <div class="row" style="margin-top:20px"><a class="btn pri" href="#team">Build your team</a><a class="btn" href="#rewards">See rewards</a></div></div></section>`;
 }
 function vMore() {
-  const items = [["challenges", "Challenges", "Batter, bowler and catches picks for every match"], ["trivia", "Daily trivia", "Five questions a day, keep your streak"], ["rewards", "Rewards", "PSL ticket and PCB Shop gear for your XP"], ["intel", "Player intelligence", "Form, matchups and fixtures"], ["wallet", "Wallet", "Your game balance"], ["points", "Points", "Your score round by round"], ["stats", "Stats", "Every player, sorted your way"], ["private", "My Leagues", "Friends Leagues and Match Day Rooms"], ["leagues", "Leaderboards", "Where you rank"], ["predict", "Predict Six", "Call the next six winners"], ["quiz", "Kit Quiz", "Name the shirts, daily"], ["how", "How to play & XP rules", "Rules and scoring"]];
+  const items = [["challenges", "Challenges", "Batter, bowler and catches picks for every match"], ["trivia", "Daily trivia", "Five questions a day, keep your streak"], ["rewards", "Rewards", "PSL tickets and team jerseys for your XP"], ["intel", "Player intelligence", "Form, matchups and fixtures"], ["wallet", "Wallet", "Your game balance"], ["points", "Points", "Your score round by round"], ["fixtures", "Fixtures", "Every match, results and scorecards"], ["stats", "Stats", "Every player, sorted your way"], ["private", "My Leagues", "Friends Leagues and Match Day Rooms"], ["leagues", "Leaderboards", "Where you rank"], ["predict", "Predict Six", "Call the next six winners"], ["quiz", "Kit Quiz", "Name the shirts, daily"], ["how", "How to play & XP rules", "Rules and scoring"]];
   const ac = S.acct, acct = `<div class="card acct" style="margin-bottom:14px">${avatar(S.profile.name || "You", ac ? ac.av || 0 : 0, 56)}<div class="who"><b>${esc(S.profile.name || "Guest manager")}</b><small>${ac && ac.in ? `Signed in${ac.method && ac.method !== "email" ? " with " + esc(ac.method) : ""} · demo` : "Not signed in · your team is saved on this device"}</small></div><div class="row">${ac && ac.in ? `<button class="btn sm" data-a="editProfile">Edit profile</button><button class="btn sm" data-a="signOut">Sign out</button>` : `<button class="btn sm pri" data-a="authGo" data-v="signup">Create account</button><button class="btn sm" data-a="authGo" data-v="login">Log in</button>`}</div></div>`;
   return banner("More", "", ["KK"]) + `<section class="band" style="padding-top:16px"><div class="wrap">${acct}<div class="lst card" style="padding:4px 14px"><button class="lrow" data-a="obShow" style="grid-template-columns:minmax(0,1fr) auto;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;min-height:60px;cursor:pointer"><span class="nm">Watch the intro<small>The four welcome screens again</small></span>${ico("arrow")}</button>${items.map(([k, l, d]) => `<a class="lrow" href="#${k}" style="grid-template-columns:minmax(0,1fr) auto;text-decoration:none;min-height:60px"><span class="nm">${l}<small>${d}</small></span>${ico("arrow")}</a>`).join("")}<button class="lrow" data-a="profile" style="grid-template-columns:minmax(0,1fr) auto;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;min-height:60px;cursor:pointer"><span class="nm">Profile<small>Your name, team name and club</small></span>${ico("arrow")}</button></div></div></section>`;
 }
@@ -3576,7 +3631,8 @@ document.addEventListener("click", ev => {
     case "howGo": { ev.preventDefault(); const t = document.getElementById(v); t && t.scrollIntoView({ behavior: "smooth", block: "start" }); break; }
     case "t5": ui.t5 = v; render(); break;
     case "lbGo": ui.lb = v === "league" ? "league" : v; if (location.hash === "#leagues") render(); else location.hash = "#leagues"; break;
-    case "pcbClaim": { const r = PCBR.find(r => r[0] === v); if (!r) break; S.rwc = S.rwc || {}; if (S.rwc[v]) break; if (xpBal() < r[1]) { toast(`You need ${(r[1] - xpBal()).toLocaleString()} more XP`); break; } if (!el.dataset.ok) { el.dataset.ok = 1; el.textContent = `Tap again to spend ${r[1].toLocaleString()} XP`; el.classList.add("arm"); break; } S.xpSpent = (S.xpSpent || 0) + r[1]; S.rwc[v] = `${v === "tix" ? "PSL" : "PCB"}-${v.toUpperCase()}-${String(seedOf((S.profile.name || "you") + v) % 9000 + 1000)}`; save(); toast(`${r[2]} redeemed for ${r[1].toLocaleString()} XP`); render(); break; }
+    case "pcbClaim": { const r = PCBR.find(r => r[0] === v); if (!r) break; S.rwc = S.rwc || {}; if (S.rwc[v]) break; if (xpBal() < r[1]) { toast(`You need ${(r[1] - xpBal()).toLocaleString()} more XP`); break; } if (!el.dataset.ok) { el.dataset.ok = 1; el.textContent = `Tap again to spend ${r[1].toLocaleString()} XP`; el.classList.add("arm"); break; } S.xpSpent = (S.xpSpent || 0) + r[1]; S.rwc[v] = `PSL-${v.replace(/[^A-Za-z]/g, "").toUpperCase()}-${String(seedOf((S.profile.name || "you") + v) % 9000 + 1000)}`; save(); toast(`${r[2]} redeemed for ${r[1].toLocaleString()} XP`); render(); if (v === "tix") tixSheet(); break; }
+    case "tixPick": tixSheet(); break;
     case "lbs": { const [k, x] = v.split(":"); ui[k] = x; render(); break; }
     case "chTab": ui.cht = v; if (v !== "play") ui.chf = null; render(); scrollTo(0, 0); break;
     case "cxOpen": cxStart(v); break;
@@ -3759,8 +3815,8 @@ function authSubmit(kind) {
   showAuth("setup");
 }
 document.addEventListener("click", ev => { const a = ev.target.closest && ev.target.closest("#ob .sc a[href^='#md-']"); if (a) { closeOb(); } });
-document.addEventListener("click", ev => { const d = $("#ndd"); if (d && d.classList.contains("open") && !ev.target.closest("#ndd")) { d.classList.remove("open"); const b = d.querySelector(".nddb"); b && b.setAttribute("aria-expanded", "false"); } });
-document.addEventListener("keydown", ev => { if (ev.key === "Escape") { const d = $("#ndd"); if (d && d.classList.contains("open")) { d.classList.remove("open"); d.querySelector(".nddb").focus(); } } });
+document.addEventListener("click", ev => { document.querySelectorAll(".ndd.open").forEach(d => { if (!d.contains(ev.target) || ev.target.closest(".nddp a")) { d.classList.remove("open"); const b = d.querySelector(".nddb"); b && b.setAttribute("aria-expanded", "false"); } }); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") { const d = document.querySelector(".ndd.open"); if (d) { d.classList.remove("open"); d.querySelector(".nddb").focus(); } } });
 setTimeout(() => { try { const j = new URLSearchParams(location.search).get("join"); if (j) { pvJoinSheet(j[0] === "R" ? "room" : "league", j.toUpperCase().slice(0, 6)); history.replaceState(null, "", location.pathname + location.hash); } } catch (e) { } }, 900);
 document.addEventListener("submit", ev => { const f = ev.target.closest(".aform"); if (!f) return; ev.preventDefault(); authSubmit(f.dataset.k); });
 /* ---------- sliding selection pill (segments, round tiles, banner tabs) ---------- */
