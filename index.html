@@ -2026,6 +2026,53 @@ tr.me .xpc b{color:#083645}
 .dash .dbtns .btn.pri{background:#E3FF00;color:#083645;border:0;box-shadow:0 10px 24px -10px rgba(227,255,0,.6)}
 .dash .dbtns .btn.pri:hover{background:#EEFF4D}
 @media (min-width:821px){.hero.hx .dash{margin-block:auto}}
+/* v7.40 standalone points dashboard (replaces the home banner once round 1 starts) */
+.dashc{position:relative;overflow:hidden;margin-top:18px;border-radius:30px;padding:clamp(18px,2.6vw,30px);color:#F8F4ED;display:flex;flex-direction:column;gap:clamp(14px,1.8vw,20px);
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 24v8M24 28h8' stroke='%23F8F4ED' stroke-opacity='.09' stroke-width='1.2'/%3E%3C/svg%3E"),
+  radial-gradient(60% 90% at 105% 0%,rgba(227,255,0,.28),transparent 60%),
+  radial-gradient(50% 80% at 100% 100%,rgba(77,216,255,.26),transparent 65%),
+  radial-gradient(45% 70% at -5% 100%,rgba(77,216,255,.18),transparent 65%),
+  linear-gradient(135deg,#0C2731 0%,#0A1E26 55%,#0B2A33 100%);
+ box-shadow:0 30px 60px -36px rgba(3,30,40,.7)}
+.dashc::before{content:"";position:absolute;top:-20%;right:-10%;width:55%;height:140%;pointer-events:none;opacity:.55;
+ background:repeating-linear-gradient(115deg,transparent 0 10px,rgba(77,216,255,.10) 10px 11px,transparent 11px 22px);-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+.dashc>*{position:relative}
+.dashc .dtop{display:flex;align-items:center;gap:12px;font-weight:600;font-size:clamp(13px,1.2vw,15px);color:rgba(248,244,237,.85)}
+.dashc .dlg{display:grid;place-items:center;height:42px;padding:0 10px;border-radius:12px;background:rgba(248,244,237,.08);border:1px solid rgba(248,244,237,.12)}
+.dashc .dlg img{height:26px;width:auto;display:block}
+.dashc .dmgr{display:flex;align-items:center;gap:14px}
+.dashc .dbadge{flex:none;width:clamp(58px,6vw,74px);height:clamp(58px,6vw,74px);border-radius:18px;background:#F8F4ED;display:grid;place-items:center;overflow:hidden}
+.dashc .dbadge img{width:76%;height:auto;display:block}
+.dashc .dmgr>div{flex:1;min-width:0}
+.dashc .dmgr b{display:block;font-family:Garp,sans-serif;font-size:clamp(26px,3vw,40px);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dashc .dmgr small{display:block;margin-top:4px;font-size:clamp(14px,1.3vw,17px);color:rgba(248,244,237,.7)}
+.dashc .drank{flex:none;display:flex;flex-direction:column;align-items:center;padding:8px 14px;border-radius:16px;background:rgba(248,244,237,.07);border:1px solid rgba(248,244,237,.12);color:inherit;text-decoration:none;line-height:1.1}
+.dashc .drank b{font-family:Garp,sans-serif;font-size:24px;color:#E3FF00}.dashc .drank small{font-size:11.5px;color:rgba(248,244,237,.65)}
+.dashc .dstats{display:grid;grid-template-columns:1fr minmax(0,1.6fr) 1fr;align-items:end;border-top:1px solid rgba(248,244,237,.14);border-bottom:1px solid rgba(248,244,237,.14);padding:clamp(12px,2vw,22px) 0;max-width:900px;width:100%;margin:0 auto}
+.dashc .dstats>*{display:flex;flex-direction:column;align-items:center;gap:4px;color:inherit;text-decoration:none;border-radius:18px;padding:8px 4px;transition:background-color .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.dashc .dstats a:hover{background:rgba(248,244,237,.06)}.dashc .dstats a:active{transform:scale(.97)}
+.dashc .dstats b{font-family:Garp,sans-serif;font-size:clamp(34px,4vw,54px);line-height:1}
+.dashc .dstats small{display:inline-flex;align-items:center;gap:4px;font-size:clamp(14px,1.3vw,17px);color:rgba(248,244,237,.75)}
+.dashc a.dside small{color:#F8F4ED;font-weight:600}
+.dashc .dmain .drl{color:#4DD8FF;font-weight:600}
+.dashc .dmain .drl.lv{color:#8AF7C9}
+.dashc .dmain .drl i{width:8px;height:8px;border-radius:50%;background:#E3FF00;margin-right:5px;animation:dashLv 1.6s ease-in-out infinite}
+.dashc .dmain b{font-size:clamp(64px,8vw,112px);color:#E3FF00;letter-spacing:-.02em;text-shadow:0 10px 30px rgba(227,255,0,.22)}
+.dashc .dmain span{display:inline-flex;align-items:center;gap:2px;font-weight:600;font-size:clamp(15px,1.4vw,18px)}
+.dashc .dnext{text-align:center;line-height:1.35}
+.dashc .dnext small{display:block;color:#8AF7C9;font-weight:600;font-size:clamp(14px,1.3vw,17px)}
+.dashc .dnext span{font-weight:600;font-size:clamp(17px,1.9vw,24px)}
+.dashc .dbtns{display:grid;gap:12px}
+.dashc .dbtns .btn{width:100%;min-height:clamp(54px,5vw,64px);border-radius:999px;justify-content:center;gap:10px;font-size:clamp(17px,1.6vw,21px);font-weight:600}
+.dashc .dpick{background:#C6FC37;color:#0A1E26;border:0;box-shadow:0 12px 28px -14px rgba(198,252,55,.7)}
+.dashc .dpick:hover{background:#D4FF5C}
+.dashc .dtr{background:rgba(248,244,237,.08);color:#F8F4ED;border:1.5px solid rgba(248,244,237,.16)}
+.dashc .dtr:hover{background:rgba(248,244,237,.14)}
+.dashc .dtr[disabled]{opacity:.45}
+@keyframes dashLv{50%{opacity:.25}}
+@media (max-width:520px){.dashc{border-radius:24px;margin-top:12px}.dashc .drank{padding:6px 10px}.dashc .drank b{font-size:20px}.dashc .dtop span:last-child{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.dashc .dmain .drl i{animation:none}}
 
 </style>
 </head>
@@ -2592,14 +2639,16 @@ function vHome() {
   const done = []; for (let no = S.played; no >= Math.max(1, S.played - 3); no--) done.push(no);
   const cr = n ? fxRound(n) : NR, lastR = lastRoundStarted(), lastSc = lastR ? myRound(lastR) : null;
   return `
+  ${dashOn() ? `<section class="wrap">${dashHTML()}</section>` : `
   <section class="wrap"><div class="hero hx"><picture class="hx-pic"><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="(min-width: 1240px) 1140px, 92vw" width="2280" height="1490"><img class="hx-art" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi" width="1170" height="1593" fetchpriority="high"></picture><img class="hx-logo-m" src="assets/logo-light.svg" alt="" width="980" height="313">
     <div class="ht"><div class="ht-top"><img class="hx-logo" src="assets/logo-light.svg" alt="" width="980" height="313"><div class="row"><span class="chip ${lr ? "lime dot" : "az"}">${lr ? `Round ${lr} live` : `Round ${Math.min(cr, NR)} of ${NR}`}</span><span class="chip">HBL PSL 11 replay</span></div></div>
-      ${dashOn() ? dashHTML() : `<div class="ht-mid"><h1>${head}</h1>
+      <div class="ht-mid"><h1>${head}</h1>
       <p>Fifteen players, Rs 100m. Your eleven score from every ball, all season long. Plus a one-match game for every fixture.</p></div>
       <div class="ht-bot">${dl ? `<div class="dl"><div><small>Deadline</small><span class="g">${esc(dl.date)}</span></div><div><small>Toss</small><span class="g">${PSL.time(dl.ts)}</span></div><div><small>Played</small><span class="g">${S.played}/${NM}</span></div></div>` : ""}
-      <div class="row"><a class="btn pri" href="#team">${squadDone() ? "Pick your team" : "Build your team"} ${ico("arrow", 18)}</a><a class="btn glass" href="#how">How to play</a></div></div>`}</div></div>
+      <div class="row"><a class="btn pri" href="#team">${squadDone() ? "Pick your team" : "Build your team"} ${ico("arrow", 18)}</a><a class="btn glass" href="#how">How to play</a></div></div></div></div>
     
   </div>
+  `}
   ${comp("Challenges", `<div class="two three popc"><div class="popfl" data-still aria-hidden="true"></div>${chCards()}</div>`, `<button class="btn sm" data-a="lbGo" data-v="cx">Challenges leaderboard</button>`)}
   ${comp("Match day", `<div class="car" id="car">${up.map(mcard).join("")}${done.map(mcard).join("")}</div>`, `<button class="ibtn" data-a="car" data-v="-1" aria-label="Previous matches">${ico("left")}</button><button class="ibtn" data-a="car" data-v="1" aria-label="Next matches">${ico("arrow")}</button>`, "Pick eleven from the two teams playing. Locks at the toss.")}
   ${comp("More ways to play", featStrip())}
@@ -2636,15 +2685,16 @@ function dashHTML() {
   const avg = Math.round(sum(all) / all.length), hi = Math.max(...all, pts);
   const er = editRound(), dl = er ? FX[RS[er - 1] - 1] : null, tab = table(), me = tab.find(t => t.id === "me");
   const fav = S.profile.fav || (S.squad[0] && P[S.squad[0]] ? P[S.squad[0]].t : "LQ");
-  return `<div class="dash">
-    <div class="dmgr"><span class="dbadge"><img src="assets/kit-${fav}.webp" alt="" width="349" height="420"></span><div><b>${esc(S.profile.team || "My XI")}</b><small>${esc(S.profile.name || "Manager")}${me && S.played ? ` · Rank ${me.rank} of ${tab.length}` : ""}</small></div></div>
+  return `<div class="dashc">
+    <div class="dtop"><span class="dlg"><img src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="980" height="313"></span><span>The fantasy game of the HBL PSL</span></div>
+    <div class="dmgr"><span class="dbadge"><img src="assets/kit-${fav}.webp" alt="" width="349" height="420"></span><div><b>${esc(S.profile.team || "My XI")}</b><small>${esc(S.profile.name || "Manager")}</small></div>${me ? `<a class="drank" href="#leagues"><small>Rank</small><b>${me.rank}</b><small>of ${tab.length}</small></a>` : ""}</div>
     <div class="dstats">
       <div class="dside"><b>${avg}</b><small>Average</small></div>
-      <a class="dmain" href="#points" data-a="dashPts" data-v="${r}"><small class="${live ? "lv" : ""}">${live ? `<i></i>Round ${r}, live` : `Round ${r}, final`}</small><b>${pts}</b><span>Points ${ico("arrow", 16)}</span></a>
-      <a class="dside" href="#leagues"><b>${hi}</b><small>Highest ${ico("arrow", 14)}</small></a>
+      <a class="dmain" href="#points" data-a="dashPts" data-v="${r}"><small class="drl${live ? " lv" : ""}">${live ? `<i></i>Round ${r}, live` : `Round ${r}, final`}</small><b>${pts}</b><span>Points ${ico("chev", 16)}</span></a>
+      <a class="dside" href="#leagues"><b>${hi}</b><small>Highest ${ico("chev", 14)}</small></a>
     </div>
-    ${dl ? `<div class="dnext"><small>Round ${er}</small><span>Deadline: ${esc(dl.date)}, ${PSL.time(dl.ts)} PKT</span></div>` : `<div class="dnext"><small>Season complete</small><span>Total ${myTotal()} points</span></div>`}
-    <div class="dbtns"><button class="btn pri" data-a="dashGo" data-v="pick">${ico("shirt", 20)} Pick team</button><button class="btn glass" data-a="dashGo" data-v="transfers" ${er ? "" : "disabled"}>${ico("swap", 20)} Transfers</button></div>
+    ${dl ? `<div class="dnext"><small>Round ${er}</small><span>Deadline: ${esc(dl.date)}, ${PSL.time(dl.ts)} PKT</span></div>` : `<div class="dnext"><small>Season complete</small><span>${myTotal()} points in total</span></div>`}
+    <div class="dbtns"><button class="btn dpick" data-a="dashGo" data-v="pick">${ico("shirt", 22)} Pick team</button><button class="btn dtr" data-a="dashGo" data-v="transfers" ${er ? "" : "disabled"}>${ico("swap", 22)} Transfers</button></div>
   </div>`;
 }
 function scoreCard(r, sc) {
