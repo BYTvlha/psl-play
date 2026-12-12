@@ -2673,7 +2673,7 @@ const PCBR = [
 function pcbHTML(x, earned) {
   const nxt = PCBR.find(r => x < r[1]), prev = [...PCBR].reverse().find(r => x >= r[1]), lo = prev ? prev[1] : 0, pct = nxt ? Math.round((x - lo) / (nxt[1] - lo) * 100) : 100;
   const C = S.rwc || {};
-  return `<div class="pcbh"><div class="pcbx"><small>Your XP balance</small><span class="g">${x.toLocaleString()} XP</span><small class="pcbern">${(earned || 0).toLocaleString()} earned this season · ${(S.xpSpent || 0).toLocaleString()} redeemed</small><p>${nxt ? `<b>${(nxt[1] - x).toLocaleString()} XP</b> to ${esc(nxt[2])}` : "Every reward unlocked. Legend."}</p><div class="pcbbar"><i style="width:${pct}%"></i></div></div><a class="btn pcbgo" href="${PCB_URL}" target="_blank" rel="noopener">Visit PCB Shop ${ico("arrow", 18)}</a></div>
+  return `<div class="pcbh"><div class="pcbx"><small>Your XP balance</small><span class="g">${x.toLocaleString()} XP</span><small class="pcbern">${(earned || 0).toLocaleString()} earned this season · +${XP_BONUS.toLocaleString()} bonus · ${(S.xpSpent || 0).toLocaleString()} redeemed</small><p>${nxt ? `<b>${(nxt[1] - x).toLocaleString()} XP</b> to ${esc(nxt[2])}` : "Every reward unlocked. Legend."}</p><div class="pcbbar"><i style="width:${pct}%"></i></div></div><a class="btn pcbgo" href="${PCB_URL}" target="_blank" rel="noopener">Visit PCB Shop ${ico("arrow", 18)}</a></div>
   <div class="pcbg">${PCBR.map(([k, need, name, desc, art, slug]) => { const ok = x >= need, code = C[k]; const href = slug ? PCBP(slug) : slug === "" ? PCB_URL : null; return `<article class="pcbc${ok ? " ok" : ""}${code ? " got" : ""}${slug == null ? " tix" : ""}"><div class="pcbart">${art === "ticket" ? RWART.ticket : `<img src="assets/rw-${art}.webp" alt="${esc(name)}" loading="lazy">`}<span class="pcbxp">${need.toLocaleString()} XP</span></div><div class="pcbb"><span class="pcbs">${slug == null ? "HBL PSL" : "PCB Shop"}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
     ${code ? `<div class="pcbcode"><small>Your demo code</small><b>${code}</b></div>${href ? `<a class="btn sm" href="${href}" target="_blank" rel="noopener">View on PCB Shop</a>` : ""}` : ok ? `<button class="btn pri" data-a="pcbClaim" data-v="${k}">Redeem for ${need.toLocaleString()} XP</button>` : `<div class="pcbl"><i style="width:${Math.min(100, Math.round(x / need * 100))}%"></i></div><small class="mute">${(need - x).toLocaleString()} XP to go</small>`}${!code && href ? `<a class="pcbv" href="${href}" target="_blank" rel="noopener">See it on the PCB Shop ↗</a>` : ""}</div></article>`; }).join("")}</div>
   <div class="note" style="margin-top:14px"><b>Demo rewards.</b> Redeeming spends XP from your balance and gives a sample code only: no real order is placed. The PCB Shop button opens the official store.</div>
@@ -2979,7 +2979,8 @@ function xpEarned() {
   Object.values(S.quiz).forEach(q => x += (q.score || 0) * 5);
   return x;
 }
-const xpBal = () => Math.max(0, xpEarned() - (S.xpSpent || 0));
+const XP_BONUS = 30000; /* bonus XP added to every account (testing / launch bonus) */
+const xpBal = () => Math.max(0, xpEarned() + XP_BONUS - (S.xpSpent || 0));
 const xpCell = (x, band, pre = "") => `<td class="r xpc"><b>${x ? "+" + x.toLocaleString() : "–"}</b>${band != null ? `<small>${pre}${BANDS[band]}</small>` : ""}</td>`;
 
 /* ---------- my team ---------- */
