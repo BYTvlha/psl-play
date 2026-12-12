@@ -1989,6 +1989,11 @@ tr.me .xpc b{color:#083645}
 .fd .fdl{height:28px;width:28px;object-fit:contain;padding:6px;box-sizing:content-box;border-radius:50%;background:#fff;box-shadow:0 4px 10px -4px rgba(8,54,69,.35);margin-bottom:6px;filter:none}
 .fd{min-width:92px;padding:12px 12px 10px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
 @media (hover:hover){.fd:hover{transform:translateY(-3px)}}
+/* v7.38 intel header: the player's own photo, else their team kit */
+.banner .hb.hkit{height:min(230px,calc(100% + 40px));bottom:14px;transform:rotate(-6deg);filter:drop-shadow(0 16px 22px rgba(3,30,40,.3))}
+@media (max-width:700px){.banner .hb.hkit{height:150px;bottom:12px;right:10px}}
+.banner .hb.hkit{height:82%;max-height:200px;top:auto;bottom:9%;right:clamp(24px,5vw,72px)}
+@media (max-width:700px){.banner .hb.hkit{height:120px;max-height:none;top:auto;bottom:18px;right:12px}}
 
 </style>
 </head>
@@ -2525,9 +2530,11 @@ const BPL = { team: "babar-azam", points: "tom-curran", matchday: "shaheen-afrid
 const TPL = { PZ: "babar-azam", LQ: "shaheen-afridi", IU: "shadab-khan", KK: "david-warner", MS: "ashton-turner", HK: "marnus-labuschagne", QG: "tom-curran", RP: "naseem-shah" };
 const PCN = { "babar-azam": "Babar Azam", "tom-curran": "Tom Curran", "shaheen-afridi": "Shaheen Shah Afridi", "naseem-shah": "Naseem Shah", "marnus-labuschagne": "Marnus Labuschagne", "shadab-khan": "Shadab Khan", "david-warner": "David Warner", "ashton-turner": "Ashton Turner", "faheem-ashraf": "Faheem Ashraf", "daryl-mitchell": "Daryl Mitchell", "saud-shakil": "Saud Shakeel", "mohammad-wasim-jnr": "Mohammad Wasim Jr", "salman-ali-agha": "Salman Ali Agha", "abdullah-fazal": "Abdullah Fazal", "maaz-sadaqat": "Maaz Sadaqat" };
 const pcut = (slug, cls = "") => `<img class="${cls}" src="assets/pc-${slug}.webp" alt="" width="684" height="600" aria-hidden="true" decoding="async">`;
-function banner(title, sub, teams, tabs = "") {
+const PCSL2 = Object.fromEntries(Object.entries(PCN).map(([k, v]) => [v.toLowerCase(), k]));
+function ownArt(p) { const k = PCSL2[p.name.toLowerCase()]; return k ? pcut(k, "hb") : `<img class="hb hkit" src="assets/kit-${p.t}.webp" alt="" aria-hidden="true" width="349" height="420" decoding="async">`; }
+function banner(title, sub, teams, tabs = "", art) {
   const md = ui.view.startsWith("md-"), key = md ? "matchday" : (BPL[ui.view] ? ui.view : "more"), slug = md ? (TPL[teams[0]] || "babar-azam") : BPL[key];
-  return `<section class="wrap"><div class="banner bg-${key}"><div class="bt"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}</div>${pcut(slug, "hb")}${tabs ? `<div class="btabs">${tabs}</div>` : ""}</div></section>`;
+  return `<section class="wrap"><div class="banner bg-${key}"><div class="bt"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}</div>${art !== undefined ? art : pcut(slug, "hb")}${tabs ? `<div class="btabs">${tabs}</div>` : ""}</div></section>`;
 }
 function roundBar(cur, act) {
   return `<div class="rt" role="tablist" aria-label="Rounds">${Array.from({ length: NR }, (_, k) => k + 1).map(i => { const done = PSL.roundFx(i).every(f => f.no <= S.played), live = liveRound() === i, st = done ? "done" : live ? "live" : "up"; return `<button role="tab" aria-selected="${i === cur}" class="rb ${st} ${i === cur ? "on" : ""}" data-a="${act}" data-v="${i}" aria-label="Round ${i}, ${done ? "complete" : live ? "live" : "upcoming"}"><small>Round</small><b>${i}</b><i aria-hidden="true"></i></button>`; }).join("")}</div>`;
@@ -2989,7 +2996,7 @@ function vIntel() {
   const id = ui.intelId && P[ui.intelId] ? ui.intelId : list[0] && list[0].id, p = P[id];
   const rc = v => v >= 68 ? "r1" : v >= 52 ? "r2" : v >= 38 ? "r3" : "r4";
   const side = `<div class="card ilist">${sc ? `<div class="iscope"><a class="iback" href="#${sc.from}">‹ ${sc.back}</a>${sc.ids ? `<span class="chip lime">${esc(sc.label)}</span><button class="btn sm" data-a="intelAll">Show all</button>` : `<span class="mute">All players</span>`}</div>` : ""}<label class="sr" for="iq">Search players</label><input class="inp" id="iq" placeholder="Search players (e.g. Shadab Khan)" value="${esc(q)}" data-in="iq">${scMd ? `<p class="mute" style="font-size:13px;margin:8px 2px 0">Sorted by 360 rating for this match.</p>` : ""}<div class="ilr">${list.map(x => `<button class="${x.id === id ? "on" : ""}" data-a="intelSel" data-v="${x.id}">${kit(x.t)}<span><b>${esc(x.name)}</b><small>${tn(x.t)} · ${RN[x.role]}</small></span><span class="irt ${rc(rates[x.id])}" title="360 rating">${rates[x.id]}</span></button>`).join("")}</div></div>`;
-  if (!p) return banner("Player intelligence", "A free 360 report on every player.", ["HK"]) + `<section class="band"><div class="wrap">${side}</div></section>`;
+  if (!p) return banner("Player intelligence", "A free 360 report on every player.", ["HK"], "", "") + `<section class="band"><div class="wrap">${side}</div></section>`;
   const no = scMd && (FX[scMd - 1].h === p.t || FX[scMd - 1].a === p.t) ? scMd : intelMatch(p), R3 = intelRate(id, no), { f, opp, gs } = R3;
   const all = pAgg(gs), sp = selPct()[id] || 0, slug = PCSLUG[p.name], str = teamStrength(), tp = teamProf(), a10 = p10(id);
   const up = []; for (let n = S.played + 1; n <= NM && up.length < 5; n++) { const x = FX[n - 1]; if (x.h === p.t || x.a === p.t) up.push(x); }
@@ -3020,7 +3027,7 @@ function vIntel() {
     <div class="isec"><h3>Points against each team</h3>${Object.keys(vsAll).length ? `<div class="ivs">${Object.entries(vsAll).sort((a, b) => b[1] - a[1]).map(([t, v]) => `<span class="${t === opp ? "on" : ""}">${logo(t)}<b>${v}</b><small>${t}</small></span>`).join("")}</div>` : `<p class="mute">No games played yet this season.</p>`}</div>
     <div class="isec"><h3>Next fixtures</h3>${up.length ? `<div class="ifx">${up.map(x => { const o = x.h === p.t ? x.a : x.h; return `<span class="fd d${str[o]}">${logo(o, "fdl")}<b>v ${o}</b><small>R${x.round || ""} · ${x.city}</small></span>`; }).join("")}</div><p class="mute" style="font-size:13px;margin:8px 0 0">Colour shows how strong the other side is: lime easier, azure middle, blue harder.</p>` : `<p class="mute">No fixtures left.</p>`}</div>
   </article>`;
-  return banner("Player intelligence", "A free 360 report on every player: form, the opposition, the venue and more.", ["HK"]) + `<section class="band" style="padding-top:16px"><div class="wrap igrid">${side}${detail}</div></section>`;
+  return banner("Player intelligence", `${esc(p.name)} · ${esc(TEAMS[p.t].name)}. A free 360 report: form, the opposition, the venue and more.`, ["HK"], "", ownArt(p)) + `<section class="band" style="padding-top:16px"><div class="wrap igrid">${side}${detail}</div></section>`;
 }
 
 /* ----- Wallet (demo) ----- */
