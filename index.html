@@ -1812,6 +1812,13 @@ tr.me .xpc b{color:#083645}
 .tixd{display:grid;text-align:right;line-height:1.2}.tixd b{font-size:13px}.tixd small{font-size:11.5px;color:var(--mute)}
 @media (max-width:520px){.tixr{grid-template-columns:auto minmax(0,1fr) auto}.tixd{grid-column:2;text-align:left}.tixr .btn{grid-row:1/3;grid-column:3}.tixh>svg{width:80px}}
 @media (max-width:990px){.nav a,.nddb{padding:8px 3px;font-size:13px}.hdr .wrap{gap:8px}}
+/* super subs while picking */
+.rbtns{display:inline-flex;gap:6px;align-items:center}
+.addb.ssq{width:auto;min-width:44px;padding:0 8px;font-size:12px;font-weight:700;letter-spacing:.02em;background:rgba(77,216,255,.16);color:#057BC1;border:1.5px solid rgba(5,123,193,.35)}
+.addb.ssq:hover{background:#4DD8FF;color:#083645}
+.addb.ssq.on{background:#4DD8FF;color:#083645;border-color:#057BC1}
+.ssl.wait{opacity:.6}.ssl.wait small{display:block}
+.ssh small .ssk{font:inherit;font-weight:700;color:var(--ink);display:inline;font-size:inherit}
 
 </style>
 </head>
@@ -3155,7 +3162,7 @@ function openPlayer(id) {
   if (md && md > S.played) {
     const e = mdEntry(md), ph = mdPhase(md), has = e.xi.includes(id), isSS = e.ss.includes(id), cw = mdCanAdd(md, id);
     if (ph === "open" && !e.sub) acts = has ? `<button class="btn pri" data-a="mdcap" data-v="${id}" ${e.cap === id ? "disabled" : ""}>${e.cap === id ? "Captain" : "Make captain"}</button><button class="btn" data-a="mdvc" data-v="${id}" ${e.vc === id ? "disabled" : ""}>${e.vc === id ? "Vice-captain" : "Make vice-captain"}</button><button class="btn" data-a="mdrm" data-v="${id}">Remove from XI</button>`
-      : isSS ? `<button class="btn" data-a="ssrm" data-v="${id}">Remove as super sub</button>` : `${cw === "MQLOCK" ? `<button class="btn pri mqb" data-a="mqAsk" data-v="${id}">${coin("sm")} Unlock marquee · Rs ${MQX}</button>` : `<button class="btn pri" data-a="mdadd" data-v="${id}" ${cw ? "disabled" : ""}>${cw || "Add to your XI"}</button>`}${e.ss.length < 2 && p.avail ? `<button class="btn ssb" data-a="ssadd" data-v="${id}">${SSICO.replace("<svg", '<svg width="18" height="18"')} Make super sub · Rs ${MDSS}</button>` : ""}`;
+      : isSS ? `<button class="btn" data-a="ssrm" data-v="${id}">Remove as super sub</button>` : `${cw === "MQLOCK" ? `<button class="btn pri mqb" data-a="mqAsk" data-v="${id}">${coin("sm")} Unlock marquee · Rs ${MQX}</button>` : `<button class="btn pri" data-a="mdadd" data-v="${id}" ${cw ? "disabled" : ""}>${cw || "Add to your XI"}</button>`}${e.ss.length < 2 && p.avail ? `<button class="btn ssb" data-a="ssadd" data-v="${id}">${SSICO.replace("<svg", '<svg width="18" height="18"')} Make SS${e.ss.length + 1} · Rs ${SSP[e.ss.length]}</button>` : ""}`;
     else if (ph === "toss" && e.sub && has) acts = `<button class="btn pri" data-a="mdOut" data-v="${id}" ${S.wallet < MDSWAP ? "disabled" : ""}>Sub out · Rs ${MDSWAP}</button>`;
     else if (ph === "toss" && e.sub && ui.md.out && !has) { const why = mdSwapWhy(md, ui.md.out, id); acts = `<button class="btn pri" data-a="mdIn" data-v="${id}" ${why ? "disabled" : ""}>${why || `Bring on for ${esc(P[ui.md.out].name)} · Rs ${MDSWAP}`}</button>`; }
   }
@@ -3244,7 +3251,8 @@ function vMD(no) {
   const rowBtn = p => {
     const has = e.xi.includes(p.id), isSS = e.ss.includes(p.id);
     if (editing && ui.md.ss != null) { const why = has ? "In your XI" : isSS ? "Already a super sub" : !p.avail ? "Not available" : ""; return [why, `<button class="addb ss" data-a="ssadd" data-v="${p.id}" ${why ? "disabled" : ""} aria-label="Make ${esc(p.name)} a super sub">SS</button>`]; }
-    if (editing) { const why = has ? "" : mdCanAdd(no, p.id); if (why === "MQLOCK") return [`${R.mdMarquee + (e.mqx || 0)} marquee picked`, mqUnlock(p.id)]; return [why, `<button class="addb ${has ? "out" : ""}" data-a="${has ? "mdrm" : "mdadd"}" data-v="${p.id}" ${!has && why ? "disabled" : ""} aria-label="${has ? "Remove" : "Add"} ${esc(p.name)}">${has ? "−" : "+"}</button>`]; }
+    if (editing) { const why = has ? "" : mdCanAdd(no, p.id); if (why === "MQLOCK") return [`${R.mdMarquee + (e.mqx || 0)} marquee picked`, mqUnlock(p.id)]; const ssB = !has && !isSS && p.avail && e.ss.length < 2 ? `<button class="addb ssq" data-a="ssadd" data-v="${p.id}" aria-label="Make ${esc(p.name)} super sub ${e.ss.length + 1}, Rs ${SSP[e.ss.length]}" title="Make SS${e.ss.length + 1} · Rs ${SSP[e.ss.length]}">SS${e.ss.length + 1}</button>` : isSS ? `<button class="addb ssq on" data-a="ssrm" data-v="${p.id}" aria-label="Remove ${esc(p.name)} as super sub">SS${e.ss.indexOf(p.id) + 1}</button>` : "";
+      return [isSS ? `Super sub ${e.ss.indexOf(p.id) + 1}` : why, `<span class="rbtns">${ssB}<button class="addb ${has ? "out" : ""}" data-a="${has ? "mdrm" : "mdadd"}" data-v="${p.id}" ${(!has && why) || isSS ? "disabled" : ""} aria-label="${has ? "Remove" : "Add"} ${esc(p.name)}">${has ? "−" : "+"}</button></span>`]; }
     if (swapping) { const why = has ? "In your XI" : mdSwapWhy(no, ui.md.out, p.id); return [why, `<button class="addb in" data-a="mdIn" data-v="${p.id}" ${why ? "disabled" : ""} aria-label="Bring on ${esc(p.name)}">${SSICO}</button>`]; }
     return [has ? "In your XI" : "", ""];
   };
@@ -3283,7 +3291,8 @@ function saveBar() {
 }
 
 /* ---------- match day: phases, super subs, submit, toss, paid swaps ---------- */
-const MDSS = 30, MDSWAP = 100;
+const MDSS = 5, MDSWAP = 100; /* SS1 Rs 5, SS2 Rs 10 */
+const SSP = [5, 10], ssCost = e => (e.ss[0] ? SSP[0] : 0) + (e.ss[1] ? SSP[1] : 0);
 const mdPhase = no => no <= S.played ? "done" : (S.tossed === no ? "toss" : "open");
 const mdLineup = no => new Set(Object.keys(PSL.sim(no).perf));
 function mdEntry(no) { const e = S.md[no] || (S.md[no] = { xi: [], cap: null, vc: null, bat: "", bowl: "" }); e.ss = e.ss || []; return e; }
@@ -3311,12 +3320,13 @@ function mdPitch(no, e, ph) {
 function mdSubs(no, e, ph) {
   const L = ph !== "open" ? mdLineup(no) : null, locked = e.sub || ph !== "open";
   const slot = i => { const id = e.ss[i]; if (id) { const used = (e.swaps || []).find(x => x[1] === id); return `<div class="ssl on${used ? " used" : ""}"><span class="ssn">SS${i + 1}</span>${kit(P[id].t)}<span class="nm"><button class="lnk3" data-a="player" data-v="${id}">${esc(P[id].name)}</button><small>${used ? `Came on for ${esc(P[used[0]].name)}` : L ? (L.has(id) ? "In the line-up, not needed" : "Not in the line-up") : `${tn(P[id].t)} · ${RN[P[id].role]}`}</small></span>${locked ? "" : `<button class="ibtn" data-a="ssrm" data-v="${id}" aria-label="Remove ${esc(P[id].name)} as super sub">${ico("x", 16)}</button>`}</div>`; }
-    return locked ? `<div class="ssl empty"><span class="ssn">SS${i + 1}</span><span class="nm">Not used</span></div>` : `<button class="ssl add${ui.md.ss === i ? " pick" : ""}" data-a="sspick" data-v="${i}"><span class="ssn">SS${i + 1}</span><span class="ssi" aria-hidden="true">${SSICO}</span><span class="nm"><b>${ui.md.ss === i ? "Now pick from the list" : "Add a super sub"}</b><small>Rs ${MDSS} from your wallet</small></span></button>`; };
-  return `<div class="ssbar"><div class="ssh"><span class="ssi big" aria-hidden="true">${SSICO}</span><div><b>Super subs</b><small>Up to 2. If one of your XI isn't in the line-up at the toss, your super sub comes on automatically, any role, armband and all. Rs ${MDSS} each.</small></div></div><div class="sss">${slot(0)}${slot(1)}</div></div>`;
+    if (!locked && i === 1 && !e.ss[0]) return `<div class="ssl empty wait"><span class="ssn">SS2</span><span class="nm"><b>Pick SS1 first</b><small>Rs ${SSP[1]} · comes on if a second player misses</small></span></div>`;
+    return locked ? `<div class="ssl empty"><span class="ssn">SS${i + 1}</span><span class="nm">Not used</span></div>` : `<button class="ssl add${ui.md.ss === i ? " pick" : ""}" data-a="sspick" data-v="${i}"><span class="ssn">SS${i + 1}</span><span class="ssi" aria-hidden="true">${SSICO}</span><span class="nm"><b>${ui.md.ss === i ? "Now pick from the list" : "Add a super sub"}</b><small>Rs ${SSP[i]} · ${i ? "if a second player misses" : "replaces the first who doesn't play"}</small></span></button>`; };
+  return `<div class="ssbar"><div class="ssh"><span class="ssi big" aria-hidden="true">${SSICO}</span><div><b>Super subs</b><small>Nominate them while you pick your XI. <strong class="ssk">SS1 · Rs ${SSP[0]}</strong> replaces the first of your XI who isn't in the line-up at the toss. <strong class="ssk">SS2 · Rs ${SSP[1]}</strong> only comes on if a second player misses. Any role, armband and all.</small></div></div><div class="sss">${slot(0)}${slot(1)}</div></div>`;
 }
 const SSICO = '<svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function mdSubmitBar(no, e, ph) {
-  const probs = PSL.mdProblems(e.xi, Object.assign({}, FX[no - 1], { mqx: e.mqx || 0 })), cost = e.ss.length * MDSS;
+  const probs = PSL.mdProblems(e.xi, Object.assign({}, FX[no - 1], { mqx: e.mqx || 0 })), cost = ssCost(e);
   if (ph === "toss") return e.sub ? `<div class="note toss"><b>Toss made, line-ups are out.</b> ${(e.swaps || []).length ? `${e.swaps.length} super sub${e.swaps.length > 1 ? "s" : ""} came on. ` : ""}Until the first ball you can sub out any of your XI for Rs ${MDSWAP} each from your wallet. Tap a player, then Sub out.${ui.md.out ? ` <b>Now pick who comes on for ${esc(P[ui.md.out].name)}.</b> <button class="lnk2" data-a="mdOutCancel">Cancel</button>` : ""}</div>` : `<div class="note bad">You didn't submit an XI before the toss, so you're not in this match.</div>`;
   if (e.sub) return `<div class="savebar saved"><div><b>XI submitted</b><small>Locked until the toss, when the line-ups come out.${e.ss.length ? ` Rs ${cost} paid for ${e.ss.length} super sub${e.ss.length > 1 ? "s" : ""}.` : ""}</small></div><span class="chip lime">${ico("check", 16)} Submitted</span></div>`;
   return `<div class="savebar"><div><b>${probs.length ? probs.map(esc).join(". ") : "Ready to submit"}</b><small>Once submitted, your XI is locked until the toss.${cost ? ` Super subs: Rs ${cost} from your wallet.` : ""}</small></div><button class="btn pri" data-a="mdSubmit" data-v="${no}" ${probs.length || !e.cap || !e.vc ? "disabled" : ""}>Submit XI${cost ? ` · Rs ${cost}` : ""}</button></div>`;
@@ -3512,7 +3522,7 @@ function vHow() {
   <h2 id="h-md">Match day squad</h2>
   <p>A new game every match. Build an XI from the two squads for Rs ${R.mdBudget}m, at most ${R.mdSideCap} from one side. Captain scores 2x, vice-captain 1.5x.</p>
   <ul><li><b>Marquee players</b> are priced Rs 8m and up. ${R.mdMarquee} are included; unlock another slot for Rs 10 from your wallet. Unused slots are refunded.</li>
-  <li><b>Super subs</b>: up to 2 for Rs 30 each. They swap in automatically at the toss for anyone not in the line-up.</li>
+  <li><b>Super subs</b>: nominate them while you pick your XI. <b>SS1 costs Rs 5</b> and replaces the first of your XI who isn't in the line-up at the toss. <b>SS2 costs Rs 10</b> and only comes on if a second player misses. You pay when you submit; you need SS1 before SS2.</li>
   <li><b>Submit XI</b> locks your team until the toss. After the toss you can swap line-up players for Rs 100 each until the first ball.</li>
   <li>Call the match's <b>top batter and top bowler</b> for 20 XP each.</li></ul>
 
@@ -3612,9 +3622,9 @@ document.addEventListener("click", ev => {
     case "mdslot": ui.md.role = v === "ANY" ? "" : v; ui.md.ss = null; render(); { const l = $(".mdmain") && $(".side .lst"); if (l) l.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
     case "sspick": ui.md.ss = +v; render(); { const l = $(".side .lst"); if (l && innerWidth < 1000) l.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
     case "sscancel": ui.md.ss = null; render(); break;
-    case "ssadd": { const e = mdEntry(+ui.view.slice(3)); if (e.ss.length < 2 && !e.ss.includes(v) && !e.xi.includes(v)) { e.ss.splice(Math.min(ui.md.ss ?? e.ss.length, e.ss.length), 0, v); } ui.md.ss = null; if (sheetOpen()) closeSheet(); save(); toast(`${P[v].name} is a super sub`); render(); break; }
-    case "ssrm": { const e = mdEntry(+ui.view.slice(3)); e.ss = e.ss.filter(x => x !== v); save(); render(); break; }
-    case "mdSubmit": { const no = +v, e = mdEntry(no), cost = e.ss.length * MDSS; if (S.wallet < cost) { toast(`You need Rs ${cost} in your wallet for super subs`); break; } if (cost) { S.wallet -= cost; txAdd(`Super subs, match ${no}`, -cost); } e.sub = true; ui.md.ss = null; save(); toast("XI submitted. Locked until the toss."); render(); break; }
+    case "ssadd": { if (mdLocked()) break; const e = mdEntry(+ui.view.slice(3)); let slot = -1; if (e.ss.length < 2 && !e.ss.includes(v) && !e.xi.includes(v)) { slot = Math.min(ui.md.ss ?? e.ss.length, e.ss.length); e.ss.splice(slot, 0, v); } ui.md.ss = null; if (sheetOpen()) closeSheet(); save(); if (slot >= 0) toast(`${P[v].name} is SS${e.ss.indexOf(v) + 1} · Rs ${SSP[e.ss.indexOf(v)]} at submit`); render(); break; }
+    case "ssrm": { const e = mdEntry(+ui.view.slice(3)); const was = e.ss.indexOf(v); e.ss = e.ss.filter(x => x !== v); save(); if (was === 0 && e.ss.length) toast(`${P[e.ss[0]].name} moves up to SS1`); render(); break; }
+    case "mdSubmit": { const no = +v, e = mdEntry(no), cost = ssCost(e); if (S.wallet < cost) { toast(`You need Rs ${cost} in your wallet for super subs`); break; } if (cost) { S.wallet -= cost; txAdd(`Super subs, match ${no}`, -cost); } e.sub = true; ui.md.ss = null; save(); toast("XI submitted. Locked until the toss."); render(); break; }
     case "toss": { const no = nextNo(); if (!no) break; mdApplyToss(no); const e = S.md[no]; toast(`Toss made in match ${no}. Line-ups are out.${e && e.swaps && e.swaps.length ? ` ${e.swaps.length} super sub${e.swaps.length > 1 ? "s" : ""} came on.` : ""}`); render(); break; }
     case "mdOut": ui.md.out = v; if (sheetOpen()) closeSheet(); render(); { const l = $(".side .lst"); if (l && innerWidth < 1000) l.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
     case "mqAsk": { if (mdLocked()) break; mqAsk(+ui.view.slice(3), v); break; }
