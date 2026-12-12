@@ -1903,6 +1903,23 @@ tr.me .xpc b{color:#083645}
 /* v7.34 auth footer centred under buttons */
 .ob .aform .afoot,.ob .aform .anote,.aform .afoot,.aform .anote{max-width:none;width:100%;margin-left:0;margin-right:0;align-self:stretch}
 
+/* v7.34 desktop login art */
+.aside .abg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:0}
+.aside::after{content:"";position:absolute;inset:0 0 auto;height:46%;background:linear-gradient(180deg,rgba(8,54,69,.55),rgba(8,54,69,0));z-index:0;pointer-events:none}
+.aside .asl,.aside p{position:relative;z-index:1}
+.aside p{text-shadow:0 2px 14px rgba(8,54,69,.35)}
+.aside .abg{object-position:50% 0}
+@media (min-width:941px){.aside{padding:40px 40px;gap:12px}.aside .asl{width:200px}.aside p{font-size:28px}}
+
+.tvfb .tvx{display:block;margin-top:6px;font-weight:400;opacity:.8;font-size:14px}
+
+/* v7.34 ESPNcricinfo career block */
+.cib{display:inline-flex;align-items:center;margin-left:8px;padding:3px 9px;border-radius:99px;background:#057BC1;color:#fff;font:700 11px/1.2 Inter,sans-serif;letter-spacing:.02em;vertical-align:middle;text-transform:none}
+.cih{margin:12px 0 6px;font:700 13px/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.cisec .ibd{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.cifoot{margin:10px 0 0;font-size:13px;opacity:.75}
+.cifoot a,.cisec a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
 </style>
 </head>
 <body>
@@ -2562,6 +2579,9 @@ function closeOb() { const o = $("#ob"); if (o) o.remove(); S.ob = true; save();
 function today() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
 function quizSet() { const k = today().split("-").map(Number); const rnd = PSL.rng(k[0] * 400 + k[1] * 32 + k[2]); return [...TK].sort(() => rnd() - .5).slice(0, 4); }
 
+/* v7.34: PSL career records from ESPNcricinfo (all PSL seasons 2016-2026), fetched 12 Dec 2026 */
+const CI = {"upd":"12 Dec 2026","bat":{"Babar Azam":["2016-2026","111","109","16","4380","115","47.09","3377","129.7","4","39","10","479","80"],"Fakhar Zaman":["2017-2026","105","105","2","3365","115","32.66","2351","143.13","3","27","6","331","140"],"Mohammad Rizwan":["2016-2026","103","92","17","2974","110*","39.65","2323","128.02","2","21","7","277","75"],"Rilee Rossouw":["2017-2026","104","98","19","2604","121","32.96","1786","145.8","3","14","6","260","106"],"Shan Masood":["2019-2026","67","66","3","1870","88","29.68","1398","133.76","0","10","3","212","37"],"Shadab Khan":["2017-2026","104","85","12","1586","91","21.72","1123","141.22","0","9","7","113","81"],"James Vince":["2016-2026","58","58","4","1570","101","29.07","1125","139.55","1","7","5","191","45"],"Azam Khan":["2019-2026","70","64","6","1442","97","24.86","1003","143.76","0","7","5","123","81"],"Jason Roy":["2017-2026","43","43","3","1429","145*","35.72","967","147.77","2","9","3","171","49"],"Usman Khan":["2021-2026","38","38","5","1349","120","40.87","852","158.33","4","7","5","145","58"],"Imad Wasim":["2016-2026","112","82","28","1334","92*","24.7","979","136.26","0","7","12","125","45"],"Abdullah Shafique":["2022-2026","49","49","3","1313","75","28.54","934","140.57","0","9","2","120","52"],"Asif Ali":["2016-2026","96","84","21","1289","75","20.46","824","156.43","0","3","5","73","98"],"Sahibzada Farhan":["2018-2026","44","43","4","1286","106*","32.97","904","142.25","2","8","1","134","57"],"Saim Ayub":["2021-2026","53","53","1","1232","88","23.69","885","139.2","0","9","3","122","57"],"Iftikhar Ahmed":["2016-2026","88","72","23","1196","71*","24.4","895","133.63","0","5","4","90","58"],"Sharjeel Khan":["2016-2026","51","50","3","1180","117","25.1","836","141.14","2","5","5","104","78"],"Hussain Talat":["2017-2025","70","57","10","1170","63","24.89","945","123.8","0","5","2","99","35"],"Mohammad Haris":["2022-2026","46","45","2","1111","87","25.83","666","166.81","0","4","3","118","54"],"Khushdil Shah":["2017-2026","80","68","26","1055","70*","25.11","733","143.92","0","2","2","78","55"],"Faheem Ashraf":["2018-2026","95","69","20","1039","55","21.2","721","144.1","0","3","3","88","53"],"Mohammad Nawaz":["2016-2026","98","74","20","958","52","17.74","836","114.59","0","1","4","81","35"],"Haider Ali":["2020-2026","60","53","8","949","69","21.08","696","136.35","0","4","5","83","47"],"Salman Ali Agha":["2018-2026","46","44","3","842","64*","20.53","682","123.46","0","3","2","76","30"],"Saud Shakeel":["2024-2026","32","31","3","840","88*","30","642","130.84","0","5","1","90","27"],"Sam Billings":["2016-2026","39","37","7","790","78*","26.33","548","144.16","0","5","4","70","33"],"Sikandar Raza":["2019-2026","44","42","13","753","71*","25.96","497","151.5","0","3","2","66","38"],"Kamran Ghulam":["2016-2026","35","34","4","752","55*","25.06","594","126.59","0","3","2","66","28"],"Hasan Nawaz":["2023-2026","25","23","4","718","100*","37.78","491","146.23","1","5","2","47","42"],"Yasir Khan":["2022-2026","29","28","0","702","87","25.07","494","142.1","0","4","0","75","31"],"Kusal Mendis":["2025-2026","19","16","2","693","109","49.5","412","168.2","1","4","0","70","27"]},"bowl":{"Hassan Ali":["2016-2026","101","100","2292","382.0","2","3151","140","4/15","22.5","8.24","16.3","6","0"],"Shaheen Shah Afridi":["2018-2026","94","93","2086","347.4","5","2769","138","5/4","20.06","7.96","15.1","4","2"],"Shadab Khan":["2017-2026","104","102","2190","365.0","1","2788","122","5/28","22.85","7.63","17.9","3","1"],"Faheem Ashraf":["2018-2026","95","92","1743","290.3","1","2542","104","6/19","24.44","8.75","16.7","2","2"],"Mohammad Amir":["2016-2026","94","93","2061","343.3","6","2655","98","4/25","27.09","7.72","21","3","0"],"Haris Rauf":["2019-2026","79","78","1717","286.1","0","2676","95","4/23","28.16","9.35","18","2","0"],"Imad Wasim":["2016-2026","112","108","2168","361.2","2","2576","89","5/23","28.94","7.12","24.3","0","1"],"Mohammad Nawaz":["2016-2026","98","96","1792","298.4","1","2358","80","4/13","29.47","7.89","22.4","1","0"],"Abbas Afridi":["2021-2026","48","48","928","154.4","0","1500","68","5/47","22.05","9.69","13.6","3","1"],"Usama Mir":["2016-2026","57","57","1203","200.3","0","1656","67","6/40","24.71","8.25","17.9","0","1"],"Mohammad Hasnain":["2019-2026","46","46","984","164.0","2","1483","55","4/25","26.96","9.04","17.8","2","0"],"Mohammad Wasim Jr":["2021-2026","51","51","1098","183.0","0","1758","54","4/31","32.55","9.6","20.3","1","0"],"Salman Irshad":["2018-2026","41","41","848","141.2","0","1361","53","4/30","25.67","9.62","16","1","0"],"Naseem Shah":["2020-2026","53","53","1161","193.3","2","1599","52","5/20","30.75","8.26","22.3","1","1"],"Abrar Ahmed":["2017-2026","39","39","891","148.3","0","1166","48","4/42","24.29","7.85","18.5","1","0"],"Zaman Khan":["2022-2025","39","39","782","130.2","2","1150","45","4/16","25.55","8.82","17.3","2","0"],"Mohammad Ali":["2024-2026","28","28","608","101.2","1","888","42","3/19","21.14","8.76","14.4","0","0"],"Khushdil Shah":["2017-2026","80","46","689","114.5","1","922","39","4/35","23.64","8.02","17.6","1","0"],"Mir Hamza":["2016-2026","35","34","689","114.5","1","998","36","4/27","27.72","8.69","19.1","1","0"],"Akif Javed":["2020-2026","27","26","519","86.3","0","793","34","4/28","23.32","9.16","15.2","1","0"],"Khurram Shahzad":["2021-2026","22","22","447","74.3","1","618","32","4/22","19.31","8.29","13.9","2","0"],"Sufiyan Muqeem":["2023-2026","19","19","408","68.0","0","537","27","4/32","19.88","7.89","15.1","1","0"],"Sameen Gul":["2018-2023","23","23","492","82.0","0","711","26","3/29","27.34","8.67","18.9","0","0"],"Sikandar Raza":["2019-2026","44","38","522","87.0","1","739","26","3/20","28.42","8.49","20","0","0"],"Hunain Shah":["2024-2026","21","20","367","61.1","1","551","25","4/22","22.04","9","14.6","1","0"],"Iftikhar Ahmed":["2016-2026","88","46","529","88.1","0","723","25","4/21","28.92","8.2","21.1","1","0"]}};
+
 /* ---------- v6: fan features — Challenges, Daily trivia, Rewards, Player intelligence, Wallet ---------- */
 const todayKey = () => new Date().toISOString().slice(0, 10);
 const openMatch = () => { const n = nextNo(); return n ? FX[n - 1] : null; };
@@ -2709,31 +2729,21 @@ function cxMine() {
 
 /* ----- Daily trivia ----- */
 function seedOf(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
-function trivQs(k = todayKey()) {
-  const rnd = PSL.rng(seedOf(k)), pickN = (arr, n) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
-  const stars = PL.filter(p => p.price >= 6.5), qs = [];
-  const teamQ = () => { const p = pickN(stars, 1)[0], opts = pickN(TK.filter(t => t !== p.t), 3).concat(p.t); return { q: `Which team does ${p.name} play for in PSL 11?`, o: pickN(opts, 4).map(t => TEAMS[t].name), a: TEAMS[p.t].name }; };
-  const roleQ = () => { const p = pickN(stars, 1)[0]; return { q: `What is ${p.name}'s role in PSL PLAY?`, o: ROLES.map(r => RN[r]), a: RN[p.role] }; };
-  const priceQ = () => { const p = pickN(stars, 1)[0], vals = [...new Set([5.5, 6.5, 8, 9.5])]; return { q: `What does ${p.name} cost in PSL PLAY?`, o: vals.map(v => `Rs ${fmt(v)}m`), a: `Rs ${fmt(p.price)}m` }; };
-  const kitQ = () => { const t = pickN(TK, 1)[0], opts = pickN(TK.filter(x => x !== t), 3).concat(t); return { q: "Which franchise wears this shirt?", img: t, o: pickN(opts, 4).map(x => TEAMS[x].name), a: TEAMS[t].name }; };
-  const openQ = () => { const f = FX[0]; return { q: "Who play the opening match of PSL 11 in PSL PLAY?", o: pickN([`${tn(f.h)} v ${tn(f.a)}`, `${tn(FX[1].h)} v ${tn(FX[1].a)}`, `${tn(FX[2].h)} v ${tn(FX[2].a)}`, `${tn(FX[3].h)} v ${tn(FX[3].a)}`], 4), a: `${tn(f.h)} v ${tn(f.a)}` }; };
-  const gens = [teamQ, kitQ, roleQ, priceQ, teamQ, kitQ, openQ];
-  pickN(gens, 5).forEach(g => qs.push(g()));
-  return qs;
-}
+function trivQs(k = todayKey()) { return tvRound(ui.tvp || trivDay(k)); }
+function tvCur() { return ui.tvp || trivDay(); }
 let TT = null;
 function vTrivia() {
-  const k = todayKey(), d = trivDay(k), qs = trivQs(k), st = trivStreak(), score = d.ans.filter(a => a && a.ok).length;
-  const head = banner("Daily trivia", `Five questions a day. 10 XP for each right answer, 25 more for a perfect five.`, ["MS"]);
+  const k = todayKey(), d = tvCur(), qs = trivQs(k), st = trivStreak(), score = d.ans.filter(a => a && a.ok).length, prac = !!ui.tvp, xpNow = prac ? 0 : score * 2 + (score === 5 ? 5 : 0);
+  const head = banner("Daily trivia", `Five random PSL questions every visit. 2 XP for each right answer, 5 more for a perfect five (first round of the day).`, ["MS"]);
   const streak = `<div class="tvtop"><div><small>Today</small><b>${new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</b></div><div class="flame${st ? " on" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.4 1.2-3.8 2.4-5 .2 1.7 1 2.6 2 3 0-3.2-.6-6.2.6-9z" fill="currentColor"/></svg><b>${st}</b><small>day streak</small></div></div>`;
   const bar = `<div class="tvbar" aria-label="Question ${Math.min(d.i + 1, 5)} of 5">${qs.map((_, i) => `<i class="${d.ans[i] ? (d.ans[i].ok ? "ok" : "no") : i === d.i ? "cur" : ""}"></i>`).join("")}</div>`;
-  if (d.done) return head + `<section class="band" style="padding-top:16px"><div class="wrap tvwrap"><div class="card tvq">${streak}${bar}<div class="tvres"><span class="g">${score}/5</span><p>${score === 5 ? "Perfect. +25 bonus XP." : score >= 3 ? "Good round." : "Tomorrow's another five."} You earned <b>${score * 10 + (score === 5 ? 25 : 0)} XP</b> today.</p><p class="mute">New questions tomorrow. Keep the streak going.</p></div></div></div></section>`;
+  if (d.done) return head + `<section class="band" style="padding-top:16px"><div class="wrap tvwrap"><div class="card tvq">${streak}${bar}<div class="tvres"><span class="g">${score}/5</span><p>${score === 5 ? (prac ? "Perfect five." : "Perfect. +5 bonus XP.") : score >= 3 ? "Good round." : "Have another go."} ${prac ? "Practice round, no XP." : `You earned <b>${xpNow} XP</b> today.`}</p><p class="mute">${prac ? "XP counts once a day." : "Come back tomorrow for XP and to keep your streak."}</p><button class="btn pri big" data-a="tvMore" style="margin-top:14px">Play another five</button></div></div></div></section>`;
   const q = qs[d.i], ans = d.ans[d.i];
   return head + `<section class="band" style="padding-top:16px"><div class="wrap tvwrap"><div class="card tvq">${streak}${bar}
     <div class="tvmeta"><span>Question ${d.i + 1} of 5</span>${ans ? "" : `<span class="ring" style="--p:1" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="fg" cx="18" cy="18" r="15.5"/></svg><b id="tvt">15</b></span>`}</div>
     ${q.img ? `<div class="tvimg">${kit(q.img)}</div>` : ""}<h2 class="tvh">${esc(q.q)}</h2>
     <div class="tvo">${q.o.map((o, i) => { const cls = ans ? (o === q.a ? "ok" : ans.pick === o ? "no" : "") : ""; return `<button class="${cls}" data-a="tvAns" data-v="${esc(o)}" ${ans ? "disabled" : ""}><span>${"ABCD"[i]}</span>${esc(o)}${cls === "ok" ? `<i aria-hidden="true">✓</i>` : ""}</button>`; }).join("")}</div>
-    ${ans ? `<p class="tvfb" role="status">${ans.ok ? "Right. +10 XP." : ans.pick ? `Not quite. It's ${esc(q.a)}.` : `Time's up. It's ${esc(q.a)}.`}</p><button class="btn pri big" data-a="tvNext">${d.i === 4 ? "See today's score" : "Next question"}</button>` : ""}
+    ${ans ? `<p class="tvfb" role="status">${ans.ok ? (ui.tvp ? "Right." : "Right. +2 XP.") : ans.pick ? `Not quite. It's ${esc(q.a)}.` : `Time's up. It's ${esc(q.a)}.`}${q.x ? ` <span class="tvx">${esc(q.x)}</span>` : ""}</p><button class="btn pri big" data-a="tvNext">${d.i === 4 ? "See today's score" : "Next question"}</button>` : ""}
   </div></div></section>`;
 }
 function tvTimer() {
@@ -2741,7 +2751,7 @@ function tvTimer() {
   const t0 = Date.now(), ring = el.parentNode;
   TT = setInterval(() => { const left = Math.max(0, 15 - (Date.now() - t0) / 1000); const e2 = $("#tvt"); if (!e2) return clearInterval(TT); e2.textContent = Math.ceil(left); ring.style.setProperty("--p", (left / 15).toFixed(3)); if (left <= 0) { clearInterval(TT); tvAnswer(null); } }, 100);
 }
-function tvAnswer(pick) { const k = todayKey(), d = trivDay(k), q = trivQs(k)[d.i]; if (d.ans[d.i]) return; clearInterval(TT); d.ans[d.i] = { pick, ok: pick === q.a }; save(); render(); }
+function tvAnswer(pick) { const k = todayKey(), d = tvCur(), q = trivQs(k)[d.i]; if (d.ans[d.i]) return; clearInterval(TT); d.ans[d.i] = { pick, ok: pick === q.a }; save(); render(); }
 
 /* ----- Rewards ----- */
 function badgesList() {
@@ -2852,9 +2862,10 @@ function intelRate(id, no) {
   const vsS = vs.n ? cap(vs.avg / 9) : .5, atS = at.n ? cap(at.avg / 9) : .5;
   let mu = .5, muTxt = "";
   if (opp) { const o = tp.t[opp]; if (o.n && tp.avg) { if (BATTY(p.role)) { mu = cap(.5 + (o.con / o.n - tp.avg) / 60); muTxt = `${tn(opp)} concede ${Math.round(o.con / o.n)} runs a match (league ${Math.round(tp.avg)})`; } else { mu = cap(.5 + (tp.avg - o.sc / o.n) / 60); muTxt = `${tn(opp)} score ${Math.round(o.sc / o.n)} runs a match (league ${Math.round(tp.avg)})`; } } else { mu = { 1: .68, 2: .5, 3: .34 }[str[opp]]; muTxt = `${tn(opp)} are ${{ 1: "one of the weaker sides", 2: "a mid-table side", 3: "one of the strongest sides" }[str[opp]]} on paper`; } }
-  const score = Math.round(100 * (.4 * form + .2 * vsS + .15 * atS + .25 * mu));
+  const rec = ciRate(p), recS = rec ?? .45;
+  const score = Math.round(100 * (.32 * form + .17 * vsS + .11 * atS + .22 * mu + .18 * recS));
   const label = score >= 68 ? "Strong pick" : score >= 52 ? "Solid pick" : score >= 38 ? "Risky" : "Avoid";
-  return { score, label, form, vsS, atS, mu, muTxt, last, vs, at, opp, f, gs };
+  return { score, label, form, vsS, atS, mu, muTxt, last, vs, at, opp, f, gs, rec, recS };
 }
 function ring(v, lab) { const c = 2 * Math.PI * 34, col = v >= 68 ? "#9BD400" : v >= 52 ? "#4DD8FF" : v >= 38 ? "#F2A100" : "#E53935"; return `<div class="iring" role="img" aria-label="Rating ${v} out of 100, ${lab}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c * v / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/></svg><b>${v}</b></div>`; }
 const meter = (lab, v, note) => `<div class="imt"><div class="row"><span>${lab}</span><b>${Math.round(v * 100)}</b></div><i><em style="width:${Math.round(v * 100)}%"></em></i>${note ? `<small>${note}</small>` : ""}</div>`;
@@ -2863,6 +2874,23 @@ function statGrid(a, role, empty) {
   if (!a.n) return `<p class="mute" style="margin:0">${empty}</p>`;
   const bat = `<span><small>Runs</small><b>${a.r}</b></span><span><small>Strike rate</small><b>${a.sr == null ? "–" : Math.round(a.sr)}</b></span>`, bowl = `<span><small>Wickets</small><b>${a.w}</b></span><span><small>Economy</small><b>${n1(a.eco)}</b></span>`;
   return `<div class="ibd"><span><small>Games</small><b>${a.n}</b></span>${BATTY(role) ? bat + (role === "AR" ? bowl : "") : bowl + `<span><small>Runs</small><b>${a.r}</b></span>`}<span><small>Points a game</small><b>${n1(a.avg)}</b></span></div>`;
+}
+const CI_BAT = "https://stats.espncricinfo.com/ci/engine/records/batting/most_runs_career.html?id=205;type=trophy", CI_BOWL = "https://stats.espncricinfo.com/ci/engine/records/bowling/most_wickets_career.html?id=205;type=trophy";
+function ciOf(p) { const b = CI.bat[p.name], w = CI.bowl[p.name]; if (!b && !w) return null;
+  const bat = b && { span: b[0], m: +b[1], r: +b[4], hs: b[5], ave: +b[6] || null, sr: +b[8] || null, h: +b[9], f: +b[10], s6: +b[13] };
+  const bowl = w && { span: w[0], m: +w[1], wk: +w[7], bbi: w[8], ave: +w[9] || null, eco: +w[10] || null, sr: +w[11] || null };
+  return { bat, bowl, m: Math.max(bat ? bat.m : 0, bowl ? bowl.m : 0), span: (bat || bowl).span }; }
+function ciRate(p) { const c = ciOf(p); if (!c) return null; const cap = v => Math.max(0, Math.min(1, v));
+  const b = c.bat ? cap(((c.bat.ave || 0) * (c.bat.sr || 0) / 100 - 18) / 34) : null, w = c.bowl ? cap(.5 + (8.5 - c.bowl.eco) / 3.5 + (19 - c.bowl.sr) / 18) : null;
+  return BATTY(p.role) && p.role !== "AR" ? (b ?? w) : p.role === "BWL" ? (w ?? b) : Math.max(b ?? 0, w ?? 0); }
+function ciSec(p) {
+  const c = ciOf(p);
+  if (!c) return `<div class="isec"><h3>PSL career <span class="cib">ESPNcricinfo</span></h3><p class="mute" style="margin:0;font-size:14px">${esc(p.name)} isn't in ESPNcricinfo's all-time PSL top 50 for runs or wickets yet. <a href="${CI_BAT}" target="_blank" rel="noopener">See the full records</a></p></div>`;
+  const bat = c.bat ? `<div class="ibd"><span><small>Matches</small><b>${c.bat.m}</b></span><span><small>Runs</small><b>${c.bat.r.toLocaleString("en")}</b></span><span><small>Average</small><b>${c.bat.ave ?? "–"}</b></span><span><small>Strike rate</small><b>${c.bat.sr ? Math.round(c.bat.sr) : "–"}</b></span><span><small>High score</small><b>${esc(c.bat.hs)}</b></span><span><small>100s / 50s</small><b>${c.bat.h} / ${c.bat.f}</b></span></div>` : "";
+  const bowl = c.bowl ? `<div class="ibd"><span><small>Matches</small><b>${c.bowl.m}</b></span><span><small>Wickets</small><b>${c.bowl.wk}</b></span><span><small>Economy</small><b>${c.bowl.eco}</b></span><span><small>Average</small><b>${c.bowl.ave ?? "–"}</b></span><span><small>Strike rate</small><b>${c.bowl.sr ?? "–"}</b></span><span><small>Best</small><b>${esc(c.bowl.bbi)}</b></span></div>` : "";
+  const first = BATTY(p.role) && p.role !== "BWL" ? [bat && `<h4 class="cih">Batting</h4>${bat}`, bowl && `<h4 class="cih">Bowling</h4>${bowl}`] : [bowl && `<h4 class="cih">Bowling</h4>${bowl}`, bat && `<h4 class="cih">Batting</h4>${bat}`];
+  return `<div class="isec cisec"><h3>PSL career <span class="cib">ESPNcricinfo</span></h3><p class="mute" style="margin:0 0 10px;font-size:14px">All PSL seasons, ${esc(c.span)}. Updated ${CI.upd}.</p>${first.filter(Boolean).join("")}
+    <p class="cifoot">Source: <a href="${c.bat && (BATTY(p.role) || !c.bowl) ? CI_BAT : CI_BOWL}" target="_blank" rel="noopener">ESPNcricinfo PSL records</a></p></div>`;
 }
 function vIntel() {
   const q = ui.iq || "", sc = ui.intelScope, scMd = sc && sc.from && sc.from.startsWith("md-") ? +sc.from.slice(3) : null;
@@ -2881,6 +2909,7 @@ function vIntel() {
   if (R3.last.n) reasons.push(`${R3.last.avg >= 6 ? "In form" : R3.last.avg >= 3 ? "Steady" : "Out of form"}: ${n1(R3.last.avg)} points a game over his last ${R3.last.n}.`);
   else { const f10 = (PSL.D.form[id] || []).filter(v => v != null); reasons.push(f10.length ? `No PSL 11 games yet. Last three in PSL 10: ${f10.join(", ")} points.` : `No recent games on record yet.`); }
   if (opp) reasons.push(R3.vs.n ? `Against ${tn(opp)}: ${n1(R3.vs.avg)} points a game in ${R3.vs.n} game${R3.vs.n > 1 ? "s" : ""}${BATTY(p.role) ? `, ${R3.vs.r} runs` : ""}${R3.vs.w ? `, ${R3.vs.w} wickets` : ""}.` : `Hasn't faced ${tn(opp)} yet this season.`);
+  { const c = ciOf(p); if (c) { const parts = []; if (c.bat && c.bat.r >= 300) parts.push(`${c.bat.r.toLocaleString("en")} runs at ${c.bat.ave}, strike rate ${Math.round(c.bat.sr)}`); if (c.bowl) parts.push(`${c.bowl.wk} wickets at economy ${c.bowl.eco}`); if (!parts.length && c.bat) parts.push(`${c.bat.r} runs`); reasons.push(`PSL career (ESPNcricinfo): ${parts.join(", ")} in ${c.m} matches.`); } }
   if (R3.muTxt) reasons.push(R3.muTxt + (BATTY(p.role) ? (R3.mu >= .5 ? ": good news for batters." : ": a tough attack for batters.") : (R3.mu >= .5 ? ": a chance for bowlers." : ": a strong batting side for bowlers.")));
   if (f) reasons.push(R3.at.n ? `At ${f.city}: ${n1(R3.at.avg)} points a game in ${R3.at.n} game${R3.at.n > 1 ? "s" : ""}.` : `First game at ${f.city} this season.`);
   const ctx = f ? `<div class="ictx"><span class="chip lime">Match ${no}</span><span class="ivsb">${logo(p.t)}<b>v</b>${logo(opp)}</span><span><b>${tn(p.t)} v ${tn(opp)}</b><small>${f.city} · ${PSL.when(f.ts)} PKT</small></span></div>` : "";
@@ -2890,12 +2919,13 @@ function vIntel() {
   const detail = `<article class="card idet"><div class="ihd">${slug ? pcut(slug, "icut") : `<span class="ikit">${kit(p.t)}</span>`}<div><span class="chip">${esc(TEAMS[p.t].name)}</span><h2>${esc(p.name)}</h2><p class="mute" style="margin:0">${RN[p.role]} · Rs ${fmt(p.price)}m${PSL.isMarquee(p) ? " · Marquee" : ""}${p.em ? " · Emerging" : ""}</p></div></div>
     ${ctx}
     <div class="iverd"><div class="ivr">${ring(R3.score, R3.label)}<div><small>360 rating${f ? ` for match ${no}` : ""}</small><h3>${R3.label}</h3></div></div><ul>${reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
-      <div class="imts">${meter("Form", R3.form)}${meter(opp ? `v ${tn(opp)}` : "Matchup", R3.vsS)}${meter(f ? `At ${f.city}` : "Venue", R3.atS)}${meter("Opposition", R3.mu)}</div></div>
+      <div class="imts">${meter("Form", R3.form)}${meter(opp ? `v ${tn(opp)}` : "Matchup", R3.vsS)}${meter(f ? `At ${f.city}` : "Venue", R3.atS)}${meter("Opposition", R3.mu)}${meter("PSL record", R3.recS, R3.rec == null ? "Not in ESPNcricinfo top 50" : "ESPNcricinfo career")}</div></div>
     <div class="ikv tones"><div><small>Season points</small><span class="g">${all.pts}</span></div><div><small>Points a game</small><span class="g">${n1(all.avg)}</span></div><div><small>Last 3 games</small><span class="g">${R3.last.n ? R3.last.pts : "–"}</span></div><div><small>Picked by</small><span class="g">${sp}%</span></div></div>
     <div class="isec"><h3>Recent form</h3>${form}</div>
     ${opp ? `<div class="isec"><h3>Against ${esc(TEAMS[opp].name)}</h3>${statGrid(R3.vs, p.role, `No games against ${tn(opp)} yet this season.`)}
       ${op ? `<div class="iop"><div><small>${tn(opp)} score</small><b>${Math.round(op.sc / op.n)}</b><span>runs a match</span></div><div><small>${tn(opp)} concede</small><b>${Math.round(op.con / op.n)}</b><span>runs a match</span></div><div><small>Wickets they take</small><b>${n1(op.wk / op.n)}</b><span>a match</span></div><div><small>League average</small><b>${Math.round(tp.avg)}</b><span>runs an innings</span></div></div>` : `<p class="mute" style="font-size:14px;margin:8px 0 0">Strength on paper: ${{ 1: "weaker side", 2: "middle", 3: "strong side" }[str[opp]]}.</p>`}</div>` : ""}
     ${f ? `<div class="isec"><h3>At ${esc(f.city)}</h3>${statGrid(R3.at, p.role, `No games at ${f.city} yet this season.`)}${cy ? `<p class="mute" style="font-size:14px;margin:8px 0 0">Average first-innings score here: <b>${Math.round(cy.first / cy.n)}</b> in ${cy.n} game${cy.n > 1 ? "s" : ""}.</p>` : ""}</div>` : ""}
+    ${ciSec(p)}
     <div class="isec"><h3>Season numbers</h3>${all.n ? `<div class="ibd"><span><small>Runs</small><b>${all.r}</b></span><span><small>Average</small><b>${n1(all.bavg)}</b></span><span><small>Strike rate</small><b>${all.sr == null ? "–" : Math.round(all.sr)}</b></span><span><small>Best score</small><b>${all.hs}</b></span><span><small>Fours / sixes</small><b>${all.f4} / ${all.s6}</b></span><span><small>Wickets</small><b>${all.w}</b></span><span><small>Economy</small><b>${n1(all.eco)}</b></span><span><small>Best bowling</small><b>${all.best ? all.best.join("/") : "–"}</b></span><span><small>Catches, stumpings, run-outs</small><b>${all.ct}</b></span></div>` : `<p class="mute" style="margin:0">No PSL 11 games yet.</p>`}</div>
     <div class="isec"><h3>PSL 10</h3><div class="ibd"><span><small>Matches</small><b>${a10[0]}</b></span><span><small>Runs</small><b>${a10[1]}</b></span><span><small>Wickets</small><b>${a10[2]}</b></span><span><small>Sixes</small><b>${a10[3]}</b></span><span><small>Catches</small><b>${a10[4]}</b></span></div></div>
     <div class="isec"><h3>Points against each team</h3>${Object.keys(vsAll).length ? `<div class="ivs">${Object.entries(vsAll).sort((a, b) => b[1] - a[1]).map(([t, v]) => `<span class="${t === opp ? "on" : ""}">${logo(t)}<b>${v}</b><small>${t}</small></span>`).join("")}</div>` : `<p class="mute">No games played yet this season.</p>`}</div>
@@ -2929,6 +2959,54 @@ const FICO = { bat: "M4 20l9-9m2-2l4-4m-2 6l-6-6", triv: "M9 9a3 3 0 1 1 4 2.8c-
 const fico = (k, s = 22) => ({ bat: 1, triv: 1, rw: 1, intel: 1, wal: 1 })[k] ? uic({ bat: "bat", triv: "q", rw: "medal", intel: "chart", wal: "wallet" }[k], s) : `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="${FICO[k]}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const FREEFEAT = 1;
 const featStrip = () => `<div class="fstrip">${FEATS.map(([k, l, d, i]) => `<a class="ftile" href="#${k}"><span class="fi">${fico(i, 24)}</span><b>${l}</b><small>${d}</small></a>`).join("")}</div>`;
+
+/* ----- v7.34: PSL trivia bank (30). Five random questions per visit. ----- */
+const TRIV30 = [
+  { l: 1, q: "In what year was the first PSL season played?", o: ["2015", "2016", "2017", "2018"], a: "2016" },
+  { l: 1, q: "Who won the first PSL title?", o: ["Quetta Gladiators", "Peshawar Zalmi", "Islamabad United", "Karachi Kings"], a: "Islamabad United" },
+  { l: 1, q: "Which country hosted the whole first PSL season?", o: ["Pakistan", "The UAE", "Sri Lanka", "Qatar"], a: "The UAE" },
+  { l: 1, q: "Which team won PSL 2017?", o: ["Peshawar Zalmi", "Quetta Gladiators", "Islamabad United", "Lahore Qalandars"], a: "Peshawar Zalmi" },
+  { l: 1, q: "Which team has Shaheen Shah Afridi led to PSL titles?", o: ["Peshawar Zalmi", "Lahore Qalandars", "Multan Sultans", "Karachi Kings"], a: "Lahore Qalandars" },
+  { l: 1, q: "Who won PSL 2026 (PSL 11)?", o: ["Hyderabad Kingsmen", "Lahore Qalandars", "Peshawar Zalmi", "Islamabad United"], a: "Peshawar Zalmi", x: "They beat Hyderabad Kingsmen by five wickets in the final at Gaddafi Stadium, Lahore, with Babar Azam as captain." },
+  { l: 1, q: "Which two teams have won the most PSL titles?", o: ["Islamabad United and Lahore Qalandars", "Peshawar Zalmi and Karachi Kings", "Lahore Qalandars and Multan Sultans", "Islamabad United and Peshawar Zalmi"], a: "Islamabad United and Lahore Qalandars", x: "Three titles each." },
+  { l: 1, q: "Which team won its only PSL title in 2019?", o: ["Karachi Kings", "Quetta Gladiators", "Multan Sultans", "Peshawar Zalmi"], a: "Quetta Gladiators" },
+  { l: 1, q: "Which team won its only PSL title in 2020?", o: ["Karachi Kings", "Multan Sultans", "Quetta Gladiators", "Lahore Qalandars"], a: "Karachi Kings" },
+  { l: 1, q: "Which team won PSL 2021?", o: ["Peshawar Zalmi", "Multan Sultans", "Islamabad United", "Karachi Kings"], a: "Multan Sultans" },
+  { l: 2, q: "Who sang the first PSL anthem, \"Ab Khel Jamay Ga\"?", o: ["Atif Aslam", "Ali Zafar", "Fawad Khan", "Asim Azhar"], a: "Ali Zafar" },
+  { l: 2, q: "Which team joined the league in 2018 as its sixth franchise?", o: ["Multan Sultans", "Hyderabad Kingsmen", "Rawalpindiz", "Quetta Gladiators"], a: "Multan Sultans" },
+  { l: 2, q: "Who captained Peshawar Zalmi to the 2017 title?", o: ["Shahid Afridi", "Darren Sammy", "Wahab Riaz", "Kieron Pollard"], a: "Darren Sammy" },
+  { l: 2, q: "Who captained Islamabad United in the first season?", o: ["Shadab Khan", "Misbah-ul-Haq", "Mohammad Sami", "JP Duminy"], a: "Misbah-ul-Haq" },
+  { l: 2, q: "Who captained Quetta Gladiators to their 2019 title?", o: ["Sarfaraz Ahmed", "Shane Watson", "Rilee Rossouw", "Mohammad Nawaz"], a: "Sarfaraz Ahmed" },
+  { l: 2, q: "Which team was the first to win back-to-back PSL titles?", o: ["Islamabad United", "Peshawar Zalmi", "Lahore Qalandars", "Multan Sultans"], a: "Lahore Qalandars", x: "2022 and 2023." },
+  { l: 2, q: "By how many runs did Lahore beat Multan in the 2023 final?", o: ["1 run", "4 runs", "10 runs", "42 runs"], a: "1 run" },
+  { l: 2, q: "Who scored the first century in PSL history?", o: ["Sharjeel Khan", "Kamran Akmal", "Babar Azam", "Luke Ronchi"], a: "Sharjeel Khan", x: "For Islamabad United in 2016." },
+  { l: 2, q: "Who took 5 wickets for Islamabad United in the 2024 final?", o: ["Shadab Khan", "Naseem Shah", "Imad Wasim", "Hunain Shah"], a: "Imad Wasim" },
+  { l: 2, q: "Who owns Peshawar Zalmi?", o: ["Ali Naqvi", "Javed Afridi", "Atif Rana", "Nadeem Omar"], a: "Javed Afridi" },
+  { l: 3, q: "Where was the 2017 final played, the first PSL final held in Pakistan?", o: ["National Stadium, Karachi", "Gaddafi Stadium, Lahore", "Rawalpindi Cricket Stadium", "Multan Cricket Stadium"], a: "Gaddafi Stadium, Lahore" },
+  { l: 3, q: "Who captained Islamabad United in the 2018 final, with Misbah injured?", o: ["JP Duminy", "Luke Ronchi", "Shadab Khan", "Mohammad Sami"], a: "JP Duminy" },
+  { l: 3, q: "Who was named Player of the Final when Karachi won in 2020?", o: ["Imad Wasim", "Babar Azam", "Mohammad Amir", "Sharjeel Khan"], a: "Babar Azam" },
+  { l: 3, q: "In 2016, which English player took 6 wickets for 16 runs?", o: ["Ravi Bopara", "Chris Jordan", "Tymal Mills", "Liam Dawson"], a: "Ravi Bopara" },
+  { l: 3, q: "In 2023, how many balls did Usman Khan need for his record-breaking century?", o: ["36", "41", "43", "49"], a: "36" },
+  { l: 3, q: "In 2023, Multan Sultans scored 262/3. Which team were they playing?", o: ["Karachi Kings", "Quetta Gladiators", "Peshawar Zalmi", "Islamabad United"], a: "Quetta Gladiators" },
+  { l: 3, q: "Which two new teams joined in 2026, making eight franchises?", o: ["Hyderabad Kingsmen and Rawalpindiz", "Sialkot Stallions and Faisalabad Wolves", "Hyderabad Hawks and Gilgit Giants", "Rawalpindi Rams and Sialkot Stallions"], a: "Hyderabad Kingsmen and Rawalpindiz" },
+  { l: 3, q: "Who was Player of the Match in the 2026 final?", o: ["Babar Azam", "Aaron Hardie", "Sufiyan Muqeem", "Saim Ayub"], a: "Aaron Hardie", x: "The first player to take four wickets and score a fifty in the same PSL final." },
+  { l: 3, q: "Who was Player of the Tournament in PSL 2026?", o: ["Babar Azam", "Sufiyan Muqeem", "Shaheen Shah Afridi", "Aaron Hardie"], a: "Sufiyan Muqeem", x: "The first specialist spinner in PSL history to win it." },
+  { l: 3, q: "In 2026, Babar Azam equalled the record for most runs in one PSL season. Whose record was it?", o: ["Fakhar Zaman's 588", "Mohammad Rizwan's 546", "Babar Azam's own 554", "Kamran Akmal's 425"], a: "Fakhar Zaman's 588", x: "He needed one run in the final to break it, but was out first ball." },
+];
+const TV_SID = Math.random().toString(36).slice(2, 10);
+function tvShuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* five random questions: one easy, two medium, two hard when possible; avoid ones seen lately */
+function tvPick() {
+  const seen = new Set((S.tvSeen || []).slice(-20)), by = l => tvShuffle(TRIV30.map((q, i) => i).filter(i => TRIV30[i].l === l)), fresh = arr => arr.filter(i => !seen.has(i)).concat(arr.filter(i => seen.has(i)));
+  const pick = [...fresh(by(1)).slice(0, 1), ...fresh(by(2)).slice(0, 2), ...fresh(by(3)).slice(0, 2)];
+  S.tvSeen = (S.tvSeen || []).concat(pick).slice(-30);
+  return pick.map(i => [i, tvShuffle(TRIV30[i].o)]);
+}
+function tvRound(d) {
+  /* a new visit gets a new random five if today's round hasn't started yet */
+  if (!d.qs || (d.sid !== TV_SID && !d.ans.length && !d.done)) { d.qs = tvPick(); d.sid = TV_SID; save(); }
+  return d.qs.map(([i, o]) => ({ ...TRIV30[i], o }));
+}
 
 /* ---------- v7.27: My Leagues — Friends Leagues (season) and Match Day Rooms (one match) ---------- */
 const PVI = {
@@ -3142,7 +3220,7 @@ function chemNote() {
 }
 const PVIEWS = [["opp", "Opponent"], ["pts", "Points"], ["price", "Current price"], ["sell", "Selling price"]];
 function tileVal(id, opts) {
-  const v = ui.pv || "opp", p = P[id];
+  const v = "opp", p = P[id];
   if (opts.pts != null) return opts.sub ?? "";
   if (v === "pts") return seasonPts(id) + " pts";
   if (v === "price") return "Rs " + fmt(p.price) + "m";
@@ -3174,7 +3252,7 @@ function vTeam() {
   let pitch;
   if (mode === "transfers") {
     const slots = []; ROLES.forEach(r => { const have = S.squad.filter(id => P[id].role === r).sort((a, b) => P[b].price - P[a].price); for (let i = 0; i < R.squad[r]; i++) slots.push(have[i] || ph(r)); });
-    pitch = `<div class="ground"><span class="gfx" aria-hidden="true"><i class="c30"></i><i class="strip"></i></span>${pitchRows(slots, id => tile(id, { act: "pl", r: er, sub: P[id] ? (ui.pv && ui.pv !== "opp" ? undefined : nextOpp(id, er)) : "" }))}</div>`;
+    pitch = `<div class="ground"><span class="gfx" aria-hidden="true"><i class="c30"></i><i class="strip"></i></span>${pitchRows(slots, id => tile(id, { act: "pl", r: er, sub: P[id] ? nextOpp(id, er) : "" }))}</div>`;
   } else {
     const okXI = S.xi.filter(id => P[id]);
     pitch = `<div class="ground"><span class="gfx" aria-hidden="true"><i class="c30"></i><i class="strip"></i></span>${pitchRows(okXI, id => tile(id, { r: er, cap: id === S.cap, vc: id === S.vc, swappable: !!ui.swap, sub: ui.pv && ui.pv !== "opp" ? undefined : nextOpp(id, er) }))}</div>
@@ -3184,7 +3262,7 @@ function vTeam() {
   const tab = table(), me = tab.find(r => r.id === "me");
   const stars = [...new Set(S.squad.filter(id => PHOTO_OF[id]).map(id => PHOTO_OF[id]))].slice(0, 3);
   return banner(building ? "Build your squad" : esc(S.profile.team || "My team"), dl ? `Round ${er} deadline: ${PSL.when(dl.ts)} PKT` : "The season is over.", stars.length ? stars : ["IU", "PZ", "LQ"], building ? `<button class="on">Build squad</button>` : `<button class="${mode === "pick" ? "on" : ""}" data-a="tm" data-v="pick" ${squadDone() ? "" : "disabled"}>Pick team</button><button class="${mode === "transfers" ? "on" : ""}" data-a="tm" data-v="transfers">Transfers</button><a href="#points">Points</a>`) + `<section class="band" style="padding-top:16px"><div class="wrap">
-    <div class="thead"><div class="seg"><button class="${!ui.list ? "on" : ""}" data-a="list" data-v="0">Pitch</button><button class="${ui.list ? "on" : ""}" data-a="list" data-v="1">List</button></div><span class="xbtns">${S.squad.length && !ui.list ? viewMenu() : ""}<button class="btn sm intb" data-a="intelGo" data-v="team" aria-label="Player intelligence">${fico("intel", 18)}<span class="lg">Player intelligence</span><span class="sh" aria-hidden="true">Intel</span></button></span></div>
+    <div class="thead"><div class="seg"><button class="${!ui.list ? "on" : ""}" data-a="list" data-v="0">Pitch</button><button class="${ui.list ? "on" : ""}" data-a="list" data-v="1">List</button></div><span class="xbtns"><button class="btn sm intb" data-a="intelGo" data-v="team" aria-label="Player intelligence">${fico("intel", 18)}<span class="lg">Player intelligence</span><span class="sh" aria-hidden="true">Intel</span></button></span></div>
     <div class="stats4 tones"><div><small>Money left</small><span class="g ${left < 0 ? "warn" : ""}">Rs ${fmt(left)}m</span></div><div><small>Squad</small><span class="g">${S.squad.length}/15</span></div><div><small>Free transfers</small><span class="g">${ti.unlimited ? "Unlimited" : (S.chipNext === "wc" ? "Wildcard" : Math.max(0, S.ft - ti.used) + " left")}</span></div><div><small>${ti.extra ? "Transfer cost" : "Wallet"}</small><span class="g ${ti.extra ? "warn" : ""}">Rs ${ti.extra ? ti.cost : S.wallet.toLocaleString()}</span></div></div>
     <div class="tgrid"><div>${ui.list ? list : pitch}${ui.swap ? `<div class="note good" style="margin-top:12px">Pick a player to swap with ${esc(P[ui.swap].name)}. <button class="btn sm" data-a="cancelSwap">Cancel</button></div>` : ""}</div>
     <div class="side">
@@ -3732,7 +3810,8 @@ document.addEventListener("click", ev => {
     case "chPick": { if (S.tossed === nextNo()) { toast("Picks locked at the toss."); break; } const [k, id] = v.split(":"), c = chState(nextNo()), a = c[k]; const i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else if (a.length < 3) a.push(id); save(); render(); { const b = document.querySelector(`[data-a=chPick][data-v="${v}"]`); b && b.focus(); } break; }
     case "chCatch": if (S.tossed === nextNo()) { toast("Picks locked at the toss."); break; } chState(nextNo()).catch = v; save(); toast("Catches pick saved"); render(); break;
     case "tvAns": tvAnswer(v); break;
-    case "tvNext": { const d = trivDay(); if (d.i >= 4) d.done = true; else d.i++; save(); render(); break; }
+    case "tvNext": { const d = tvCur(); if (d.i >= 4) d.done = true; else d.i++; save(); render(); break; }
+    case "tvMore": ui.tvp = { i: 0, ans: [], done: false, sid: TV_SID, qs: tvPick() }; save(); render(); break;
     case "rw": ui.rw = v; render(); break;
     case "lb": ui.lb = v; render(); break;
     case "howGo": { ev.preventDefault(); const t = document.getElementById(v); t && t.scrollIntoView({ behavior: "smooth", block: "start" }); break; }
@@ -3883,7 +3962,7 @@ function authHTML(mode, st = {}) {
   const e = st.err || {}, v = st.val || {};
   const lg = `<img class="alogo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392"><img class="alogo d" src="assets/logo-dark.svg" alt="" width="1150" height="392">`;
   if (mode === "splash") return `<div class="ph auth asplash"><img src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392"><span class="tag">Your XI. Every ball.</span></div>`;
-  const side = `<div class="aside" aria-hidden="true"><img class="asl" src="assets/logo-dark.svg" alt="" width="1150" height="392"><p>Fifteen players. Rs 100m.<br>Ten rounds of the HBL PSL.</p>${pcut("babar-azam", "apl")}</div>`;
+  const side = `<div class="aside" aria-hidden="true"><img class="asl" src="assets/logo-dark.svg" alt="" width="1150" height="392"><p>Fifteen players. Rs 100m.<br>Ten rounds of the HBL PSL.</p><img class="abg" src="assets/login-art.webp" alt="" width="900" height="1440" decoding="async"></div>`;
   const social = `<div class="or"><span>Or continue with</span></div><div class="soc"><button type="button" class="btn" data-a="authSocial" data-v="Google">${GOOGLE}Google</button><button type="button" class="btn" data-a="authSocial" data-v="Apple">${APPLE}Apple</button></div>`;
   const top = back => `<div class="atop"><button class="aback" data-a="${back}" aria-label="Back">${aico("back")}</button>${lg}<span class="demo">Demo</span></div>`;
   if (mode === "signup") return `<div class="ph auth">${side}<form class="aform" data-k="signup" novalidate>${top("authBack")}<h2>Create an account</h2><p class="asub">Save your squad and play with friends. It takes a minute.</p>
