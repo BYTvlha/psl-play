@@ -1628,6 +1628,15 @@ button .ts{display:none}
 .pcbc.tix .pcbs{color:#057BC1}
 :root[data-theme=dark] .pcbv{color:#7FD36B}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pcbv{color:#7FD36B}}
+/* real product photos */
+.pcbart{height:190px;background:radial-gradient(120% 90% at 50% 100%,#E4F2E8,#F8F4ED 70%)}
+.pcbart img{max-height:168px;max-width:78%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(1,65,28,.22));transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.pcbc:hover .pcbart img{transform:translateY(-4px) scale(1.04)}
+.pcbc:not(.ok) .pcbart img{filter:saturate(.55) opacity(.85) drop-shadow(0 8px 12px rgba(1,65,28,.15))}
+.pcbc.tix .pcbart svg{width:170px}
+:root[data-theme=dark] .pcbart{background:radial-gradient(120% 90% at 50% 100%,#1F5A44,#0E3B47 70%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pcbart{background:radial-gradient(120% 90% at 50% 100%,#1F5A44,#0E3B47 70%)}}
+.pcbart img{max-width:64%}
 
 </style>
 </head>
@@ -2509,17 +2518,18 @@ const PCBP = u => `${PCB_URL}products/${u}`;
 const PCBR = [
   ["tix", 1000, "HBL PSL match ticket", "A seat at an HBL PSL 11 match", "ticket", null],
   ["hat", 5000, "Test Hat · Green", "The green Pakistan Test hat", "hat", "test-hat-green"],
-  ["tshirt", 8000, "PCT Training Shirt", "Pakistan Cricket Team training shirt", "tshirt", "pct-training-shirt"],
+  ["shorts", 6500, "PCT Training Shorts", "Green Pakistan training shorts", "shorts", ""],
+  ["tshirt", 8000, "PCT Training Shirt", "Pakistan Cricket Team shirt", "jersey", "pct-training-shirt"],
   ["trouser", 10000, "PCT Training Trouser", "Pakistan Cricket Team training trousers", "trouser", "pct-training-trouser"],
   ["polo", 12000, "PCT Pink Travel Polo (Women)", "Limited edition pink travel polo shirt", "polo", "pct-%E2%80%93-limited-edition-pink-travel-polo-shirt-women"],
-  ["bag", 15000, "PCT Travel Bag · Black Edition", "Pakistan Cricket Team travel bag", "bag", "pct-travel-bag-black-edition"],
-  ["jacket", 20000, "Padded Jacket · Gold", "Gold padded jacket from the PCB range", "jacket", "padded-jacket-gold"]
+  ["bag", 15000, "PCT Travel Bag · Black Edition", "Black Pakistan Cricket Team travel bag", "bag", "pct-travel-bag-black-edition"],
+  ["jacket", 20000, "Padded Jacket · Gold", "Black and gold padded jacket", "vest", "padded-jacket-gold"]
 ];
 function pcbHTML(x) {
   const nxt = PCBR.find(r => x < r[1]), prev = [...PCBR].reverse().find(r => x >= r[1]), lo = prev ? prev[1] : 0, pct = nxt ? Math.round((x - lo) / (nxt[1] - lo) * 100) : 100;
   const C = S.rwc || {};
   return `<div class="pcbh"><div class="pcbx"><small>Your XP</small><span class="g">${x.toLocaleString()} XP</span><p>${nxt ? `<b>${(nxt[1] - x).toLocaleString()} XP</b> to ${esc(nxt[2])}` : "Every reward unlocked. Legend."}</p><div class="pcbbar"><i style="width:${pct}%"></i></div></div><a class="btn pcbgo" href="${PCB_URL}" target="_blank" rel="noopener">Visit PCB Shop ${ico("arrow", 18)}</a></div>
-  <div class="pcbg">${PCBR.map(([k, need, name, desc, art, slug]) => { const ok = x >= need, code = C[k]; const href = slug ? PCBP(slug) : null; return `<article class="pcbc${ok ? " ok" : ""}${code ? " got" : ""}${slug ? "" : " tix"}"><div class="pcbart">${RWART[art]}<span class="pcbxp">${need.toLocaleString()} XP</span></div><div class="pcbb"><span class="pcbs">${slug ? "PCB Shop" : "HBL PSL"}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
+  <div class="pcbg">${PCBR.map(([k, need, name, desc, art, slug]) => { const ok = x >= need, code = C[k]; const href = slug ? PCBP(slug) : slug === "" ? PCB_URL : null; return `<article class="pcbc${ok ? " ok" : ""}${code ? " got" : ""}${slug == null ? " tix" : ""}"><div class="pcbart">${art === "ticket" ? RWART.ticket : `<img src="assets/rw-${art}.webp" alt="${esc(name)}" loading="lazy">`}<span class="pcbxp">${need.toLocaleString()} XP</span></div><div class="pcbb"><span class="pcbs">${slug == null ? "HBL PSL" : "PCB Shop"}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
     ${code ? `<div class="pcbcode"><small>Your demo code</small><b>${code}</b></div>${href ? `<a class="btn sm" href="${href}" target="_blank" rel="noopener">View on PCB Shop</a>` : ""}` : ok ? `<button class="btn pri" data-a="pcbClaim" data-v="${k}">Claim reward</button>` : `<div class="pcbl"><i style="width:${Math.min(100, Math.round(x / need * 100))}%"></i></div><small class="mute">${(need - x).toLocaleString()} XP to go</small>`}${!code && href ? `<a class="pcbv" href="${href}" target="_blank" rel="noopener">See it on the PCB Shop ↗</a>` : ""}</div></article>`; }).join("")}</div>
   <div class="note" style="margin-top:14px"><b>Demo rewards.</b> Claiming gives a sample code only: no real order is placed. The PCB Shop button opens the official store.</div>
   <h3 style="margin:20px 0 8px">How to earn XP</h3><div class="pcbe">${[["Batter, bowler and catches challenges", `${CXP} XP for every challenge point`], ["Daily trivia", "10 XP a right answer, 25 XP bonus for 5/5"], ["Match day squad", "Your XI's points as XP, plus 50 XP for each top batter or bowler call"], ["Predict Six", "25 XP for each winner you call"], ["Kit Quiz", "10 XP a kit"]].map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`).join("")}</div>`;
