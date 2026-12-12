@@ -1977,6 +1977,18 @@ tr.me .xpc b{color:#083645}
 }
 @media (max-width:520px){.mdx .mdl{display:none}.mdx .mdteams h3{white-space:nowrap;font-size:24px}}
 @media (max-width:520px){.mdx .mdteams h3{font-size:clamp(18px,6.2vw,24px)}}
+/* v7.37 logos on team pickers and fixture chips */
+.ob .tg button,.auth .tg button,.avs .tg button{gap:6px;padding:10px 4px 9px}
+.ob .tg button img,.auth .tg button img,.avs .tg button img{height:46px;max-width:64px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.ob .tg button b,.auth .tg button b,.avs .tg button b{font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:0;opacity:.85}
+@media (hover:hover){.ob .tg button:hover img,.auth .tg button:hover img,.avs .tg button:hover img{transform:scale(1.08)}}
+.ob .tg button.on img,.auth .tg button.on img,.avs .tg button.on img{transform:scale(1.1)}
+@media (min-width:821px){.ob .tg button img{height:50px}}
+.fd{gap:2px;min-width:82px;padding:10px 12px}
+.fd .fdl{height:30px;width:auto;margin-bottom:4px;filter:drop-shadow(0 2px 4px rgba(8,54,69,.25))}
+.fd .fdl{height:28px;width:28px;object-fit:contain;padding:6px;box-sizing:content-box;border-radius:50%;background:#fff;box-shadow:0 4px 10px -4px rgba(8,54,69,.35);margin-bottom:6px;filter:none}
+.fd{min-width:92px;padding:12px 12px 10px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+@media (hover:hover){.fd:hover{transform:translateY(-3px)}}
 
 </style>
 </head>
@@ -2369,6 +2381,11 @@ const NAVI={pts:['0.478 0.478 25.502 25.502',`<g transform="translate(-87.417 -5
  <circle cx="1584.172" cy="540.704" r="25.836"/>
 </g>`],stats:['1118.349 1077.876 1297.121 1297.121',`<path d="M2279.87,1251.106c-48.281,0-87.56,39.279-87.56,87.559c0,12.201,2.512,23.825,7.04,34.388l-206.37,140.59c-15.056-12.218-34.228-19.552-55.083-19.552c-19.21,0-36.99,6.223-51.443,16.752l-213.576-213.577c-0.065-0.065-0.133-0.126-0.198-0.191c6.882-12.499,10.804-26.847,10.804-42.096c0-48.281-39.279-87.56-87.559-87.56c-48.281,0-87.56,39.279-87.56,87.56c0,12.2,2.511,23.824,7.039,34.386l-216.923,216.923c-13.055-7.744-28.281-12.198-44.53-12.198c-48.281,0-87.56,39.279-87.56,87.559s39.279,87.559,87.56,87.559c48.28,0,87.559-39.279,87.559-87.559c0-12.27-2.541-23.955-7.118-34.565l216.84-216.84c13.091,7.803,28.376,12.293,44.692,12.293c13.313,0,25.939-2.992,37.249-8.33c0.438,0.476,0.887,0.948,1.35,1.412l219.821,219.821c-2.602,8.279-4.008,17.083-4.008,26.209c0,48.28,39.279,87.559,87.56,87.559s87.56-39.279,87.56-87.559c0-7.777-1.024-15.318-2.936-22.501l212.929-145.058c13.031,7.704,28.217,12.133,44.42,12.133c48.281,0,87.56-39.279,87.56-87.56C2367.43,1290.385,2328.151,1251.106,2279.87,1251.106z"/><path d="M1283.834,1774.782L1283.834,1774.782c-63.151,0-114.346,51.194-114.346,114.345v281.983c0,63.151,51.194,114.345,114.345,114.345h0c63.151,0,114.345-51.194,114.345-114.345v-281.983C1398.18,1825.976,1346.986,1774.782,1283.834,1774.782z"/><path d="M1605.886,1501.53L1605.886,1501.53c-63.151,0-114.346,51.194-114.346,114.345v555.235c0,63.151,51.194,114.345,114.345,114.345h0c63.151,0,114.345-51.194,114.345-114.345v-555.235C1720.231,1552.724,1669.037,1501.53,1605.886,1501.53z"/><path d="M1927.937,1774.782L1927.937,1774.782c-63.151,0-114.346,51.194-114.346,114.345v281.983c0,63.151,51.194,114.345,114.345,114.345h0c63.151,0,114.345-51.194,114.345-114.345v-281.983C2042.283,1825.976,1991.089,1774.782,1927.937,1774.782z"/><path d="M2249.989,1581.923L2249.989,1581.923c-63.151,0-114.345,51.194-114.345,114.345v474.842c0,63.151,51.194,114.345,114.345,114.345h0c63.151,0,114.345-51.194,114.345-114.345v-474.842C2364.334,1633.117,2313.14,1581.923,2249.989,1581.923z"/>`]};
 
+/* v7.37: if a WebP image fails on a device, swap to the PNG/JPG copy once */
+if (!window.__imgFb) { window.__imgFb = 1; addEventListener("error", e => { const im = e.target; if (!(im instanceof HTMLImageElement) || im.dataset.fb) return; const src = im.currentSrc || im.src; if (!/\.webp(\?|$)/.test(src)) return; im.dataset.fb = 1;
+  const pic = im.parentElement && im.parentElement.tagName === "PICTURE" ? im.parentElement : null; if (pic) pic.querySelectorAll("source").forEach(x => x.remove()); im.removeAttribute("srcset");
+  const base = (pic ? im.getAttribute("src") : src).replace(/\.webp(\?.*)?$/, ""), name = base.split("/").pop(); const JPG = ["card-p112","card-p18","card-p23","hero-web","hero-web-1400","login-art","md-LQ-HK","ob-league","splash-1","splash-2","splash-3"];
+  im.src = base + (JPG.includes(name) ? ".jpg" : ".png"); }, true); }
 /* ---------- state ---------- */
 const { R, TEAMS, TK, P, PL, ROLES, RN, RNS, RS, NR, FX, NM } = PSL;
 const KEY = "pslplay.v1";
@@ -2572,7 +2589,7 @@ function scoreCard(r, sc) {
     <div class="cmp">${bar("You", sc.total, "me")}${bar("Average", avg, "o")}${bar("Highest", hi, "o")}</div>
     <div class="foot2"><span class="chip dk">Total ${me ? me.total : sc.total}</span>${me && S.played ? `<span class="chip">Rank ${me.rank} of ${tab.length}</span>` : ""}<span class="chip">Captain ${esc(P[sc.capId].name)}</span><a class="chip" href="#points" style="text-decoration:none">Breakdown ${ico("arrow", 14)}</a></div></section>`;
 }
-const logo = (t, cls = "lg") => `<img class="${cls}" src="assets/lg-${t}.webp" alt="${esc(TEAMS[t].name)}" loading="lazy" width="${LGW[t]}" height="128">`;
+const logo = (t, cls = "lg", eager) => `<img class="${cls}" src="assets/lg-${t}.webp" alt="${esc(TEAMS[t].name)}"${eager ? "" : ' loading="lazy"'} width="${LGW[t]}" height="128">`;
 const hs = (t, cls) => `<img class="${cls}" src="assets/pc-${TPL[t]}.webp" alt="" loading="lazy" width="684" height="600">`;
 function mcard(no) {
   const f = FX[no - 1], played = no <= S.played, e = S.md[no], m = played ? PSL.sim(no) : null, mine = e && e.xi && e.xi.length === 11;
@@ -2630,7 +2647,7 @@ function obHTML(i) {
     <div class="art"><picture><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="1200px"><img class="full" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi"></picture><img class="obl" src="assets/logo-light.svg" alt="" width="1150" height="392"></div>
     <div class="low panel2">${badge}<h2>Your XI.<br>Every ball.</h2><p>The fantasy game of the HBL PSL. Two games, one season.</p><button class="btn dark" data-a="ob" data-v="1">Get started</button><button class="lnk" data-a="authLogin">I already play</button></div></div>`;
   if (i === 1) { const pick = S.profile.fav || null, order = ["LQ", "KK", "IU", "PZ", "QG", "MS", "HK", "RP"];
-    const grid = `<div class="tg" role="radiogroup" aria-label="Favourite team">${order.map(t => `<button role="radio" aria-checked="${t === pick}" class="${t === pick ? "on" : ""}" data-a="fav" data-v="${t}" aria-label="${esc(TEAMS[t].name)}">${logo(t, "tl")}<b>${t}</b></button>`).join("")}</div>`;
+    const grid = `<div class="tg" role="radiogroup" aria-label="Favourite team">${order.map(t => `<button role="radio" aria-checked="${t === pick}" class="${t === pick ? "on" : ""}" data-a="fav" data-v="${t}" aria-label="${esc(TEAMS[t].name)}">${logo(t, "tlogo", 1)}<b>${esc(TEAMS[t].short)}</b></button>`).join("")}</div>`;
     return `<div class="ph s1"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="obtl" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392"><img class="fit" src="assets/splash-3.webp" alt="Player cards for Faheem Ashraf, Maaz Sadaqat and Haris Rauf" width="860" height="1147"></div>
     <div class="low panel2">${badge}${dots}<h2>Who's your<br>favourite team?</h2><p>Pick one. We'll show their matches first.</p>${grid}<button class="btn dark" data-a="ob" data-v="2" ${pick ? "" : "disabled"}>${pick ? `Next: back the ${esc(TEAMS[pick].short)}` : "Next"}</button></div></div>`; }
   if (i === 2) return `<div class="ph s2"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="full" src="assets/splash-2.webp" alt="Shadab Khan"><img class="obtl" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392"><span class="x2">2x</span><span class="capt">Captain</span></div>
@@ -3001,7 +3018,7 @@ function vIntel() {
     <div class="isec"><h3>Season numbers</h3>${all.n ? `<div class="ibd"><span><small>Runs</small><b>${all.r}</b></span><span><small>Average</small><b>${n1(all.bavg)}</b></span><span><small>Strike rate</small><b>${all.sr == null ? "–" : Math.round(all.sr)}</b></span><span><small>Best score</small><b>${all.hs}</b></span><span><small>Fours / sixes</small><b>${all.f4} / ${all.s6}</b></span><span><small>Wickets</small><b>${all.w}</b></span><span><small>Economy</small><b>${n1(all.eco)}</b></span><span><small>Best bowling</small><b>${all.best ? all.best.join("/") : "–"}</b></span><span><small>Catches, stumpings, run-outs</small><b>${all.ct}</b></span></div>` : `<p class="mute" style="margin:0">No PSL 11 games yet.</p>`}</div>
     <div class="isec"><h3>PSL 10</h3><div class="ibd"><span><small>Matches</small><b>${a10[0]}</b></span><span><small>Runs</small><b>${a10[1]}</b></span><span><small>Wickets</small><b>${a10[2]}</b></span><span><small>Sixes</small><b>${a10[3]}</b></span><span><small>Catches</small><b>${a10[4]}</b></span></div></div>
     <div class="isec"><h3>Points against each team</h3>${Object.keys(vsAll).length ? `<div class="ivs">${Object.entries(vsAll).sort((a, b) => b[1] - a[1]).map(([t, v]) => `<span class="${t === opp ? "on" : ""}">${logo(t)}<b>${v}</b><small>${t}</small></span>`).join("")}</div>` : `<p class="mute">No games played yet this season.</p>`}</div>
-    <div class="isec"><h3>Next fixtures</h3>${up.length ? `<div class="ifx">${up.map(x => { const o = x.h === p.t ? x.a : x.h; return `<span class="fd d${str[o]}"><b>v ${o}</b><small>R${x.round || ""} · ${x.city}</small></span>`; }).join("")}</div><p class="mute" style="font-size:13px;margin:8px 0 0">Colour shows how strong the other side is: lime easier, azure middle, blue harder.</p>` : `<p class="mute">No fixtures left.</p>`}</div>
+    <div class="isec"><h3>Next fixtures</h3>${up.length ? `<div class="ifx">${up.map(x => { const o = x.h === p.t ? x.a : x.h; return `<span class="fd d${str[o]}">${logo(o, "fdl")}<b>v ${o}</b><small>R${x.round || ""} · ${x.city}</small></span>`; }).join("")}</div><p class="mute" style="font-size:13px;margin:8px 0 0">Colour shows how strong the other side is: lime easier, azure middle, blue harder.</p>` : `<p class="mute">No fixtures left.</p>`}</div>
   </article>`;
   return banner("Player intelligence", "A free 360 report on every player: form, the opposition, the venue and more.", ["HK"]) + `<section class="band" style="padding-top:16px"><div class="wrap igrid">${side}${detail}</div></section>`;
 }
@@ -4120,7 +4137,7 @@ function authHTML(mode, st = {}) {
   return `<div class="ph auth">${side}<form class="aform" data-k="setup" novalidate>${top("authClose")}<h2>Set up your profile</h2><p class="asub">Pick a badge, name your team and choose who you support.</p>
     <fieldset class="avs"><legend>Your badge</legend><div class="avg">${AV.map((_, k) => `<button type="button" class="${(ac.av || 0) === k ? "on" : ""}" data-a="avPick" data-v="${k}" aria-pressed="${(ac.av || 0) === k}" aria-label="Badge ${k + 1}">${avatar(S.profile.name || ac.name, k, 46)}</button>`).join("")}</div></fieldset>
     <div class="af"><label for="atn">Team name</label><span class="afi">${aico("user")}</span><input id="atn" maxlength="30" value="${esc(S.profile.team || "")}" placeholder="Name your team"></div>
-    <fieldset class="avs"><legend>Favourite team</legend><div class="tg" role="radiogroup" aria-label="Favourite team">${order.map(t => `<button type="button" role="radio" aria-checked="${t === fav}" class="${t === fav ? "on" : ""}" data-a="favSet" data-v="${t}" aria-label="${esc(TEAMS[t].name)}">${logo(t, "tl")}<b>${t}</b></button>`).join("")}</div></fieldset>
+    <fieldset class="avs"><legend>Favourite team</legend><div class="tg" role="radiogroup" aria-label="Favourite team">${order.map(t => `<button type="button" role="radio" aria-checked="${t === fav}" class="${t === fav ? "on" : ""}" data-a="favSet" data-v="${t}" aria-label="${esc(TEAMS[t].name)}">${logo(t, "tlogo", 1)}<b>${esc(TEAMS[t].short)}</b></button>`).join("")}</div></fieldset>
     <button class="btn pri big" type="submit">Start playing</button></form></div>`;
 }
 let AUTH = { mode: "signup", st: {} };
