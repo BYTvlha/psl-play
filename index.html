@@ -1761,6 +1761,13 @@ a>.ts{display:none}
 @media (max-width:1700px){.nav a.nmore svg{display:block}}
 @media (max-width:1300px){.nav .nl{display:none}.nav .ns{display:inline}.nav a.nmore{padding:10px 8px}.nav a.nmore .ns{display:none}.nav a{padding:9px 7px}.nddb{padding:9px 7px;font-size:14px}}
 @media (max-width:1060px){.nav a,.nddb{padding:8px 5px;font-size:13.5px}}
+.demo-n{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border-radius:14px;background:rgba(77,216,255,.14);border:1px dashed rgba(5,123,193,.45)}
+.demo-n .chip{background:#4DD8FF;color:#083645;font-weight:600}.demo-n small{color:var(--mute);font-size:13px}
+@media (max-width:600px){
+ .demo-n{padding:6px 10px;gap:6px;margin-bottom:10px}.demo-n small{font-size:12px;line-height:1.3}
+ .pvstrip{padding:10px;gap:8px;margin-bottom:10px}.pvstrip>.pvic{width:34px;height:34px}.pvstrip>span:nth-child(2) small{display:none}
+ .pvstrip .row{width:100%;flex-wrap:nowrap}.pvstrip .btn{padding:0 10px;min-height:38px;font-size:13px}
+}
 
 </style>
 </head>
@@ -2216,8 +2223,12 @@ function selPct() {
 }
 function seasonPts(id) { let t = 0; for (let no = 1; no <= S.played; no++) { const x = PSL.sim(no).perf[id]; if (x) t += x.pts; } return t; }
 function seasonLine(id) { const o = { pts: 0, r: 0, w: 0, s6: 0, ct: 0, m: 0 }; for (let no = 1; no <= S.played; no++) { const x = PSL.sim(no).perf[id]; if (x) { o.pts += x.pts; o.r += x.r; o.w += x.w; o.s6 += x.s6; o.ct += x.ct + x.st; o.m++; } } return o; }
-function table() {
-  const rows = PSL.SAMPLES.map(s => { const ss = PSL.sampleSeason(s, S.played); return { id: s.id, name: s.name, team: s.team, fav: s.fav, total: ss.total, last: ss.byR[lastRoundStarted() - 1] ?? 0 }; });
+const DEMO_N = 12; /* sample standings shown before match 1: as if 12 matches (3 rounds) were played */
+const lbDemo = () => !S.played, lbUpTo = () => S.played || DEMO_N;
+const demoNote = (what = "standings") => lbDemo() ? `<div class="demo-n"><span class="chip">Sample ${what}</span><small>Dummy points so you can see how it works. The real table starts after match 1.</small></div>` : "";
+function table(upTo = S.played) {
+  const lr = upTo ? fxRound(upTo) : 0;
+  const rows = PSL.SAMPLES.map(s => { const ss = PSL.sampleSeason(s, upTo); return { id: s.id, name: s.name, team: s.team, fav: s.fav, total: ss.total, last: ss.byR[lr - 1] ?? 0 }; });
   if (lockedRounds().length || squadDone()) rows.push({ id: "me", name: S.profile.name || "You", team: S.profile.team || "Your team", fav: S.profile.fav, total: myTotal(), last: (myRound(lastRoundStarted()) || { total: 0 }).total });
   rows.sort((a, b) => b.total - a.total || (a.id === "me" ? -1 : 1));
   rows.forEach((r, i) => r.rank = i + 1);
@@ -2481,7 +2492,7 @@ function cxEntry(no) { S.cx = S.cx || {}; return S.cx[no] || (S.cx[no] = {}); }
 const cxLocked = no => no <= S.played || S.tossed === no;
 function cxScore(no, k, ent) {
   const c = ent || ((S.cx || {})[no] || {})[k]; if (!c || !c.ok || c.ids.length !== 3) return null;
-  const M = CHX[k].modes[c.m], played = no <= S.played, pf = played ? PSL.sim(no).perf : null;
+  const M = CHX[k].modes[c.m], played = no <= Math.max(S.played, ent ? lbUpTo() : 0), pf = played ? PSL.sim(no).perf : null;
   const rows = c.ids.map(id => { const x = pf && pf[id]; return { id, stat: !played ? "" : x ? M.stat(x) : "Not in the XI", pts: x ? M.score(x) : 0 }; });
   return { k, m: c.m, M, rows, pts: played ? sum(rows.map(r => r.pts)) : null };
 }
@@ -2497,11 +2508,11 @@ function sampleCx(sm, no) {
   return o;
 }
 function cxBoard(span) {
-  let nos = Array.from({ length: S.played }, (_, i) => i + 1);
-  if (span === "last") nos = S.played ? [S.played] : []; else if (span === "round") { const r = S.played ? fxRound(S.played) : 0; nos = nos.filter(n => fxRound(n) === r); }
+  const N = lbUpTo(); let nos = Array.from({ length: N }, (_, i) => i + 1);
+  if (span === "last") nos = [N]; else if (span === "round") { const r = fxRound(N); nos = nos.filter(n => fxRound(n) === r); }
   const rows = PSL.SAMPLES.map(sm => { const o = { id: sm.id, name: sm.name, team: sm.team, fav: sm.fav, bat: 0, bowl: 0, catch: 0, triv: 0, n: 0 }; nos.forEach(no => { const s = sampleCx(sm, no), p = cxMatchPts(no, s); o.bat += p.bat * CXP; o.bowl += p.bowl * CXP; o.catch += p.catch * CXP; if (span === "season") o.triv += s.triv; o.n++; }); return o; });
   const me = { id: "me", name: S.profile.name || "You", team: S.profile.team || "Your picks", fav: S.profile.fav, bat: 0, bowl: 0, catch: 0, triv: span === "season" ? trivXP() : 0, n: 0 };
-  nos.forEach(no => { if ((S.cx || {})[no]) { const p = cxMatchPts(no); me.bat += p.bat * CXP; me.bowl += p.bowl * CXP; me.catch += p.catch * CXP; me.n++; } });
+  nos.forEach(no => { if (no <= S.played && (S.cx || {})[no]) { const p = cxMatchPts(no); me.bat += p.bat * CXP; me.bowl += p.bowl * CXP; me.catch += p.catch * CXP; me.n++; } });
   if (me.n || me.triv) rows.push(me);
   rows.forEach(r => r.total = r.bat + r.bowl + r.catch + r.triv);
   rows.sort((a, b) => b.total - a.total || (a.id === "me" ? -1 : b.id === "me" ? 1 : a.name.localeCompare(b.name))); rows.forEach((r, i) => r.rank = i && rows[i - 1].total === r.total ? rows[i - 1].rank : i + 1);
@@ -2511,8 +2522,7 @@ const ord = n => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 
 function cxBoardHTML(span) {
   const rows = cxBoard(span), me = rows.find(r => r.id === "me");
   const seg = `<div class="seg">${[["season", "Season"], ["round", "This round"], ["last", "Last match"]].map(([k, l]) => `<button class="${span === k ? "on" : ""}" data-a="chSpan" data-v="${k}">${l}</button>`).join("")}</div>`;
-  if (!S.played) return `<div class="row cxbh">${seg}</div><div class="empty">No matches played yet. The challenges leaderboard starts after match 1.</div>`;
-  return `<div class="row cxbh"><p class="mute">Batter, bowler and catches challenge points (${CXP} XP each)${span === "season" ? " plus daily trivia XP" : ""}. ${span === "last" ? `Match ${S.played}.` : span === "round" ? `Round ${fxRound(S.played)}.` : ""}</p>${seg}</div>
+  return `<div class="row cxbh"><p class="mute">Batter, bowler and catches challenge points (${CXP} XP each)${span === "season" ? " plus daily trivia XP" : ""}. ${span === "last" ? `Match ${lbUpTo()}.` : span === "round" ? `Round ${fxRound(lbUpTo())}.` : ""}${lbDemo() ? " Sample points." : ""}</p>${seg}</div>${ui.view === "challenges" ? demoNote("leaderboard") : ""}
   ${me ? `<div class="note good" style="margin-bottom:12px">You're <b>${ord(me.rank)}</b> of ${rows.length} with ${me.total.toLocaleString()} XP.</div>` : `<div class="note" style="margin-bottom:12px">You're not on this board yet. <a href="#challenges">Enter a challenge</a> for the next match.</div>`}
   <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="r hm">Batter</th><th scope="col" class="r hm">Bowler</th><th scope="col" class="r hm">Catches</th>${span === "season" ? `<th scope="col" class="r hm">Trivia</th>` : ""}<th scope="col" class="r">XP</th></tr></thead><tbody>${rows.slice(0, 50).map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td><span class="rk${r.rank <= 3 ? " t" + r.rank : ""}">${r.rank}</span></td><td><div class="pc">${r.fav ? kit(r.fav) : ""}<span><b>${esc(r.team)}</b><small>${esc(r.name)}</small></span></div></td><td class="r hm">${r.bat}</td><td class="r hm">${r.bowl}</td><td class="r hm">${r.catch}</td>${span === "season" ? `<td class="r hm">${r.triv}</td>` : ""}<td class="r g" style="font-size:22px">${r.total.toLocaleString()}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
@@ -2813,7 +2823,7 @@ function pvLeagueTable(g) {
     });
     rs.sort((a, b) => b.total - a.total || (a.id === "me" ? -1 : b.id === "me" ? 1 : a.name.localeCompare(b.name))); rs.forEach((r, i) => r.rank = i + 1); return rs;
   };
-  const now = rowsAt(S.played), lr = S.played ? fxRound(S.played) : 0, prevUp = lr > g.from ? RS[lr - 1] - 1 : 0, prev = prevUp ? rowsAt(prevUp) : null;
+  const now = rowsAt(lbUpTo()), lr = fxRound(lbUpTo()), prevUp = lr > g.from ? RS[lr - 1] - 1 : 0, prev = prevUp ? rowsAt(prevUp) : null;
   if (prev) now.forEach(r => { const p = prev.find(x => x.id === r.id); r.mv = p ? p.rank - r.rank : 0; });
   return now;
 }
@@ -2823,7 +2833,8 @@ function pvRoomTable(g) {
   const e = S.md[g.no], mine = e && e.xi && e.xi.length === 11;
   rows.push({ id: "me", name: S.profile.name || "You", team: S.profile.team || "Your XI", fav: S.profile.fav, ok: mine, total: played && mine ? PSL.mdScore(e, g.no) : 0, sub: !!(e && e.sub) });
   g.members.map(smp).filter(Boolean).forEach(s => { const x = PSL.sampleMD(s, g.no); rows.push({ id: s.id, name: s.name, team: s.team, fav: s.fav, ok: !!x, total: played && x ? PSL.mdScore(x, g.no) : 0, sub: true }); });
-  if (played) { rows.sort((a, b) => b.total - a.total || (a.id === "me" ? -1 : 1)); rows.forEach((r, i) => r.rank = i + 1); } else rows.forEach((r, i) => r.rank = i + 1);
+  if (!played) { rows.forEach(r => { if (r.id !== "me") { const rnd = PSL.rng(seedOf(g.code + ":dummy:" + r.id)); r.total = Math.round(40 + rnd() * 120); r.dummy = true; } }); }
+  rows.sort((a, b) => b.total - a.total || (a.id === "me" ? 1 : -1)); rows.forEach((r, i) => r.rank = i + 1);
   return rows;
 }
 function pvMenu() {
@@ -2839,21 +2850,21 @@ function vPrivate() {
   const wrap = h => head + `<section class="band" style="padding-top:16px"><div class="wrap pvw">${h}</div></section>`;
   if (sel) return wrap(pvDetail(sel));
   const list = tab === "league" ? st.leagues : st.rooms, isL = tab === "league";
-  const card = g => { const t = isL ? pvLeagueTable(g) : pvRoomTable(g), me = t.find(r => r.id === "me"), f = isL ? null : FX[g.no - 1]; return `<button class="pvcard" data-a="pvOpen" data-v="${g.id}">${pvBadge(g)}<span class="pvct"><b>${esc(g.name)}</b><small>${isL ? `From round ${g.from} · ${g.members.length + 1} managers` : `Match ${g.no} · ${tn(f.h)} v ${tn(f.a)} · ${g.members.length + 1} in the room`}</small></span><span class="pvrk"><small>${isL ? "Your rank" : g.no <= S.played ? "Finished" : "Your rank"}</small><b>${(isL ? S.played : g.no <= S.played) ? `${me.rank}<i>/${t.length}</i>` : "–"}</b></span></button>`; };
+  const card = g => { const t = isL ? pvLeagueTable(g) : pvRoomTable(g), me = t.find(r => r.id === "me"), f = isL ? null : FX[g.no - 1]; return `<button class="pvcard" data-a="pvOpen" data-v="${g.id}">${pvBadge(g)}<span class="pvct"><b>${esc(g.name)}</b><small>${isL ? `From round ${g.from} · ${g.members.length + 1} managers` : `Match ${g.no} · ${tn(f.h)} v ${tn(f.a)} · ${g.members.length + 1} in the room`}</small></span><span class="pvrk"><small>${isL ? (S.played ? "Your rank" : "Sample rank") : g.no <= S.played ? "Finished" : "Sample rank"}</small><b>${me.rank}<i>/${t.length}</i></b></span></button>`; };
   const hero = `<div class="pvhero ${tab}"><span class="pvic big">${isL ? PVI.league : PVI.room}</span><div><h2>${isL ? "Friends League" : "Match Day Room"}</h2><p>${isL ? "Your league squads go head to head all season. Same points as the main game, your own table." : "Pick a match, invite your crew, and settle it with match day XIs. The table is final after the last ball."}</p></div><div class="pvha"><button class="btn pri" data-a="pvNew" data-v="${tab}">${PVI.plus}Create ${isL ? "league" : "room"}</button><button class="btn" data-a="pvJoin" data-v="${tab}">${PVI.join}Join with code</button></div></div>`;
   return wrap(`${hero}${list.length ? `<div class="pvlist">${list.map(card).join("")}</div>` : `<div class="empty">No ${isL ? "Friends Leagues" : "Match Day Rooms"} yet. Create one and share the code, or join a friend's with theirs.</div>`}`);
 }
 function pvDetail(g) {
-  const isL = g.kind === "league", t = isL ? pvLeagueTable(g) : pvRoomTable(g), f = isL ? null : FX[g.no - 1], played = isL ? S.played > 0 : g.no <= S.played;
-  const status = isL ? (S.played ? `After round ${fxRound(S.played)}` : "Starts when round " + g.from + " is played") : played ? `${tn(PSL.sim(g.no).winner)} won · final table` : S.tossed === g.no ? "Locked at the toss · waiting for the result" : `Locks at the toss · ${esc(f.date)}, ${PSL.time(f.ts)} PKT`;
-  const rows = t.map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td><span class="rk${played && r.rank <= 3 ? " t" + r.rank : ""}">${played ? r.rank : "–"}</span>${isL && r.mv ? `<span class="mv ${r.mv > 0 ? "u" : "d"}" aria-label="${r.mv > 0 ? "Up" : "Down"} ${Math.abs(r.mv)}">${r.mv > 0 ? PVI.up : PVI.down}${Math.abs(r.mv)}</span>` : ""}</td><td><div class="pc">${r.fav ? kit(r.fav) : ""}<span><b>${esc(r.team)}${!isL && played && r.rank === 1 ? ` <i class="crown">${PVI.crown}</i>` : ""}</b><small>${esc(r.name)}${!isL && !played ? (r.id === "me" ? (r.ok ? (r.sub ? " · XI submitted" : " · XI picked") : " · no XI yet") : " · XI in") : ""}</small></span></div></td>${isL ? `<td class="r hm">${r.last}</td>` : ""}<td class="r g" style="font-size:22px">${played ? fmt(Math.round(r.total)) : "–"}</td>${g.own && r.id !== "me" ? `<td class="r"><button class="pvx" data-a="pvKick" data-v="${r.id}" aria-label="Remove ${esc(r.team)}">✕</button></td>` : g.own ? "<td></td>" : ""}</tr>`).join("");
+  const isL = g.kind === "league", t = isL ? pvLeagueTable(g) : pvRoomTable(g), f = isL ? null : FX[g.no - 1], real = isL ? S.played > 0 : g.no <= S.played, played = true;
+  const status = isL ? (S.played ? `After round ${fxRound(S.played)}` : `Sample points · starts when round ${g.from} is played`) : real ? `${tn(PSL.sim(g.no).winner)} won · final table` : S.tossed === g.no ? "Locked at the toss · waiting for the result" : `Locks at the toss · ${esc(f.date)}, ${PSL.time(f.ts)} PKT`;
+  const rows = t.map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td><span class="rk${played && r.rank <= 3 ? " t" + r.rank : ""}">${played ? r.rank : "–"}</span>${isL && r.mv ? `<span class="mv ${r.mv > 0 ? "u" : "d"}" aria-label="${r.mv > 0 ? "Up" : "Down"} ${Math.abs(r.mv)}">${r.mv > 0 ? PVI.up : PVI.down}${Math.abs(r.mv)}</span>` : ""}</td><td><div class="pc">${r.fav ? kit(r.fav) : ""}<span><b>${esc(r.team)}${!isL && real && r.rank === 1 ? ` <i class="crown">${PVI.crown}</i>` : ""}</b><small>${esc(r.name)}${!isL && !real ? (r.id === "me" ? (r.ok ? (r.sub ? " · XI submitted" : " · XI picked") : " · no XI yet") : " · XI in") : ""}</small></span></div></td>${isL ? `<td class="r hm">${r.last}</td>` : ""}<td class="r g" style="font-size:22px">${played ? fmt(Math.round(r.total)) : "–"}</td>${g.own && r.id !== "me" ? `<td class="r"><button class="pvx" data-a="pvKick" data-v="${r.id}" aria-label="Remove ${esc(r.team)}">✕</button></td>` : g.own ? "<td></td>" : ""}</tr>`).join("");
   const me = t.find(r => r.id === "me");
   return `<button class="cxback" data-a="pvBack">‹ All ${isL ? "Friends Leagues" : "Match Day Rooms"}</button>
   <div class="pvdh ${g.kind}">${pvBadge(g, 64)}<div class="pvdt"><span class="chip">${isL ? "Friends League" : "Match Day Room"}</span><h2>${esc(g.name)}</h2><small>${isL ? `Season, from round ${g.from}` : `Match ${g.no} · ${tn(f.h)} v ${tn(f.a)}`} · ${status}</small></div>
   <div class="pvcode"><small>Invite code</small><b>${g.code}</b><div class="row"><button class="btn sm" data-a="pvCopy" data-v="${g.id}">Copy</button><button class="btn sm pri" data-a="pvShare" data-v="${g.id}">${PVI.share}Share</button></div></div></div>
-  ${played && me ? `<div class="note good">You're <b>${ord(me.rank)}</b> of ${t.length}${isL ? "" : " in this room"}.</div>` : ""}
-  ${!isL && !played && !(me && me.ok) ? `<div class="note">Pick your match day XI for match ${g.no} to play in this room. <a href="#md-${g.no}">Pick my XI</a></div>` : ""}
-  <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb pvt"><thead><tr><th>#</th><th>Manager</th>${isL ? `<th class="r hm">${S.played ? "Round " + fxRound(S.played) : "Last round"}</th>` : ""}<th class="r">${isL ? "Total" : "Points"}</th>${g.own ? "<th></th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div></div>
+  ${real && me ? `<div class="note good">You're <b>${ord(me.rank)}</b> of ${t.length}${isL ? "" : " in this room"}.</div>` : `<div class="demo-n"><span class="chip">Sample points</span><small>Dummy points so you can see the table. Real points come in ${isL ? "after round " + g.from : "after match " + g.no}.</small></div>`}
+  ${!isL && !real && !(me && me.ok) ? `<div class="note">Pick your match day XI for match ${g.no} to play in this room. <a href="#md-${g.no}">Pick my XI</a></div>` : ""}
+  <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb pvt"><thead><tr><th>#</th><th>Manager</th>${isL ? `<th class="r hm">Round ${fxRound(lbUpTo())}</th>` : ""}<th class="r">${isL ? "Total" : "Points"}</th>${g.own ? "<th></th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div></div>
   ${g.own && t.length < 3 ? `<div class="note">Only you so far. Share the code with friends. <button class="btn sm" data-a="pvDemo" data-v="${g.id}">Add 5 sample friends (demo)</button></div>` : ""}
   <div class="row pvadm">${g.own ? `<button class="btn sm" data-a="pvRename" data-v="${g.id}">Rename</button><button class="btn sm dgr" data-a="pvDel" data-v="${g.id}"><span>Delete ${isL ? "league" : "room"}</span></button>` : `<button class="btn sm dgr" data-a="pvDel" data-v="${g.id}"><span>Leave</span></button>`}</div>
   <p class="mute" style="font-size:13px">Friends who join are sample managers in this demo, scored by the same simulation on this device.</p>`;
@@ -2976,7 +2987,7 @@ function vTeam() {
       : `${!lineupOK() ? `<div class="note bad">Your eleven needs at least 1 keeper, 3 batters, 1 all-rounder, 3 bowlers and 1 emerging player, plus a captain and a vice-captain.</div>` : `<div class="note good">Your team is saved for round ${er || "–"}. Tap a player to make him captain or swap him with the bench.</div>`}${chemNote()}${saveBar()}`}
       </div>
       ${!building ? `<div class="card" style="padding:16px"><h3 style="margin-bottom:10px">Chips <span class="mute" style="font-family:Inter;font-size:14px">one each per season</span></h3><div class="chips">${[["tc", "Triple captain", "Captain scores 3x"], ["bb", "Bench boost", "Bench players score too"], ["wc", "Wildcard", "Unlimited free transfers"]].map(([k, l, d]) => { const used = S.chipsUsed[k], on = S.chipNext === k; return `<div class="chipc c-${k} ${on ? "on" : ""} ${used ? "used" : ""}"><span class="ico">${ico(k)}</span><b>${l}</b><small>${used ? "Played in round " + used : d}</small>${used ? "" : `<button class="btn sm ${on ? "dk" : ""}" data-a="chip" data-v="${k}" ${er ? "" : "disabled"}>${on ? "Cancel" : "Play"}</button>`}</div>`; }).join("")}</div><p class="mute" style="font-size:13px;margin:10px 0 0">One chip a round. It plays when round ${er || "–"} locks.</p></div>
-      <div class="card" style="padding:16px"><div class="kv tones"><div><small>Total</small><span class="g">${me ? me.total : 0}</span></div><div><small>Rank</small><span class="g">${me && S.played ? me.rank : "–"}</span></div><div><small>Last round</small><span class="g">${me ? me.last : 0}</span></div></div><div class="row" style="margin-top:12px"><a class="btn sm" href="#points">Points by round</a><button class="btn sm" data-a="lbGo" data-v="league">Leaderboards</button>${!S.profile.team ? `<button class="btn sm pri" data-a="profile">Name your team</button>` : ""}</div></div>${top5(tab)}` : ""}
+      <div class="card" style="padding:16px"><div class="kv tones"><div><small>Total</small><span class="g">${me ? me.total : 0}</span></div><div><small>Rank</small><span class="g">${me && S.played ? me.rank : "–"}</span></div><div><small>Last round</small><span class="g">${me ? me.last : 0}</span></div></div><div class="row" style="margin-top:12px"><a class="btn sm" href="#points">Points by round</a><button class="btn sm" data-a="lbGo" data-v="league">Leaderboards</button>${!S.profile.team ? `<button class="btn sm pri" data-a="profile">Name your team</button>` : ""}</div></div>${top5()}` : ""}
     </div></div></div></section>`;
 }
 function removeP(id) {
@@ -3307,19 +3318,19 @@ function cxStart(k, go) {
   if (go && location.hash !== "#challenges") { location.hash = "#challenges"; setTimeout(() => { const fl = $(".cxflow"); fl && fl.scrollIntoView({ block: "start" }); }, 60); return; }
   render(); const fl = $(".cxflow"); fl && fl.scrollIntoView({ block: "start", behavior: "smooth" });
 }
-function top5(tab) {
-  const span = ui.t5 || "round", lr = lastRoundStarted();
+function top5() {
+  const tab = table(lbUpTo()), span = ui.t5 || "round", lr = fxRound(lbUpTo());
   const rows = span === "round" ? [...tab].sort((a, b) => b.last - a.last || (a.id === "me" ? -1 : 1)).map((r, i) => ({ ...r, rank: i + 1, v: r.last })) : tab.map(r => ({ ...r, v: r.total }));
-  const me = rows.find(r => r.id === "me"), top = rows.slice(0, 5), started = S.played > 0;
+  const me = rows.find(r => r.id === "me"), top = rows.slice(0, 5), started = true;
   const row = r => `<div class="t5r${r.id === "me" ? " me" : ""}"><span class="rk${r.rank <= 3 ? " t" + r.rank : ""}">${r.rank}</span>${r.fav ? kit(r.fav) : `<span class="t5k"></span>`}<span class="t5n"><b>${esc(r.team)}</b><small>${esc(r.name)}</small></span><b class="t5v">${fmt(r.v)}</b></div>`;
-  return `<div class="card t5"><div class="t5h"><div><h3>League leaderboard</h3><small>${span === "round" ? (lr ? `Top 5 in round ${lr}` : "Top 5 this round") : "Top 5 this season"}</small></div><div class="seg">${[["round", "Round"], ["season", "Season"]].map(([k, l]) => `<button class="${span === k ? "on" : ""}" data-a="t5" data-v="${k}">${l}</button>`).join("")}</div></div>
+  return `<div class="card t5"><div class="t5h"><div><h3>League leaderboard</h3><small>${lbDemo() ? "Sample points · " : ""}${span === "round" ? `Top 5 in round ${lr}` : "Top 5 this season"}</small></div><div class="seg">${[["round", "Round"], ["season", "Season"]].map(([k, l]) => `<button class="${span === k ? "on" : ""}" data-a="t5" data-v="${k}">${l}</button>`).join("")}</div></div>
   ${started ? `<div class="t5l">${top.map(row).join("")}${me && me.rank > 5 ? `<div class="t5gap" aria-hidden="true">···</div>${row(me)}` : ""}</div>` : `<p class="mute" style="margin:6px 0 0;font-size:14px">The table fills up once round 1 is played. Here's how it starts:</p><div class="t5l">${top.map(row).join("")}</div>`}
   <button class="btn sm t5go" data-a="lbGo" data-v="league">Full league leaderboard ${ico("arrow", 16)}</button></div>`;
 }
 function mdBoard(span) {
-  const nos = span === "last" ? (S.played ? [S.played] : []) : Array.from({ length: S.played }, (_, i) => i + 1);
+  const N = lbUpTo(), nos = span === "last" ? [N] : Array.from({ length: N }, (_, i) => i + 1);
   const rows = PSL.SAMPLES.map(s => { let t = 0, n = 0; nos.forEach(no => { const x = PSL.sampleMD(s, no); if (x) { t += PSL.mdScore(x, no); n++; } }); return { id: s.id, name: s.name, team: s.team, fav: s.fav, total: t, n }; });
-  let t = 0, n = 0; nos.forEach(no => { const e = S.md[no]; if (e && e.xi && e.xi.length === 11) { t += PSL.mdScore(e, no); n++; } });
+  let t = 0, n = 0; nos.forEach(no => { if (no > S.played) return; const e = S.md[no]; if (e && e.xi && e.xi.length === 11) { t += PSL.mdScore(e, no); n++; } });
   if (n) rows.push({ id: "me", name: S.profile.name || "You", team: S.profile.team || "Your team", fav: S.profile.fav, total: t, n });
   rows.sort((a, b) => b.total - a.total || (a.id === "me" ? -1 : 1)).forEach((r, i) => r.rank = i + 1); return rows;
 }
@@ -3332,18 +3343,18 @@ function vLeagues() {
   const sub = { league: "Season points from your 15-man league squad.", md: "Match day XI scores, one match at a time.", cx: "Batter, bowler and catches challenges plus daily trivia XP." }[lb];
   let body = "";
   if (lb === "league") {
-    const all = table(), me = all.find(r => r.id === "me"), sp = ui.lgs || "overall";
+    const all = table(lbUpTo()), me = all.find(r => r.id === "me"), sp = ui.lgs || "overall";
     const rows = sp === "fav" && fav ? all.filter(r => r.fav === fav).map((r, i) => ({ ...r, rank: i + 1 })) : all;
-    body = `<div class="row cxbh"><p class="mute">${me && S.played ? `You're <b>${ord(me.rank)}</b> of ${all.length} overall.` : "Overall and your club's supporters."}</p>${segs("lgs", [["overall", "Overall"], ...(fav ? [["fav", `${tn(fav)} fans`]] : [])])}</div>
+    body = `<div class="row cxbh"><p class="mute">${me && S.played ? `You're <b>${ord(me.rank)}</b> of ${all.length} overall.` : lbDemo() ? `After round ${fxRound(DEMO_N)} (sample).` : "Overall and your club's supporters."}</p>${segs("lgs", [["overall", "Overall"], ...(fav ? [["fav", `${tn(fav)} fans`]] : [])])}</div>
     ${rows.length ? `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th>#</th><th>Manager</th><th class="r hm">Last round</th><th class="r">Points</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.id === "me" ? "me" : ""}" ${r.id === "me" ? 'data-a="go" data-v="points"' : `data-a="rival" data-v="${r.id}" tabindex="0" role="button" aria-label="See ${esc(r.team)}"`}><td>${rk(r)}</td><td>${mgr(r)}</td><td class="r hm">${r.last}</td><td class="r g" style="font-size:22px">${fmt(r.total)}</td></tr>`).join("")}</tbody></table></div></div>` : `<div class="empty">No teams yet.</div>`}
     ${!me ? `<div class="note" style="margin-top:12px">You're not on the table yet. <a href="#team">Build your league squad</a> before the next deadline.</div>` : ""}${!fav ? `<p class="mute" style="font-size:14px;margin-top:10px"><button class="btn sm" data-a="profile">Pick the team you support</button> to get a supporters' league.</p>` : ""}`;
   } else if (lb === "md") {
     const sp = ui.mds || "season", rows = mdBoard(sp), me = rows.find(r => r.id === "me");
-    body = `<div class="row cxbh"><p class="mute">${sp === "last" && S.played ? `Match ${S.played}: ${tn(FX[S.played - 1].h)} v ${tn(FX[S.played - 1].a)}.` : "Total of every match day XI this season."}${me ? ` You're <b>${ord(me.rank)}</b> of ${rows.length}.` : ""}</p>${segs("mds", [["season", "Season"], ["last", "Last match"]])}</div>
-    ${S.played ? `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th>#</th><th>Manager</th><th class="r hm">Matches</th><th class="r">Points</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td>${rk(r)}</td><td>${mgr(r)}</td><td class="r hm">${r.n}</td><td class="r g" style="font-size:22px">${fmt(Math.round(r.total))}</td></tr>`).join("")}</tbody></table></div></div>` : `<div class="empty">No matches played yet. The match day leaderboard starts after match 1.</div>`}
+    body = `<div class="row cxbh"><p class="mute">${sp === "last" ? `Match ${lbUpTo()}: ${tn(FX[lbUpTo() - 1].h)} v ${tn(FX[lbUpTo() - 1].a)}${lbDemo() ? " (sample)" : ""}.` : lbDemo() ? `First ${DEMO_N} matches (sample).` : "Total of every match day XI this season."}${me ? ` You're <b>${ord(me.rank)}</b> of ${rows.length}.` : ""}</p>${segs("mds", [["season", "Season"], ["last", "Last match"]])}</div>
+    ${true ? `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th>#</th><th>Manager</th><th class="r hm">Matches</th><th class="r">Points</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td>${rk(r)}</td><td>${mgr(r)}</td><td class="r hm">${r.n}</td><td class="r g" style="font-size:22px">${fmt(Math.round(r.total))}</td></tr>`).join("")}</tbody></table></div></div>` : `<div class="empty">No matches played yet. The match day leaderboard starts after match 1.</div>`}
     ${!me ? `<div class="note" style="margin-top:12px">You're not on this board yet. <a href="#matchday">Pick a match day XI</a>.</div>` : ""}`;
   } else body = cxBoardHTML(ui.chs || "season");
-  return banner("Leaderboards", sub, ["IU", "LQ"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap"><div class="pvstrip"><span class="pvic">${PVI.my}</span><span><b>Play with friends</b><small>Your own table for the season or for one match.</small></span><div class="row"><button class="btn sm" data-a="pvNew" data-v="league">${PVI.league}Friends League</button><button class="btn sm" data-a="pvNew" data-v="room">${PVI.room}Match Day Room</button><button class="btn sm" data-a="pvJoin" data-v="league">${PVI.join}Join</button></div></div><a class="rdxbar" href="#rewards">${coin("sm")}<span><b>${xp().toLocaleString()} XP</b><small>Turn it into a PSL ticket or PCB Shop gear</small></span><em>Redeem XP ${ico("arrow", 16)}</em></a>${body}<p class="mute" style="font-size:13px;margin-top:12px">The other managers are sample teams, scored by the same simulation on this device.</p></div></section>`;
+  return banner("Leaderboards", sub, ["IU", "LQ"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">${demoNote()}<div class="pvstrip"><span class="pvic">${PVI.my}</span><span><b>Play with friends</b><small>Your own table for the season or for one match.</small></span><div class="row"><button class="btn sm" data-a="pvNew" data-v="league">${PVI.league}Friends League</button><button class="btn sm" data-a="pvNew" data-v="room">${PVI.room}Match Day Room</button><button class="btn sm" data-a="pvJoin" data-v="league">${PVI.join}Join</button></div></div><a class="rdxbar" href="#rewards">${coin("sm")}<span><b>${xp().toLocaleString()} XP</b><small>Turn it into a PSL ticket or PCB Shop gear</small></span><em>Redeem XP ${ico("arrow", 16)}</em></a>${body}<p class="mute" style="font-size:13px;margin-top:12px">The other managers are sample teams, scored by the same simulation on this device.</p></div></section>`;
 }
 
 /* ---------- predict six & quiz ---------- */
