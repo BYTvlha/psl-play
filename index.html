@@ -1768,6 +1768,21 @@ a>.ts{display:none}
  .pvstrip{padding:10px;gap:8px;margin-bottom:10px}.pvstrip>.pvic{width:34px;height:34px}.pvstrip>span:nth-child(2) small{display:none}
  .pvstrip .row{width:100%;flex-wrap:nowrap}.pvstrip .btn{padding:0 10px;min-height:38px;font-size:13px}
 }
+/* how to play: toc, xp table */
+.how h2{font-size:clamp(26px,3.2vw,34px);margin:34px 0 8px;scroll-margin-top:90px}
+.htoc{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.htoc a{padding:7px 12px;border-radius:99px;background:var(--surf);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+.htoc a:hover{background:var(--lj);color:#083645}
+.hcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hcards>div{padding:12px 14px;border-radius:16px;background:var(--surf);display:grid;gap:2px}.hcards small{color:var(--mute)}
+@media (max-width:600px){.hcards{grid-template-columns:1fr}}
+.how ul{padding-left:20px;line-height:1.6}.how ul li{margin-bottom:4px}
+.how table.xpt th{text-align:left;font-size:14px;padding:8px 10px;background:#083645;color:#F8F4ED}.how table.xpt th small{display:block;font-weight:400;font-size:11.5px;opacity:.8}
+.how table.xpt td{font-variant-numeric:tabular-nums}.how table.xpt tbody tr:first-child td{background:var(--lj);color:#083645;font-weight:700}
+.xpc{white-space:nowrap}.xpc b{color:#0B6B3A;font-weight:700}.xpc small{display:block;font-size:11px;color:var(--mute)}
+:root[data-theme=dark] .xpc b{color:#B8F04A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .xpc b{color:#B8F04A}}
+tr.me .xpc b{color:#083645}
 
 </style>
 </head>
@@ -2234,13 +2249,7 @@ function table(upTo = S.played) {
   rows.forEach((r, i) => r.rank = i + 1);
   return rows;
 }
-function xp() {
-  let x = 0;
-  Object.entries(S.md).forEach(([no, e]) => { no = +no; if (no <= S.played && e.xi && e.xi.length === 11) { const m = PSL.sim(no); x += Math.round(PSL.mdScore(e, no)); if (e.bat && e.bat === m.topBat) x += 50; if (e.bowl && e.bowl === m.topBowl) x += 50; } });
-  Object.entries(S.pred).forEach(([no, t]) => { if (+no <= S.played && PSL.sim(+no).winner === t) x += 25; });
-  Object.values(S.quiz).forEach(q => x += (q.score || 0) * 10);
-  return x + xpExtra();
-}
+function xp() { return xpBal(); }
 const level = x => Math.floor(x / 500) + 1;
 
 /* ---------- small pieces ---------- */
@@ -2498,7 +2507,7 @@ function cxScore(no, k, ent) {
 }
 function cxMatchPts(no, src) { let t = { bat: 0, bowl: 0, catch: 0 }; ["bat", "bowl", "catch"].forEach(k => { const r = cxScore(no, k, src && src[k]); if (r && r.pts) t[k] = r.pts; }); t.total = t.bat + t.bowl + t.catch; return t; }
 function cxXP() { let x = 0; Object.keys(S.cx || {}).forEach(no => { if (+no <= S.played) x += cxMatchPts(+no).total * CXP; }); return x; }
-function trivXP() { let x = 0; Object.values(S.tv || {}).forEach(d => x += d.ans.filter(a => a && a.ok).length * 10 + (d.done && d.ans.every(a => a && a.ok) ? 25 : 0)); return x; }
+function trivXP() { let x = 0; Object.values(S.tv || {}).forEach(d => x += d.ans.filter(a => a && a.ok).length * 2 + (d.done && d.ans.every(a => a && a.ok) ? 5 : 0)); return x; }
 function sampleCx(sm, no) {
   const f = FX[no - 1], rnd = PSL.rng(seedOf(sm.id + ":cx:" + no));
   const pick3 = arr => { const out = [], pool = [...arr]; while (out.length < 3 && pool.length) { const tot = sum(pool.map(p => (p.price - 4) ** 2)); let r = rnd() * tot, i = 0; for (; i < pool.length - 1; i++) { r -= (pool[i].price - 4) ** 2; if (r <= 0) break; } out.push(pool.splice(i, 1)[0].id); } return out; };
@@ -2508,29 +2517,32 @@ function sampleCx(sm, no) {
   return o;
 }
 function cxBoard(span) {
-  const N = lbUpTo(); let nos = Array.from({ length: N }, (_, i) => i + 1);
-  if (span === "last") nos = [N]; else if (span === "round") { const r = fxRound(N); nos = nos.filter(n => fxRound(n) === r); }
-  const rows = PSL.SAMPLES.map(sm => { const o = { id: sm.id, name: sm.name, team: sm.team, fav: sm.fav, bat: 0, bowl: 0, catch: 0, triv: 0, n: 0 }; nos.forEach(no => { const s = sampleCx(sm, no), p = cxMatchPts(no, s); o.bat += p.bat * CXP; o.bowl += p.bowl * CXP; o.catch += p.catch * CXP; if (span === "season") o.triv += s.triv; o.n++; }); return o; });
-  const me = { id: "me", name: S.profile.name || "You", team: S.profile.team || "Your picks", fav: S.profile.fav, bat: 0, bowl: 0, catch: 0, triv: span === "season" ? trivXP() : 0, n: 0 };
-  nos.forEach(no => { if (no <= S.played && (S.cx || {})[no]) { const p = cxMatchPts(no); me.bat += p.bat * CXP; me.bowl += p.bowl * CXP; me.catch += p.catch * CXP; me.n++; } });
-  if (me.n || me.triv) rows.push(me);
-  rows.forEach(r => r.total = r.bat + r.bowl + r.catch + r.triv);
+  const N = lbUpTo(), lr = Math.max(0, ...Array.from({ length: NR }, (_, i) => i + 1).filter(r => roundDone(r, N)));
+  let nos = Array.from({ length: N }, (_, i) => i + 1); if (span === "round") nos = lr ? PSL.roundFx(lr).map(f => f.no) : [];
+  const L = xpLedger(N);
+  const rows = PSL.SAMPLES.map(sm => { const o = { id: sm.id, name: sm.name, team: sm.team, fav: sm.fav, bat: 0, bowl: 0, catch: 0, n: 0 }; nos.forEach(no => { const p = cxMatchPts(no, sampleCx(sm, no)); o.bat += p.bat; o.bowl += p.bowl; o.catch += p.catch; o.n++; }); return o; });
+  const me = { id: "me", name: S.profile.name || "You", team: S.profile.team || "Your picks", fav: S.profile.fav, bat: 0, bowl: 0, catch: 0, n: 0 };
+  nos.forEach(no => { if (no <= S.played && (S.cx || {})[no]) { const p = cxMatchPts(no); me.bat += p.bat; me.bowl += p.bowl; me.catch += p.catch; me.n++; } });
+  const lme = L.me || {}; if (me.n || (span === "season" && lme.tv)) rows.push(me);
+  rows.forEach(r => { r.total = r.bat + r.bowl + r.catch; const l = L[r.id] || { cx: 0, tv: 0, cxBy: {} }; if (span === "round") { const b = l.cxBy[lr]; r.xp = b ? b.x : 0; r.band = b ? bandOf(b.rank, b.n) : null; } else { r.xp = l.cx + l.tv; r.band = null; } });
   rows.sort((a, b) => b.total - a.total || (a.id === "me" ? -1 : b.id === "me" ? 1 : a.name.localeCompare(b.name))); rows.forEach((r, i) => r.rank = i && rows[i - 1].total === r.total ? rows[i - 1].rank : i + 1);
-  return rows;
+  rows.lr = lr; return rows;
 }
 const ord = n => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
 function cxBoardHTML(span) {
+  if (span === "last") span = "round";
   const rows = cxBoard(span), me = rows.find(r => r.id === "me");
-  const seg = `<div class="seg">${[["season", "Season"], ["round", "This round"], ["last", "Last match"]].map(([k, l]) => `<button class="${span === k ? "on" : ""}" data-a="chSpan" data-v="${k}">${l}</button>`).join("")}</div>`;
-  return `<div class="row cxbh"><p class="mute">Batter, bowler and catches challenge points (${CXP} XP each)${span === "season" ? " plus daily trivia XP" : ""}. ${span === "last" ? `Match ${lbUpTo()}.` : span === "round" ? `Round ${fxRound(lbUpTo())}.` : ""}${lbDemo() ? " Sample points." : ""}</p>${seg}</div>${ui.view === "challenges" ? demoNote("leaderboard") : ""}
-  ${me ? `<div class="note good" style="margin-bottom:12px">You're <b>${ord(me.rank)}</b> of ${rows.length} with ${me.total.toLocaleString()} XP.</div>` : `<div class="note" style="margin-bottom:12px">You're not on this board yet. <a href="#challenges">Enter a challenge</a> for the next match.</div>`}
-  <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="r hm">Batter</th><th scope="col" class="r hm">Bowler</th><th scope="col" class="r hm">Catches</th>${span === "season" ? `<th scope="col" class="r hm">Trivia</th>` : ""}<th scope="col" class="r">XP</th></tr></thead><tbody>${rows.slice(0, 50).map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td><span class="rk${r.rank <= 3 ? " t" + r.rank : ""}">${r.rank}</span></td><td><div class="pc">${r.fav ? kit(r.fav) : ""}<span><b>${esc(r.team)}</b><small>${esc(r.name)}</small></span></div></td><td class="r hm">${r.bat}</td><td class="r hm">${r.bowl}</td><td class="r hm">${r.catch}</td>${span === "season" ? `<td class="r hm">${r.triv}</td>` : ""}<td class="r g" style="font-size:22px">${r.total.toLocaleString()}</td></tr>`).join("")}</tbody></table></div></div>`;
+  const seg = `<div class="seg">${[["season", "Season"], ["round", "Last round"]].map(([k, l]) => `<button class="${span === k ? "on" : ""}" data-a="chSpan" data-v="${k}">${l}</button>`).join("")}</div>`;
+  return `<div class="row cxbh"><p class="mute">Challenge points from your batter, bowler and catches picks. ${span === "round" ? `Round ${rows.lr}: XP paid by your rank band.` : "XP = challenge XP from every round plus daily trivia XP."}${lbDemo() ? " Sample points." : ""}</p>${seg}</div>${ui.view === "challenges" ? demoNote("leaderboard") : ""}
+  ${me ? `<div class="note good" style="margin-bottom:12px">You're <b>${ord(me.rank)}</b> of ${rows.length} with ${me.total} points and ${me.xp.toLocaleString()} XP.</div>` : `<div class="note" style="margin-bottom:12px">You're not on this board yet. <a href="#challenges">Enter a challenge</a> for the next match.</div>`}
+  <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="r hm">Batter</th><th scope="col" class="r hm">Bowler</th><th scope="col" class="r hm">Catches</th><th scope="col" class="r">Points</th><th scope="col" class="r">XP</th></tr></thead><tbody>${rows.slice(0, 50).map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td><span class="rk${r.rank <= 3 ? " t" + r.rank : ""}">${r.rank}</span></td><td><div class="pc">${r.fav ? kit(r.fav) : ""}<span><b>${esc(r.team)}</b><small>${esc(r.name)}</small></span></div></td><td class="r hm">${r.bat}</td><td class="r hm">${r.bowl}</td><td class="r hm">${r.catch}</td><td class="r g" style="font-size:22px">${r.total}</td>${xpCell(r.xp, r.band)}</tr>`).join("")}</tbody></table></div></div>
+  <p class="mute" style="font-size:13px;margin-top:8px">Challenge XP is paid when each round ends: Top 1% 300 · Top 5% 200 · Top 10% 150 · Top 25% 100 · Top 50% 60 · everyone who entered 20. <a href="#how">How XP works</a></p>`;
 }
 function cxAv(id) { const p = P[id], sl = PCSLUG[p.name]; return `<span class="cxav">${sl ? pcut(sl, "") : kit(p.t)}</span>`; }
 function vChallenges() {
   const tab = ui.cht || "play", f = openMatch(), fl = ui.chf;
   const tabs = [["play", "Play"], ["mine", "My challenges"], ["board", "Leaderboard"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-a="chTab" data-v="${k}">${l}</button>`).join("");
-  const head = banner("Challenges", "Free batter, bowler and catches challenges for every match. Earn points, climb the leaderboard, win PCB Shop rewards.", ["QG"], tabs);
+  const head = banner("Challenges", "Free batter, bowler and catches challenges for every match. Score points, climb the challenges leaderboard and earn XP by your rank.", ["QG"], tabs);
   const wrap = h => head + `<section class="band" style="padding-top:16px"><div class="wrap cxw">${h}</div></section>`;
   if (tab === "board") return wrap(cxBoardHTML(ui.chs || "season"));
   if (tab === "mine") return wrap(cxMine());
@@ -2544,7 +2556,7 @@ function vChallenges() {
     const prog = `<ol class="cxprog">${steps.map((s, i) => `<li class="${s === fl.step ? "on" : steps.indexOf(fl.step) > i ? "done" : ""}">${{ mode: "Mode", rules: "Rules", pick: "Players" }[s]}</li>`).join("")}</ol>`;
     let body = "";
     if (fl.step === "mode") body = `<h2 class="cxt">Choose a challenge mode</h2><p class="mute">Select how you want to play the ${C.name.toLowerCase()}.</p><div class="cxmodes" role="radiogroup" aria-label="Challenge mode">${modeKeys.map(k => { const X = C.modes[k]; return `<button role="radio" aria-checked="${k === m}" class="cxmode${k === m ? " on" : ""}" data-a="cxMode" data-v="${k}"><span class="cxi">${CXI[k]}</span><span><b>${X.name}</b><small>${X.d}</small></span><i class="rd" aria-hidden="true"></i></button>`; }).join("")}</div><button class="btn pri big cxgo" data-a="cxStep" data-v="rules">Continue ${ico("arrow", 18)}</button>`;
-    else if (fl.step === "rules") body = `<div class="cxpill"><span class="cxi">${CXI[m]}</span><b>${M.name}</b></div><h3 class="cxh3">How it works</h3><p class="mute">${M.how}</p><div class="cxtbl"><div class="cxth">Scoring table (${M.per})</div>${M.rows.map(([a, b], i) => `<div class="${i === M.rows.length - 1 ? "top" : ""}"><span>${a}</span><b>+${b} point${b > 1 ? "s" : ""}</b></div>`).join("")}</div><p class="mute" style="font-size:13px">Each challenge point is worth ${CXP} XP. Picks lock at the toss.</p><button class="btn pri big cxgo" data-a="cxStep" data-v="pick">Select players ${ico("arrow", 18)}</button>`;
+    else if (fl.step === "rules") body = `<div class="cxpill"><span class="cxi">${CXI[m]}</span><b>${M.name}</b></div><h3 class="cxh3">How it works</h3><p class="mute">${M.how}</p><div class="cxtbl"><div class="cxth">Scoring table (${M.per})</div>${M.rows.map(([a, b], i) => `<div class="${i === M.rows.length - 1 ? "top" : ""}"><span>${a}</span><b>+${b} point${b > 1 ? "s" : ""}</b></div>`).join("")}</div><p class="mute" style="font-size:13px">Your points put you on the challenges leaderboard. XP is paid at the end of each round by your rank band. Picks lock at the toss.</p><button class="btn pri big cxgo" data-a="cxStep" data-v="pick">Select players ${ico("arrow", 18)}</button>`;
     else if (fl.step === "pick") {
       const sel = fl.ids || [], q = (ui.cxq || "").toLowerCase(), pool = sideIds(f, C.roles).filter(p => !q || p.name.toLowerCase().includes(q));
       body = `<h2 class="cxt">Select 3 ${C.who}</h2><p class="mute">Pick any 3 players for the ${M.name.toLowerCase()}.</p><label class="sr" for="cxq">Search players</label><input class="inp" id="cxq" data-in="cxq" placeholder="Search players…" value="${esc(ui.cxq || "")}">
@@ -2562,7 +2574,7 @@ function vChallenges() {
   const card = k => { const C = CHX[k], c = E[k], M = c && c.ok ? C.modes[c.m] : null; return `<button class="cxcat${M ? " in" : ""}" data-a="cxOpen" data-v="${k}" ${locked && !M ? "disabled" : ""}><span class="cxi big">${CXI[C.ico]}</span><span class="cxct"><b>${C.name}</b><small>${M ? `${M.name} · ${c.ids.map(id => esc(shortName(P[id]))).join(", ")}` : C.sub}</small></span>${M ? `<span class="chip lime">${locked ? "Locked" : "Entered · edit"}</span>` : `<span class="cxar" aria-hidden="true">${ico("arrow", 18)}</span>`}</button>`; };
   const n = ["bat", "bowl", "catch"].filter(k => E[k] && E[k].ok).length, lastE = S.played && (S.cx || {})[S.played], lastP = lastE ? cxMatchPts(S.played) : null;
   return wrap(`${mhead}<div class="cxhub"><div><h2 class="cxt">Pick a challenge</h2><p class="mute">Choose a category, then your mode and 3 players. ${n}/3 entered for this match.</p></div><div class="cxcats">${card("bat")}${card("bowl")}${card("catch")}</div></div>
-  ${lastP ? `<a class="cxlast" href="#challenges" data-a="chTab" data-v="mine"><span class="cxi">${CXI.ok}</span><span><b>Last match: ${lastP.total} challenge points</b><small>+${lastP.total * CXP} XP · see your breakdown</small></span>${ico("arrow", 18)}</a>` : ""}`);
+  ${lastP ? `<a class="cxlast" href="#challenges" data-a="chTab" data-v="mine"><span class="cxi">${CXI.ok}</span><span><b>Last match: ${lastP.total} challenge points</b><small>XP is paid at the end of the round · see your breakdown</small></span>${ico("arrow", 18)}</a>` : ""}`);
 }
 function cxMine() {
   const nos = Object.keys(S.cx || {}).map(Number).filter(no => ["bat", "bowl", "catch"].some(k => S.cx[no][k] && S.cx[no][k].ok)).sort((a, b) => b - a);
@@ -2570,7 +2582,7 @@ function cxMine() {
   const no = nos.includes(ui.cxm) ? ui.cxm : nos[0], f = FX[no - 1], played = no <= S.played, P3 = cxMatchPts(no);
   const sel = `<div class="cxms" role="tablist" aria-label="Your matches">${nos.slice(0, 12).map(n => `<button role="tab" aria-selected="${n === no}" class="${n === no ? "on" : ""}" data-a="cxMatch" data-v="${n}">M${n} · ${FX[n - 1].h} v ${FX[n - 1].a}</button>`).join("")}</div>`;
   const sec = k => { const r = cxScore(no, k); if (!r) return ""; return `<div class="cxls"><div class="cxlh"><span class="cxi">${CXI[r.m]}</span><b>${r.M.name}</b>${played ? `<span class="chip lime">${r.pts} pt${r.pts === 1 ? "" : "s"}</span>` : ""}</div>${r.rows.map(x => `<div class="cxlr">${cxAv(x.id)}<span><b>${esc(P[x.id].name)}</b><small>${played ? esc(x.stat) : `${tn(P[x.id].t)} · ${RN[P[x.id].role]}`}</small></span><b class="cxpt${x.pts ? " on" : ""}">${played ? `+${x.pts}` : "–"}</b></div>`).join("")}</div>`; };
-  const status = played ? `<div class="cxres"><span class="cxtro">${CXI.ok}</span><div><small>Challenge result</small><h2>You earned ${P3.total} challenge point${P3.total === 1 ? "" : "s"}</h2><p>+${(P3.total * CXP).toLocaleString()} XP · batter ${P3.bat}, bowler ${P3.bowl}, catches ${P3.catch}</p></div></div>` : `<div class="note" style="margin:0">${S.tossed === no ? "Picks are locked. Points come in when the match is played." : "Waiting for the toss. You can still change your picks on the Play tab."}</div>`;
+  const status = played ? `<div class="cxres"><span class="cxtro">${CXI.ok}</span><div><small>Challenge result</small><h2>You earned ${P3.total} challenge point${P3.total === 1 ? "" : "s"}</h2><p>Batter ${P3.bat}, bowler ${P3.bowl}, catches ${P3.catch} · ${(() => { const r = fxRound(no), b = xpOf("me", S.played).cxBy[r]; return b ? `round ${r}: ${BANDS[bandOf(b.rank, b.n)]}, +${b.x} XP` : `XP is paid when round ${r} ends`; })()}</p></div></div>` : `<div class="note" style="margin:0">${S.tossed === no ? "Picks are locked. Points come in when the match is played." : "Waiting for the toss. You can still change your picks on the Play tab."}</div>`;
   return `${sel}<div class="cxm"><div class="cxvs">${logo(f.h)}<b>${tn(f.h)} <i>v</i> ${tn(f.a)}</b>${logo(f.a)}</div><small>Match ${no} · ${played ? `${esc(PSL.sim(no).winner ? tn(PSL.sim(no).winner) + " won" : "")}` : esc(f.date)}</small></div>${status}<div class="cxlive">${sec("bat")}${sec("bowl")}${sec("catch")}</div>
   <div class="row cxdb"><button class="btn pri" data-a="chTab" data-v="board">View leaderboard</button>${openMatch() ? `<button class="btn" data-a="chTab" data-v="play">Play next match</button>` : ""}</div>`;
 }
@@ -2613,7 +2625,7 @@ function tvAnswer(pick) { const k = todayKey(), d = trivDay(k), q = trivQs(k)[d.
 
 /* ----- Rewards ----- */
 function badgesList() {
-  const x = xp(), lvl = level(x), tab = S.played ? table() : [], me = tab.find(r => r.id === "me");
+  const x = xpEarned(), lvl = level(x), tab = S.played ? table() : [], me = tab.find(r => r.id === "me");
   const predRight = Object.entries(S.pred).filter(([no, t]) => +no <= S.played && PSL.sim(+no).winner === t).length;
   const perfectDay = Object.values(S.tv || {}).some(d => d.done && d.ans.every(a => a && a.ok));
   return [
@@ -2658,20 +2670,20 @@ const PCBR = [
   ["bag", 15000, "PCT Travel Bag · Black Edition", "Black Pakistan Cricket Team travel bag", "bag", "pct-travel-bag-black-edition"],
   ["jacket", 20000, "Padded Jacket · Gold", "Black and gold padded jacket", "vest", "padded-jacket-gold"]
 ];
-function pcbHTML(x) {
+function pcbHTML(x, earned) {
   const nxt = PCBR.find(r => x < r[1]), prev = [...PCBR].reverse().find(r => x >= r[1]), lo = prev ? prev[1] : 0, pct = nxt ? Math.round((x - lo) / (nxt[1] - lo) * 100) : 100;
   const C = S.rwc || {};
-  return `<div class="pcbh"><div class="pcbx"><small>Your XP</small><span class="g">${x.toLocaleString()} XP</span><p>${nxt ? `<b>${(nxt[1] - x).toLocaleString()} XP</b> to ${esc(nxt[2])}` : "Every reward unlocked. Legend."}</p><div class="pcbbar"><i style="width:${pct}%"></i></div></div><a class="btn pcbgo" href="${PCB_URL}" target="_blank" rel="noopener">Visit PCB Shop ${ico("arrow", 18)}</a></div>
+  return `<div class="pcbh"><div class="pcbx"><small>Your XP balance</small><span class="g">${x.toLocaleString()} XP</span><small class="pcbern">${(earned || 0).toLocaleString()} earned this season · ${(S.xpSpent || 0).toLocaleString()} redeemed</small><p>${nxt ? `<b>${(nxt[1] - x).toLocaleString()} XP</b> to ${esc(nxt[2])}` : "Every reward unlocked. Legend."}</p><div class="pcbbar"><i style="width:${pct}%"></i></div></div><a class="btn pcbgo" href="${PCB_URL}" target="_blank" rel="noopener">Visit PCB Shop ${ico("arrow", 18)}</a></div>
   <div class="pcbg">${PCBR.map(([k, need, name, desc, art, slug]) => { const ok = x >= need, code = C[k]; const href = slug ? PCBP(slug) : slug === "" ? PCB_URL : null; return `<article class="pcbc${ok ? " ok" : ""}${code ? " got" : ""}${slug == null ? " tix" : ""}"><div class="pcbart">${art === "ticket" ? RWART.ticket : `<img src="assets/rw-${art}.webp" alt="${esc(name)}" loading="lazy">`}<span class="pcbxp">${need.toLocaleString()} XP</span></div><div class="pcbb"><span class="pcbs">${slug == null ? "HBL PSL" : "PCB Shop"}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
-    ${code ? `<div class="pcbcode"><small>Your demo code</small><b>${code}</b></div>${href ? `<a class="btn sm" href="${href}" target="_blank" rel="noopener">View on PCB Shop</a>` : ""}` : ok ? `<button class="btn pri" data-a="pcbClaim" data-v="${k}">Claim reward</button>` : `<div class="pcbl"><i style="width:${Math.min(100, Math.round(x / need * 100))}%"></i></div><small class="mute">${(need - x).toLocaleString()} XP to go</small>`}${!code && href ? `<a class="pcbv" href="${href}" target="_blank" rel="noopener">See it on the PCB Shop ↗</a>` : ""}</div></article>`; }).join("")}</div>
-  <div class="note" style="margin-top:14px"><b>Demo rewards.</b> Claiming gives a sample code only: no real order is placed. The PCB Shop button opens the official store.</div>
-  <h3 style="margin:20px 0 8px">How to earn XP</h3><div class="pcbe">${[["Batter, bowler and catches challenges", `${CXP} XP for every challenge point`], ["Daily trivia", "10 XP a right answer, 25 XP bonus for 5/5"], ["Match day squad", "Your XI's points as XP, plus 50 XP for each top batter or bowler call"], ["Predict Six", "25 XP for each winner you call"], ["Kit Quiz", "10 XP a kit"]].map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`).join("")}</div>`;
+    ${code ? `<div class="pcbcode"><small>Your demo code</small><b>${code}</b></div>${href ? `<a class="btn sm" href="${href}" target="_blank" rel="noopener">View on PCB Shop</a>` : ""}` : ok ? `<button class="btn pri" data-a="pcbClaim" data-v="${k}">Redeem for ${need.toLocaleString()} XP</button>` : `<div class="pcbl"><i style="width:${Math.min(100, Math.round(x / need * 100))}%"></i></div><small class="mute">${(need - x).toLocaleString()} XP to go</small>`}${!code && href ? `<a class="pcbv" href="${href}" target="_blank" rel="noopener">See it on the PCB Shop ↗</a>` : ""}</div></article>`; }).join("")}</div>
+  <div class="note" style="margin-top:14px"><b>Demo rewards.</b> Redeeming spends XP from your balance and gives a sample code only: no real order is placed. The PCB Shop button opens the official store.</div>
+  <h3 style="margin:20px 0 8px">How to earn XP</h3><div class="pcbe">${[["Match day squad", "Every match, by your rank: up to 300 XP"], ["League squad", "Every round, by your rank: up to 800 XP, plus up to 5,000 at season end"], ["Challenges + trivia", "Every round, by your rank: up to 300 XP, plus 2 XP a trivia answer"], ["Everyone who plays", "Small XP just for taking part"]].map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`).join("")}</div><p style="margin-top:10px"><a class="btn sm" href="#how">Full XP rules</a></p>`;
 }
 function vRewards() {
-  const x = xp(), lvl = level(x), into = x % 500, tab = ui.rw || "shop", bl = badgesList(), got = bl.filter(b => b[3]).length;
+  const x = xpEarned(), bal = xpBal(), lvl = level(x), into = x % 500, tab = ui.rw || "shop", bl = badgesList(), got = bl.filter(b => b[3]).length;
   const tabs = [["shop", "PCB Shop"], ["badges", "Badges"], ["coll", "Collectibles"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-a="rw" data-v="${k}">${l}</button>`).join("");
   let body = "";
-  if (tab === "shop") body = pcbHTML(x);
+  if (tab === "shop") body = pcbHTML(bal, x);
   else if (tab === "badges") body = `<p class="mute" style="margin:0 0 12px">${got} of ${bl.length} earned.</p><div class="bgrid">${bl.map(([k, n, how, on], i) => `<button class="bcell${on ? "" : " off"}" data-a="badge" data-v="${k}" aria-label="${esc(n)}: ${on ? "earned" : "locked"}. ${esc(how)}">${badgeSvg(k, i, on)}<b>${esc(n)}</b><small>${esc(how)}</small></button>`).join("")}</div>`;
   else body = `<p class="mute" style="margin:0 0 12px">One PSL 11 card unlocks with every level. Commons first, legends last.</p><div class="cgrid">${cardsOrder().map(c => { const own = lvl >= c.need; return `<button class="ccell r-${c.rar.toLowerCase()}${own ? "" : " lock"}" ${own ? `data-a="player" data-v="${c.id}"` : "disabled"} aria-label="${esc(P[c.id].name)}, ${c.rar}${own ? "" : ", unlocks at level " + c.need}">${card11(c.id)}<span class="rar">${c.rar}</span>${own ? "" : `<span class="need">Level ${c.need}</span>`}</button>`; }).join("")}</div>`;
   return banner("Rewards", "Turn your XP into an HBL PSL ticket and Pakistan cricket gear from the PCB Shop.", ["KK"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">
@@ -2925,6 +2937,51 @@ function pvAct(a, v, el) {
   return false;
 }
 
+/* ---------- v7.29: XP by leaderboard rank (percentile bands), redeemable balance ---------- */
+const XPB = { md: [300, 200, 150, 100, 60, 25], lg: [800, 500, 400, 250, 150, 50], cx: [300, 200, 150, 100, 60, 20] }, XPEND = [5000, 3000, 2000, 1000];
+const BANDS = ["Top 1%", "Top 5%", "Top 10%", "Top 25%", "Top 50%", "Played"];
+const bandOf = (rank, n) => { const p = (rank - 1) / n; return p < .01 ? 0 : p < .05 ? 1 : p < .1 ? 2 : p < .25 ? 3 : p < .5 ? 4 : 5; };
+function rankMap(list) { const s = [...list].sort((a, b) => b.v - a.v), out = {}; s.forEach((r, i) => { out[r.id] = { rank: i && s[i - 1].v === r.v ? out[s[i - 1].id].rank : i + 1, v: r.v, n: s.length }; }); return out; }
+const roundDone = (r, upTo) => Math.max(...PSL.roundFx(r).map(f => f.no)) <= upTo;
+function xpLedger(upTo) {
+  const key = upTo + "|" + S.played + "|" + JSON.stringify([S.md, S.cx, Object.keys(S.hist), S.tv]);
+  if (xpLedger.c && xpLedger.c.k === key) return xpLedger.c.v;
+  const L = {}, add = (id, k, x) => { const o = L[id] || (L[id] = { lg: 0, end: 0, md: 0, cx: 0, tv: 0, mdBy: {}, lgBy: {}, cxBy: {} }); o[k] += x; return o; };
+  const real = upTo === S.played, ss = {}; PSL.SAMPLES.forEach(s => ss[s.id] = PSL.sampleSeason(s, upTo));
+  for (let r = 1; r <= NR; r++) {
+    if (!roundDone(r, upTo)) continue;
+    const list = PSL.SAMPLES.map(s => ({ id: s.id, v: ss[s.id].byR[r - 1] || 0 }));
+    if (real && S.hist[r]) { const m = myRound(r); if (m) list.push({ id: "me", v: m.total }); }
+    Object.entries(rankMap(list)).forEach(([id, o]) => { const x = XPB.lg[bandOf(o.rank, o.n)]; add(id, "lg", x).lgBy[r] = { ...o, x }; });
+  }
+  if (upTo >= NM) { const list = PSL.SAMPLES.map(s => ({ id: s.id, v: ss[s.id].total })); if (real && lockedRounds().length) list.push({ id: "me", v: myTotal() }); Object.entries(rankMap(list)).forEach(([id, o]) => { const b = bandOf(o.rank, o.n); if (b < 4) add(id, "end", XPEND[b]); }); }
+  for (let no = 1; no <= upTo; no++) {
+    const list = []; PSL.SAMPLES.forEach(s => { const x = PSL.sampleMD(s, no); if (x) list.push({ id: s.id, v: PSL.mdScore(x, no) }); });
+    if (real) { const e = S.md[no]; if (e && e.xi && e.xi.length === 11) list.push({ id: "me", v: PSL.mdScore(e, no) }); }
+    Object.entries(rankMap(list)).forEach(([id, o]) => { const x = XPB.md[bandOf(o.rank, o.n)]; add(id, "md", x).mdBy[no] = { ...o, x }; });
+  }
+  for (let r = 1; r <= NR; r++) {
+    if (!roundDone(r, upTo)) continue;
+    const nos = PSL.roundFx(r).map(f => f.no), list = PSL.SAMPLES.map(s => ({ id: s.id, v: sum(nos.map(no => cxMatchPts(no, sampleCx(s, no)).total)) }));
+    if (real && nos.some(no => (S.cx || {})[no])) list.push({ id: "me", v: sum(nos.map(no => (S.cx || {})[no] ? cxMatchPts(no).total : 0)) });
+    Object.entries(rankMap(list)).forEach(([id, o]) => { const x = XPB.cx[bandOf(o.rank, o.n)]; add(id, "cx", x).cxBy[r] = { ...o, x }; });
+  }
+  PSL.SAMPLES.forEach(s => { let t = 0; for (let no = 1; no <= upTo; no++) t += Math.round(sampleCx(s, no).triv / 5); add(s.id, "tv", t); });
+  if (real) add("me", "tv", trivXP());
+  Object.values(L).forEach(o => o.total = o.lg + o.end + o.md + o.cx + o.tv);
+  xpLedger.c = { k: key, v: L }; return L;
+}
+const xpOf = (id, upTo) => xpLedger(upTo)[id] || { lg: 0, end: 0, md: 0, cx: 0, tv: 0, total: 0, mdBy: {}, lgBy: {}, cxBy: {} };
+function xpEarned() {
+  let x = xpOf("me", S.played).total;
+  Object.entries(S.md).forEach(([no, e]) => { no = +no; if (no <= S.played && e.xi && e.xi.length === 11) { const m = PSL.sim(no); if (e.bat && e.bat === m.topBat) x += 20; if (e.bowl && e.bowl === m.topBowl) x += 20; } });
+  Object.entries(S.pred).forEach(([no, t]) => { if (+no <= S.played && PSL.sim(+no).winner === t) x += 10; });
+  Object.values(S.quiz).forEach(q => x += (q.score || 0) * 5);
+  return x;
+}
+const xpBal = () => Math.max(0, xpEarned() - (S.xpSpent || 0));
+const xpCell = (x, band, pre = "") => `<td class="r xpc"><b>${x ? "+" + x.toLocaleString() : "–"}</b>${band != null ? `<small>${pre}${BANDS[band]}</small>` : ""}</td>`;
+
 /* ---------- my team ---------- */
 function shortName(p) { const n = p.name; if (n.length <= 12) return n; const w = n.split(" "), last = w[w.length - 1], s2 = w[0][0] + ". " + last; return s2.length <= 13 ? s2 : last; }
 const ph = r => "_" + r;
@@ -3098,7 +3155,7 @@ function vMatchday() {
   const f = ui.mdf || "open";
   const nos = FX.map(x => x.no).filter(no => f === "all" || (f === "open" ? no > S.played : no <= S.played));
   const x = xp();
-  return banner("Match day", `A game for every match. Rs ${R.mdBudget}m for an XI from both squads, at most ${R.mdSideCap} from one side and ${R.mdMarquee} marquee stars, priced Rs 8m and up (unlock more for Rs 10 each). Captain 2x, vice-captain 1.5x. Level ${level(x)} · ${x} XP.`, ["LQ", "HK", "MS"], [["open", "Open"], ["done", "Finished"], ["all", "All"]].map(([k, l]) => `<button class="${f === k ? "on" : ""}" data-a="mdf" data-v="${k}">${l}</button>`).join("")) + `<section class="band" style="padding-top:6px"><div class="wrap"><div class="ml">${nos.map(mcard).join("") || `<div class="empty">Nothing here yet.</div>`}</div></div></section>`;
+  return banner("Match day", `A game for every match. Rs ${R.mdBudget}m for an XI from both squads, at most ${R.mdSideCap} from one side and ${R.mdMarquee} marquee stars, priced Rs 8m and up (unlock more for Rs 10 each). Captain 2x, vice-captain 1.5x. XP by your rank every match. ${x.toLocaleString()} XP to spend.`, ["LQ", "HK", "MS"], [["open", "Open"], ["done", "Finished"], ["all", "All"]].map(([k, l]) => `<button class="${f === k ? "on" : ""}" data-a="mdf" data-v="${k}">${l}</button>`).join("")) + `<section class="band" style="padding-top:6px"><div class="wrap"><div class="ml">${nos.map(mcard).join("") || `<div class="empty">Nothing here yet.</div>`}</div></div></section>`;
 }
 function mdNeedOK(xi, id) { const c = PSL.count([...xi, id]), m = R.xiMin; const need = sum(ROLES.map(r => Math.max(0, m[r] - c[r]))); return need <= 11 - xi.length - 1; }
 function mdCanAdd(no, id) {
@@ -3246,7 +3303,7 @@ function walletFx(amt, from) {
   });
 }
 function freeLink(no) {
-  return `<a class="card freel" href="#challenges"><span class="chip lime">Free</span><b>Batter, bowler and catches challenges</b><small>Sixes, strike rate, wickets, economy and catches modes. 10 XP a point and a leaderboard of their own. ${no > S.played ? "Picks for this match lock at the toss." : "See how the picks went."}</small><span class="go">${ico("arrow", 18)}</span></a>`;
+  return `<a class="card freel" href="#challenges"><span class="chip lime">Free</span><b>Batter, bowler and catches challenges</b><small>Sixes, strike rate, wickets, economy and catches modes, with a leaderboard of their own and XP every round. ${no > S.played ? "Picks for this match lock at the toss." : "See how the picks went."}</small><span class="go">${ico("arrow", 18)}</span></a>`;
 }
 function mdAuto(no) {
   const f = FX[no - 1], e = S.md[no], keep = [...e.xi], rnd = PSL.rng(Date.now() % 1e9);
@@ -3344,16 +3401,18 @@ function vLeagues() {
   let body = "";
   if (lb === "league") {
     const all = table(lbUpTo()), me = all.find(r => r.id === "me"), sp = ui.lgs || "overall";
-    const rows = sp === "fav" && fav ? all.filter(r => r.fav === fav).map((r, i) => ({ ...r, rank: i + 1 })) : all;
+    const rows = sp === "fav" && fav ? all.filter(r => r.fav === fav).map((r, i) => ({ ...r, rank: i + 1 })) : all, lgR = Math.max(0, ...Array.from({ length: NR }, (_, i) => i + 1).filter(r => roundDone(r, lbUpTo())));
     body = `<div class="row cxbh"><p class="mute">${me && S.played ? `You're <b>${ord(me.rank)}</b> of ${all.length} overall.` : lbDemo() ? `After round ${fxRound(DEMO_N)} (sample).` : "Overall and your club's supporters."}</p>${segs("lgs", [["overall", "Overall"], ...(fav ? [["fav", `${tn(fav)} fans`]] : [])])}</div>
-    ${rows.length ? `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th>#</th><th>Manager</th><th class="r hm">Last round</th><th class="r">Points</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.id === "me" ? "me" : ""}" ${r.id === "me" ? 'data-a="go" data-v="points"' : `data-a="rival" data-v="${r.id}" tabindex="0" role="button" aria-label="See ${esc(r.team)}"`}><td>${rk(r)}</td><td>${mgr(r)}</td><td class="r hm">${r.last}</td><td class="r g" style="font-size:22px">${fmt(r.total)}</td></tr>`).join("")}</tbody></table></div></div>` : `<div class="empty">No teams yet.</div>`}
+    ${rows.length ? `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th>#</th><th>Manager</th><th class="r hm">Last round</th><th class="r">Points</th><th class="r">XP</th></tr></thead><tbody>${rows.map(r => { const l = xpOf(r.id, lbUpTo()), lb = l.lgBy[lgR]; return `<tr class="${r.id === "me" ? "me" : ""}" ${r.id === "me" ? 'data-a="go" data-v="points"' : `data-a="rival" data-v="${r.id}" tabindex="0" role="button" aria-label="See ${esc(r.team)}"`}><td>${rk(r)}</td><td>${mgr(r)}</td><td class="r hm">${r.last}</td><td class="r g" style="font-size:22px">${fmt(r.total)}</td>${xpCell(l.lg + l.end, lb ? bandOf(lb.rank, lb.n) : null, lb ? `Rd ${lgR}: ` : "")}</tr>`; }).join("")}</tbody></table></div></div>` : `<div class="empty">No teams yet.</div>`}
     ${!me ? `<div class="note" style="margin-top:12px">You're not on the table yet. <a href="#team">Build your league squad</a> before the next deadline.</div>` : ""}${!fav ? `<p class="mute" style="font-size:14px;margin-top:10px"><button class="btn sm" data-a="profile">Pick the team you support</button> to get a supporters' league.</p>` : ""}`;
   } else if (lb === "md") {
     const sp = ui.mds || "season", rows = mdBoard(sp), me = rows.find(r => r.id === "me");
     body = `<div class="row cxbh"><p class="mute">${sp === "last" ? `Match ${lbUpTo()}: ${tn(FX[lbUpTo() - 1].h)} v ${tn(FX[lbUpTo() - 1].a)}${lbDemo() ? " (sample)" : ""}.` : lbDemo() ? `First ${DEMO_N} matches (sample).` : "Total of every match day XI this season."}${me ? ` You're <b>${ord(me.rank)}</b> of ${rows.length}.` : ""}</p>${segs("mds", [["season", "Season"], ["last", "Last match"]])}</div>
-    ${true ? `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th>#</th><th>Manager</th><th class="r hm">Matches</th><th class="r">Points</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td>${rk(r)}</td><td>${mgr(r)}</td><td class="r hm">${r.n}</td><td class="r g" style="font-size:22px">${fmt(Math.round(r.total))}</td></tr>`).join("")}</tbody></table></div></div>` : `<div class="empty">No matches played yet. The match day leaderboard starts after match 1.</div>`}
+    ${true ? `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th>#</th><th>Manager</th><th class="r hm">Matches</th><th class="r">Points</th><th class="r">XP</th></tr></thead><tbody>${rows.map(r => { const l = xpOf(r.id, lbUpTo()), b = sp === "last" ? l.mdBy[lbUpTo()] : null; return `<tr class="${r.id === "me" ? "me" : ""}"><td>${rk(r)}</td><td>${mgr(r)}</td><td class="r hm">${r.n}</td><td class="r g" style="font-size:22px">${fmt(Math.round(r.total))}</td>${xpCell(sp === "last" ? (b ? b.x : 0) : l.md, b ? bandOf(b.rank, b.n) : null)}</tr>`; }).join("")}</tbody></table></div></div>` : `<div class="empty">No matches played yet. The match day leaderboard starts after match 1.</div>`}
     ${!me ? `<div class="note" style="margin-top:12px">You're not on this board yet. <a href="#matchday">Pick a match day XI</a>.</div>` : ""}`;
   } else body = cxBoardHTML(ui.chs || "season");
+  if (lb === "league") body += `<p class="mute" style="font-size:13px;margin-top:8px">League XP is paid after every round by your rank band: Top 1% 800 · Top 5% 500 · Top 10% 400 · Top 25% 250 · Top 50% 150 · everyone who played 50. Season-end bonus up to 5,000. <a href="#how">How XP works</a></p>`;
+  if (lb === "md") body += `<p class="mute" style="font-size:13px;margin-top:8px">Match day XP is paid after every match by your rank band: Top 1% 300 · Top 5% 200 · Top 10% 150 · Top 25% 100 · Top 50% 60 · everyone who played 25. <a href="#how">How XP works</a></p>`;
   return banner("Leaderboards", sub, ["IU", "LQ"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">${demoNote()}<div class="pvstrip"><span class="pvic">${PVI.my}</span><span><b>Play with friends</b><small>Your own table for the season or for one match.</small></span><div class="row"><button class="btn sm" data-a="pvNew" data-v="league">${PVI.league}Friends League</button><button class="btn sm" data-a="pvNew" data-v="room">${PVI.room}Match Day Room</button><button class="btn sm" data-a="pvJoin" data-v="league">${PVI.join}Join</button></div></div><a class="rdxbar" href="#rewards">${coin("sm")}<span><b>${xp().toLocaleString()} XP</b><small>Turn it into a PSL ticket or PCB Shop gear</small></span><em>Redeem XP ${ico("arrow", 16)}</em></a>${body}<p class="mute" style="font-size:13px;margin-top:12px">The other managers are sample teams, scored by the same simulation on this device.</p></div></section>`;
 }
 
@@ -3379,19 +3438,56 @@ function vQuiz() {
 /* ---------- how to play, more ---------- */
 function vHow() {
   const pts = [["Playing in the XI", "+1"], ["Every 10 runs", "+1"], ["Strike rate, 10 balls or more", "+3 over 200, +2 over 175, +1 over 150, −1 under 110, −2 under 100"], ["Each wicket", "+3"], ["Each maiden", "+1"], ["Economy, 2 overs or more", "+2 under 6, +1 up to 8, −1 over 10, −2 over 12"], ["Catch, stumping or run out", "+1 each"], ["Three most influential players", "+3, +2, +1"]];
-  return banner("How to play", "Two games in one. The season league runs all PSL long; Match day is a fresh game every fixture.", ["PZ"], `<button data-a="obShow">Watch the intro</button>`) + `<section class="band how" style="padding-top:8px"><div class="wrap" style="max-width:860px">
-  <h3>Your squad</h3><p>Fifteen players for Rs ${R.budget}m: 2 keepers, 5 batters, 4 all-rounders and 4 bowlers, with at most ${R.teamCap} from one team. Stars cost Rs 9.5m and the cheapest players Rs 5.5m, so four stars is the most you can fit.</p>
-  <h3>Your eleven</h3><p>Eleven start each round, with at least 1 keeper, 3 batters, 1 all-rounder and 3 bowlers. Your captain scores double; if he doesn't play, your vice-captain does. If a starter doesn't play, the first bench player who did comes on, as long as the eleven still fits the rules. A spare all-rounder can cover a bowler.</p>
-  <h3>Rounds and deadlines</h3><p>The league is ${NR} rounds of 3 to 5 matches. Your team locks at the toss of each round's first match. Most teams play once a round; some play twice and some not at all, so look for the "2 games" tags.</p>
-  <h3>Transfers</h3><p>Unlimited and free until your first round locks. After that each round brings ${R.freeTransfers} free transfers, and unused ones carry over. Each extra transfer costs Rs ${R.extraTransferFee} from your Rs 1,000 wallet.</p>
-  <h3>Chips</h3><p>Three chips, one use each, one per round: <b>Triple captain</b> (captain scores 3x), <b>Bench boost</b> (all 15 score) and <b>Wildcard</b> (unlimited free transfers for a round).</p>
-  <h3>How players score</h3><table>${pts.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>
-  <h3>Match day</h3><p>Build an eleven from the two squads for Rs ${R.mdBudget}m, at most ${R.mdSideCap} from one side and ${R.mdMarquee} marquee stars (players priced Rs 8m and up). Captain scores double, vice-captain 1.5 times. Pick the top run scorer and best bowler for 50 XP each. Your points become XP, and every 500 XP is a new level.</p>
-  <h3>About this replay</h3><p>This is a replay of the PSL 11 calendar. Squads and prices follow PSL PLAY. Match results are simulated on this device with the same seed for everyone, so they are not the real results. Your team is saved in this browser.</p>
-  <div class="row" style="margin-top:20px"><a class="btn pri" href="#team">Build your team</a><a class="btn" href="#home">Back home</a></div></div></section>`;
+  const toc = [["h-league", "League squad"], ["h-score", "Scoring"], ["h-md", "Match day squad"], ["h-ch", "Challenges"], ["h-lb", "Leaderboards"], ["h-xp", "XP"], ["h-rw", "Rewards"], ["h-wallet", "Wallet"]];
+  const xpRows = BANDS.map((b, i) => `<tr><td>${b}</td><td>${XPB.md[i]}</td><td>${XPB.lg[i]}</td><td>${XPB.cx[i]}</td></tr>`).join("");
+  return banner("How to play", "Rules, points, XP and rewards: everything in one place.", ["PZ"], `<button data-a="obShow">Watch the intro</button>`) + `<section class="band how" style="padding-top:8px"><div class="wrap" style="max-width:880px">
+  <nav class="htoc" aria-label="On this page">${toc.map(([id, l]) => `<a href="#how" data-a="howGo" data-v="${id}">${l}</a>`).join("")}</nav>
+  <div class="hcards"><div><b>League squad</b><small>15 players, all season, round by round.</small></div><div><b>Match day squad</b><small>A fresh XI for one match.</small></div><div><b>Challenges</b><small>Free picks every match: batters, bowlers, catches.</small></div></div>
+
+  <h2 id="h-league">League squad</h2>
+  <h3>Your squad</h3><p>Fifteen players for Rs ${R.budget}m: 2 keepers, 5 batters, 4 all-rounders and 4 bowlers, with at most ${R.teamCap} from one team. Prices run from Rs 5.5m to Rs 9.5m.</p>
+  <h3>Your eleven</h3><p>Eleven start each round, with at least 1 keeper, 3 batters, 1 all-rounder and 3 bowlers. Your captain scores double; if he doesn't play, your vice-captain does. Super subs (SS1, SS2) come on first for any starter who didn't play, then the rest of the bench in order.</p>
+  <h3>Rounds and deadlines</h3><p>${NR} rounds of 3 to 5 matches. Your team locks at the toss of each round's first match.</p>
+  <h3>Transfers</h3><p>Unlimited and free until round 1 locks. After that each round brings ${R.freeTransfers} free transfers; each extra one costs Rs ${R.extraTransferFee} from your wallet.</p>
+  <h3>Chips</h3><p>One use each per season, one per round: <b>Triple captain</b> (captain scores 3x), <b>Bench boost</b> (all 15 score) and <b>Wildcard</b> (unlimited free transfers for a round). A chip plays when the round locks, and you can cancel it until then.</p>
+
+  <h2 id="h-score">How players score</h2><p>The same points count in the League squad and the Match day squad.</p><table>${pts.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>
+
+  <h2 id="h-md">Match day squad</h2>
+  <p>A new game every match. Build an XI from the two squads for Rs ${R.mdBudget}m, at most ${R.mdSideCap} from one side. Captain scores 2x, vice-captain 1.5x.</p>
+  <ul><li><b>Marquee players</b> are priced Rs 8m and up. ${R.mdMarquee} are included; unlock another slot for Rs 10 from your wallet. Unused slots are refunded.</li>
+  <li><b>Super subs</b>: up to 2 for Rs 30 each. They swap in automatically at the toss for anyone not in the line-up.</li>
+  <li><b>Submit XI</b> locks your team until the toss. After the toss you can swap line-up players for Rs 100 each until the first ball.</li>
+  <li>Call the match's <b>top batter and top bowler</b> for 20 XP each.</li></ul>
+
+  <h2 id="h-ch">Challenges</h2>
+  <p>Free for every match. Pick a mode and 3 players; picks lock at the toss.</p>
+  <table><tr><td><b>Batter · Sixes</b></td><td>2 sixes +1 · 3 +2 · 4 +3 · 5+ +5</td></tr><tr><td><b>Batter · Strike rate</b> (10+ balls)</td><td>130+ +1 · 150+ +2 · 175+ +3 · 200+ +5</td></tr><tr><td><b>Bowler · Wickets</b></td><td>1 wicket +1 · 2 +2 · 3 +3 · 4+ +5</td></tr><tr><td><b>Bowler · Economy</b> (2+ overs)</td><td>under 8 +1 · under 7 +2 · under 6 +3 · under 5 +5</td></tr><tr><td><b>Catches</b></td><td>1 catch +1 · 2 +2 · 3+ +3</td></tr></table>
+
+  <h2 id="h-lb">Leaderboards</h2>
+  <p>Three public leaderboards, each with its own points: <b>League squad</b> (season points), <b>Match day squad</b> (each match's XI) and <b>Challenges</b> (challenge points). With friends, make a <b>Friends League</b> for the season or a <b>Match Day Room</b> for one match under My Leagues.</p>
+
+  <h2 id="h-xp">XP: how you earn it</h2>
+  <p>Points decide your rank. <b>Your rank decides your XP.</b> After every match (Match day) or round (League, Challenges) you get XP for the band you finish in, compared with everyone who played. Everyone who takes part gets something; the best get the most.</p>
+  <div class="scroll"><table class="xpt"><thead><tr><th>Your rank</th><th>Match day<small>each match</small></th><th>League<small>each round</small></th><th>Challenges<small>each round</small></th></tr></thead><tbody>${xpRows}</tbody></table></div>
+  <ul><li><b>League season-end bonus</b>: Top 1% +5,000 · Top 5% +3,000 · Top 10% +2,000 · Top 25% +1,000.</li>
+  <li><b>Daily trivia</b>: 2 XP a right answer, +5 for 5/5.</li>
+  <li><b>Extras</b>: top batter or bowler call 20 XP each, Predict Six 10 XP a winner, Kit Quiz 5 XP a kit.</li>
+  <li>Free games pay the least, so the skill games always matter most. Money from your wallet never buys XP.</li></ul>
+  <h3>What a season can bring</h3>
+  <table><tr><td>Plays only the free challenges and trivia</td><td>~600–1,000 XP</td></tr><tr><td>Average player who plays everything</td><td>~4,500 XP</td></tr><tr><td>Good player, top 10%</td><td>~13,500 XP</td></tr><tr><td>Top 1%</td><td>~28,000 XP</td></tr></table>
+
+  <h2 id="h-rw">Rewards</h2>
+  <p>XP is a balance you spend. Redeem it on the Rewards page for an HBL PSL match ticket (1,000 XP) or Pakistan cricket gear from the PCB Shop, from the Test Hat (5,000 XP) to the Padded Jacket (20,000 XP). Redeeming takes the XP from your balance; your leaderboard points never change. Levels and collectible cards follow the XP you've earned in total, so spending never lowers your level.</p>
+
+  <h2 id="h-wallet">Wallet</h2>
+  <p>The wallet holds rupees for paid extras: extra transfers, marquee slots, super subs and swaps. It starts at Rs 1,000. It's a demo: no real money moves.</p>
+
+  <h2>About this replay</h2><p>A replay of the PSL 11 calendar. Squads and prices follow PSL PLAY. Match results and the other managers are simulated on this device with the same seed for everyone, so they are not the real results. Your team is saved in this browser.</p>
+  <div class="row" style="margin-top:20px"><a class="btn pri" href="#team">Build your team</a><a class="btn" href="#rewards">See rewards</a></div></div></section>`;
 }
 function vMore() {
-  const items = [["challenges", "Challenges", "Batter, bowler and catches picks for every match"], ["trivia", "Daily trivia", "Five questions a day, keep your streak"], ["rewards", "Rewards", "PSL ticket and PCB Shop gear for your XP"], ["intel", "Player intelligence", "Form, matchups and fixtures"], ["wallet", "Wallet", "Your game balance"], ["points", "Points", "Your score round by round"], ["stats", "Stats", "Every player, sorted your way"], ["private", "My Leagues", "Friends Leagues and Match Day Rooms"], ["leagues", "Leaderboards", "Where you rank"], ["predict", "Predict Six", "Call the next six winners"], ["quiz", "Kit Quiz", "Name the shirts, daily"], ["how", "How to play", "Rules and scoring"]];
+  const items = [["challenges", "Challenges", "Batter, bowler and catches picks for every match"], ["trivia", "Daily trivia", "Five questions a day, keep your streak"], ["rewards", "Rewards", "PSL ticket and PCB Shop gear for your XP"], ["intel", "Player intelligence", "Form, matchups and fixtures"], ["wallet", "Wallet", "Your game balance"], ["points", "Points", "Your score round by round"], ["stats", "Stats", "Every player, sorted your way"], ["private", "My Leagues", "Friends Leagues and Match Day Rooms"], ["leagues", "Leaderboards", "Where you rank"], ["predict", "Predict Six", "Call the next six winners"], ["quiz", "Kit Quiz", "Name the shirts, daily"], ["how", "How to play & XP rules", "Rules and scoring"]];
   const ac = S.acct, acct = `<div class="card acct" style="margin-bottom:14px">${avatar(S.profile.name || "You", ac ? ac.av || 0 : 0, 56)}<div class="who"><b>${esc(S.profile.name || "Guest manager")}</b><small>${ac && ac.in ? `Signed in${ac.method && ac.method !== "email" ? " with " + esc(ac.method) : ""} · demo` : "Not signed in · your team is saved on this device"}</small></div><div class="row">${ac && ac.in ? `<button class="btn sm" data-a="editProfile">Edit profile</button><button class="btn sm" data-a="signOut">Sign out</button>` : `<button class="btn sm pri" data-a="authGo" data-v="signup">Create account</button><button class="btn sm" data-a="authGo" data-v="login">Log in</button>`}</div></div>`;
   return banner("More", "", ["KK"]) + `<section class="band" style="padding-top:16px"><div class="wrap">${acct}<div class="lst card" style="padding:4px 14px"><button class="lrow" data-a="obShow" style="grid-template-columns:minmax(0,1fr) auto;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;min-height:60px;cursor:pointer"><span class="nm">Watch the intro<small>The four welcome screens again</small></span>${ico("arrow")}</button>${items.map(([k, l, d]) => `<a class="lrow" href="#${k}" style="grid-template-columns:minmax(0,1fr) auto;text-decoration:none;min-height:60px"><span class="nm">${l}<small>${d}</small></span>${ico("arrow")}</a>`).join("")}<button class="lrow" data-a="profile" style="grid-template-columns:minmax(0,1fr) auto;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;min-height:60px;cursor:pointer"><span class="nm">Profile<small>Your name, team name and club</small></span>${ico("arrow")}</button></div></div></section>`;
 }
@@ -3476,9 +3572,10 @@ document.addEventListener("click", ev => {
     case "tvNext": { const d = trivDay(); if (d.i >= 4) d.done = true; else d.i++; save(); render(); break; }
     case "rw": ui.rw = v; render(); break;
     case "lb": ui.lb = v; render(); break;
+    case "howGo": { ev.preventDefault(); const t = document.getElementById(v); t && t.scrollIntoView({ behavior: "smooth", block: "start" }); break; }
     case "t5": ui.t5 = v; render(); break;
     case "lbGo": ui.lb = v === "league" ? "league" : v; if (location.hash === "#leagues") render(); else location.hash = "#leagues"; break;
-    case "pcbClaim": { const r = PCBR.find(r => r[0] === v); if (!r || xp() < r[1]) break; S.rwc = S.rwc || {}; if (!S.rwc[v]) S.rwc[v] = `${v === "tix" ? "PSL" : "PCB"}-${v.toUpperCase()}-${String(seedOf((S.profile.name || "you") + v) % 9000 + 1000)}`; save(); toast(`${r[2]} claimed. Demo code ready.`); render(); break; }
+    case "pcbClaim": { const r = PCBR.find(r => r[0] === v); if (!r) break; S.rwc = S.rwc || {}; if (S.rwc[v]) break; if (xpBal() < r[1]) { toast(`You need ${(r[1] - xpBal()).toLocaleString()} more XP`); break; } if (!el.dataset.ok) { el.dataset.ok = 1; el.textContent = `Tap again to spend ${r[1].toLocaleString()} XP`; el.classList.add("arm"); break; } S.xpSpent = (S.xpSpent || 0) + r[1]; S.rwc[v] = `${v === "tix" ? "PSL" : "PCB"}-${v.toUpperCase()}-${String(seedOf((S.profile.name || "you") + v) % 9000 + 1000)}`; save(); toast(`${r[2]} redeemed for ${r[1].toLocaleString()} XP`); render(); break; }
     case "lbs": { const [k, x] = v.split(":"); ui[k] = x; render(); break; }
     case "chTab": ui.cht = v; if (v !== "play") ui.chf = null; render(); scrollTo(0, 0); break;
     case "cxOpen": cxStart(v); break;
