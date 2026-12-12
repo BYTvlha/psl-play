@@ -1656,6 +1656,20 @@ a>.ts{display:none}
  .rdxbar span:not(.coin){flex:1;display:grid;line-height:1.25}.rdxbar b{color:#E3FF00;font-size:16px}.rdxbar small{font-size:12px;opacity:.85}
  .rdxbar em{font-style:normal;display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:13px;background:#E3FF00;color:#083645;padding:7px 10px;border-radius:12px;white-space:nowrap}
 }
+/* danger button: white -> full red gradient on hover / press */
+.btn.dgr{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;color:var(--ink);border:1.5px solid rgba(229,57,53,.55);transition:color .2s,border-color .2s,transform .15s,box-shadow .25s}
+.btn.dgr svg{color:#E53935;transition:color .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.btn.dgr::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#FF6B5E 0%,#E53935 50%,#B71C1C 100%);opacity:0;transition:opacity .22s ease}
+.btn.dgr:hover,.btn.dgr:focus-visible,.btn.dgr:active{color:#fff;border-color:transparent;box-shadow:0 10px 24px -8px rgba(229,57,53,.6)}
+.btn.dgr:hover::before,.btn.dgr:focus-visible::before,.btn.dgr:active::before{opacity:1}
+.btn.dgr:hover svg,.btn.dgr:focus-visible svg,.btn.dgr:active svg{color:#fff;transform:rotate(-8deg) scale(1.08)}
+.btn.dgr:active{transform:scale(.98)}
+.btn.dgr:focus-visible{outline:2px solid #E53935;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn.dgr,.btn.dgr::before,.btn.dgr svg{transition:none}}
+.btn.dgr.arm{color:#fff;border-color:transparent;box-shadow:0 10px 24px -8px rgba(229,57,53,.6);animation:dgrPulse 1.4s ease-in-out infinite}
+.btn.dgr.arm::before{opacity:1}.btn.dgr.arm svg{color:#fff}
+@keyframes dgrPulse{0%,100%{box-shadow:0 10px 24px -8px rgba(229,57,53,.6)}50%{box-shadow:0 0 0 6px rgba(229,57,53,.18),0 10px 24px -8px rgba(229,57,53,.7)}}
+@media (prefers-reduced-motion:reduce){.btn.dgr.arm{animation:none}}
 
 </style>
 </head>
@@ -3146,7 +3160,7 @@ function openProfile() {
   <div class="fld"><label for="pc">Country</label><select class="inp" id="pc">${["Pakistan", "United Arab Emirates", "United Kingdom", "Saudi Arabia", "United States", "Canada", "Qatar", "Australia", "Other"].map(c => `<option ${pr.country === c ? "selected" : ""}>${c}</option>`).join("")}</select></div>
   <button class="btn pri" data-a="saveProfile">Save</button>
   <p class="mute" style="font-size:13px;margin:0">Saved in this browser only.</p>
-  <button class="btn ghost" data-a="wipe" style="margin-top:8px">Delete my team and start over</button>`);
+  <button class="btn ghost dgr" data-a="wipe" style="margin-top:8px"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete my team and start over</span></button>`);
 }
 
 /* ---------- render & routing ---------- */
@@ -3289,7 +3303,7 @@ document.addEventListener("click", ev => {
     case "profile": openProfile(); break;
     case "fav": document.querySelectorAll(".jgrid button").forEach(b => b.classList.toggle("on", b === el)); el.closest(".jgrid").dataset.fav = v; break;
     case "saveProfile": { const g = $(".jgrid"); S.profile = { name: $("#pn").value.trim(), team: $("#ptn").value.trim(), fav: (g && g.dataset.fav) || S.profile.fav, country: $("#pc").value }; closeSheet(); toast("Profile saved"); after(); break; }
-    case "wipe": if (el.dataset.ok) { S = Object.assign(fresh(), { theme: S.theme }); save(); closeSheet(); location.hash = "home"; render(); toast("Everything cleared"); } else { el.dataset.ok = 1; el.textContent = "Tap again to delete everything"; } break;
+    case "wipe": if (el.dataset.ok) { S = Object.assign(fresh(), { theme: S.theme }); save(); closeSheet(); location.hash = "home"; render(); toast("Everything cleared"); } else { el.dataset.ok = 1; el.classList.add("arm"); const sp = el.querySelector("span"); (sp || el).textContent = "Tap again to delete everything"; } break;
     case "theme": { const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches); S.theme = dark ? "light" : "dark";
       const flip = () => { applyTheme(); save(); shell(); };
       if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)); document.documentElement.dataset.vt = "theme"; const t = document.startViewTransition(flip); t.ready.then(() => document.documentElement.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`] }, { duration: 460, easing: "cubic-bezier(.2,.8,.2,1)", pseudoElement: "::view-transition-new(root)" })); t.finished.finally(() => delete document.documentElement.dataset.vt); }
