@@ -1670,6 +1670,19 @@ a>.ts{display:none}
 .btn.dgr.arm::before{opacity:1}.btn.dgr.arm svg{color:#fff}
 @keyframes dgrPulse{0%,100%{box-shadow:0 10px 24px -8px rgba(229,57,53,.6)}50%{box-shadow:0 0 0 6px rgba(229,57,53,.18),0 10px 24px -8px rgba(229,57,53,.7)}}
 @media (prefers-reduced-motion:reduce){.btn.dgr.arm{animation:none}}
+/* league top 5 */
+.card.t5{padding:16px;display:grid;gap:10px}
+.t5h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.t5h h3{font-size:20px;margin:0}.t5h small{color:var(--mute);font-size:13px}
+.t5h .seg button{padding:7px 12px;font-size:13px}
+.t5l{display:grid;gap:4px}
+.t5r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--surf)}
+.t5r img{width:28px;height:auto;flex:none}.t5k{width:28px;flex:none}
+.t5n{flex:1;min-width:0;display:grid;line-height:1.25}.t5n b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t5n small{color:var(--mute);font-size:12px}
+.t5v{font-family:Garp,Inter,sans-serif;font-size:22px}
+.t5r.me{background:var(--lj);color:#083645}.t5r.me small{color:#2E5866}
+.t5gap{text-align:center;color:var(--mute);line-height:.6;letter-spacing:3px}
+.t5go{justify-self:start;display:inline-flex;align-items:center;gap:6px}
 
 </style>
 </head>
@@ -2752,7 +2765,7 @@ function vTeam() {
       : `${!lineupOK() ? `<div class="note bad">Your eleven needs at least 1 keeper, 3 batters, 1 all-rounder, 3 bowlers and 1 emerging player, plus a captain and a vice-captain.</div>` : `<div class="note good">Your team is saved for round ${er || "–"}. Tap a player to make him captain or swap him with the bench.</div>`}${chemNote()}${saveBar()}`}
       </div>
       ${!building ? `<div class="card" style="padding:16px"><h3 style="margin-bottom:10px">Chips <span class="mute" style="font-family:Inter;font-size:14px">one each per season</span></h3><div class="chips">${[["tc", "Triple captain", "Captain scores 3x"], ["bb", "Bench boost", "Bench players score too"], ["wc", "Wildcard", "Unlimited free transfers"]].map(([k, l, d]) => { const used = S.chipsUsed[k], on = S.chipNext === k; return `<div class="chipc c-${k} ${on ? "on" : ""} ${used ? "used" : ""}"><span class="ico">${ico(k)}</span><b>${l}</b><small>${used ? "Played in round " + used : d}</small>${used ? "" : `<button class="btn sm ${on ? "dk" : ""}" data-a="chip" data-v="${k}" ${er ? "" : "disabled"}>${on ? "Cancel" : "Play"}</button>`}</div>`; }).join("")}</div><p class="mute" style="font-size:13px;margin:10px 0 0">One chip a round. It plays when round ${er || "–"} locks.</p></div>
-      <div class="card" style="padding:16px"><div class="kv tones"><div><small>Total</small><span class="g">${me ? me.total : 0}</span></div><div><small>Rank</small><span class="g">${me && S.played ? me.rank : "–"}</span></div><div><small>Last round</small><span class="g">${me ? me.last : 0}</span></div></div><div class="row" style="margin-top:12px"><a class="btn sm" href="#points">Points by round</a><a class="btn sm" href="#leagues">Leagues</a>${!S.profile.team ? `<button class="btn sm pri" data-a="profile">Name your team</button>` : ""}</div></div>` : ""}
+      <div class="card" style="padding:16px"><div class="kv tones"><div><small>Total</small><span class="g">${me ? me.total : 0}</span></div><div><small>Rank</small><span class="g">${me && S.played ? me.rank : "–"}</span></div><div><small>Last round</small><span class="g">${me ? me.last : 0}</span></div></div><div class="row" style="margin-top:12px"><a class="btn sm" href="#points">Points by round</a><button class="btn sm" data-a="lbGo" data-v="league">Leaderboards</button>${!S.profile.team ? `<button class="btn sm pri" data-a="profile">Name your team</button>` : ""}</div></div>${top5(tab)}` : ""}
     </div></div></div></section>`;
 }
 function removeP(id) {
@@ -3083,6 +3096,15 @@ function cxStart(k, go) {
   if (go && location.hash !== "#challenges") { location.hash = "#challenges"; setTimeout(() => { const fl = $(".cxflow"); fl && fl.scrollIntoView({ block: "start" }); }, 60); return; }
   render(); const fl = $(".cxflow"); fl && fl.scrollIntoView({ block: "start", behavior: "smooth" });
 }
+function top5(tab) {
+  const span = ui.t5 || "round", lr = lastRoundStarted();
+  const rows = span === "round" ? [...tab].sort((a, b) => b.last - a.last || (a.id === "me" ? -1 : 1)).map((r, i) => ({ ...r, rank: i + 1, v: r.last })) : tab.map(r => ({ ...r, v: r.total }));
+  const me = rows.find(r => r.id === "me"), top = rows.slice(0, 5), started = S.played > 0;
+  const row = r => `<div class="t5r${r.id === "me" ? " me" : ""}"><span class="rk${r.rank <= 3 ? " t" + r.rank : ""}">${r.rank}</span>${r.fav ? kit(r.fav) : `<span class="t5k"></span>`}<span class="t5n"><b>${esc(r.team)}</b><small>${esc(r.name)}</small></span><b class="t5v">${fmt(r.v)}</b></div>`;
+  return `<div class="card t5"><div class="t5h"><div><h3>League leaderboard</h3><small>${span === "round" ? (lr ? `Top 5 in round ${lr}` : "Top 5 this round") : "Top 5 this season"}</small></div><div class="seg">${[["round", "Round"], ["season", "Season"]].map(([k, l]) => `<button class="${span === k ? "on" : ""}" data-a="t5" data-v="${k}">${l}</button>`).join("")}</div></div>
+  ${started ? `<div class="t5l">${top.map(row).join("")}${me && me.rank > 5 ? `<div class="t5gap" aria-hidden="true">···</div>${row(me)}` : ""}</div>` : `<p class="mute" style="margin:6px 0 0;font-size:14px">The table fills up once round 1 is played. Here's how it starts:</p><div class="t5l">${top.map(row).join("")}</div>`}
+  <button class="btn sm t5go" data-a="lbGo" data-v="league">Full league leaderboard ${ico("arrow", 16)}</button></div>`;
+}
 function mdBoard(span) {
   const nos = span === "last" ? (S.played ? [S.played] : []) : Array.from({ length: S.played }, (_, i) => i + 1);
   const rows = PSL.SAMPLES.map(s => { let t = 0, n = 0; nos.forEach(no => { const x = PSL.sampleMD(s, no); if (x) { t += PSL.mdScore(x, no); n++; } }); return { id: s.id, name: s.name, team: s.team, fav: s.fav, total: t, n }; });
@@ -3231,7 +3253,8 @@ document.addEventListener("click", ev => {
     case "tvNext": { const d = trivDay(); if (d.i >= 4) d.done = true; else d.i++; save(); render(); break; }
     case "rw": ui.rw = v; render(); break;
     case "lb": ui.lb = v; render(); break;
-    case "lbGo": ui.lb = v; if (location.hash === "#leagues") render(); else location.hash = "#leagues"; break;
+    case "t5": ui.t5 = v; render(); break;
+    case "lbGo": ui.lb = v === "league" ? "league" : v; if (location.hash === "#leagues") render(); else location.hash = "#leagues"; break;
     case "pcbClaim": { const r = PCBR.find(r => r[0] === v); if (!r || xp() < r[1]) break; S.rwc = S.rwc || {}; if (!S.rwc[v]) S.rwc[v] = `${v === "tix" ? "PSL" : "PCB"}-${v.toUpperCase()}-${String(seedOf((S.profile.name || "you") + v) % 9000 + 1000)}`; save(); toast(`${r[2]} claimed. Demo code ready.`); render(); break; }
     case "lbs": { const [k, x] = v.split(":"); ui[k] = x; render(); break; }
     case "chTab": ui.cht = v; if (v !== "play") ui.chf = null; render(); scrollTo(0, 0); break;
