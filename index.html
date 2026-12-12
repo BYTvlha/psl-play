@@ -1469,6 +1469,35 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 @media (max-width:386px){.tabs a .tl{display:none}.tabs a .ts{display:inline}}
 @media (max-width:350px){.tabs a{padding:0 8px;min-width:40px}.tabs a.on{padding:0 11px}}
 @media (max-width:330px){.tabs a{padding:0 6px;min-width:36px}.tabs a svg{width:20px;height:20px}.tabs a.on{padding:0 9px;gap:5px}.tabs a.on span{font-size:12px}}
+/* v7.18 free 360 report */
+.ilr button .irt{flex:none;min-width:36px;height:28px;display:grid;place-items:center;border-radius:10px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.irt.r1{background:#E3FF00;color:#083645}.irt.r2{background:#4DD8FF;color:#083645}.irt.r3{background:#FFE7A3;color:#7A3200}.irt.r4{background:rgba(229,57,53,.14);color:#C62828}
+.ictx{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;background:var(--surf)}
+.ictx>span:last-child{display:grid;line-height:1.3}.ictx small{color:var(--mute);font-size:13px}
+.ivsb{display:flex;align-items:center;gap:6px}.ivsb img{width:34px;height:30px;object-fit:contain}.ivsb b{font-size:13px;opacity:.6}
+.iverd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#083645,#06507A 60%,#057BC1);color:#F8F4ED}
+.ivr{display:flex;align-items:center;gap:14px;grid-row:span 2;align-self:start}
+.ivr small{display:block;font-size:12.5px;opacity:.75}.ivr h3{font-size:24px;margin:2px 0 0;color:#fff}
+.iring{position:relative;width:84px;height:84px;flex:none;color:#F8F4ED}.iring svg{width:100%;height:100%}.iring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Garp,Inter,sans-serif;font-size:30px;color:#fff}
+.iverd ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14.5px;line-height:1.45}
+.imts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.imt .row{display:flex;justify-content:space-between;font-size:12.5px;opacity:.9;margin-bottom:5px}.imt .row b{font-weight:700}
+.imt i{display:block;height:6px;border-radius:99px;background:rgba(248,244,237,.18);overflow:hidden}.imt em{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4DD8FF,#E3FF00)}
+@media (max-width:760px){.iverd{grid-template-columns:1fr}.ivr{grid-row:auto}.imts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ifm{display:flex;gap:10px;align-items:flex-end;min-height:150px}
+.ifm>span{flex:1;max-width:84px;display:grid;justify-items:center;grid-template-rows:auto 90px auto auto;gap:4px}
+.ifm em{font-style:normal;font-weight:700;font-size:15px}
+.ifm i{align-self:end;width:100%;max-width:44px;border-radius:10px 10px 4px 4px;background:#4DD8FF}
+.ifm .hi i{background:#E3FF00;box-shadow:inset 0 0 0 1.5px rgba(8,54,69,.12)}.ifm .lo i{background:rgba(8,54,69,.18)}.ifm .neg i{background:#E57373}
+.ifm img{width:30px;height:26px;object-fit:contain}.ifm small{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.iop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.iop>div{padding:10px 12px;border-radius:14px;border:1px solid var(--line)}.iop small{display:block;font-size:12px;color:var(--mute)}.iop b{font-size:22px;font-family:Garp,Inter,sans-serif}.iop span{display:block;font-size:12px;color:var(--mute)}
+@media (max-width:600px){.iop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ivs span.on{box-shadow:inset 0 0 0 2px #057BC1}
+.btn.i360{width:100%;justify-content:center;margin:4px 0 10px;min-height:48px}
+.btn.i360 small{font-size:11px;font-weight:700;background:#E3FF00;color:#083645;padding:2px 7px;border-radius:99px;margin-left:4px}
+.ilr button span.irt{flex:0 0 auto;min-width:38px;padding:0 6px}
+.acts>.btn{min-width:0;white-space:normal;line-height:1.2;text-align:center}
 
 </style>
 </head>
@@ -1484,7 +1513,7 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 <main id="main"><section class="wrap"><div class="hero"><div class="ht"><h1>PSL PLAY<span>Loading the season…</span></h1></div></div></section></main>
 <footer class="foot"><div class="wrap">
   <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392" style="height:44px"><img class="logo d" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392" style="height:44px"></a>
-  <nav aria-label="Footer"><a href="#team">My team</a><a href="#points">Points</a><a href="#matchday">Match day</a><a href="#fixtures">Fixtures</a><a href="#stats">Stats</a><a href="#leagues">Leagues</a><a href="#predict">Predict Six</a><a href="#quiz">Kit Quiz</a><a href="#how">How to play</a></nav>
+  <nav aria-label="Footer"><a href="#team">League squad</a><a href="#matchday">Match day squad</a><a href="#points">Points</a><a href="#fixtures">Fixtures</a><a href="#stats">Stats</a><a href="#leagues">Leagues</a><a href="#predict">Predict Six</a><a href="#quiz">Kit Quiz</a><a href="#how">How to play</a></nav>
   <p>PSL 11 season replay. Squads, prices and PSL 10 stats from PSL PLAY. Match results and the other managers are simulated on this device and are not real. Your team is saved in this browser.</p>
 </div></footer>
 <nav class="tabs" id="tabs" aria-label="Sections"></nav>
@@ -2273,29 +2302,90 @@ function intelStats(id) {
   return { r, w, ct, bonus, games, pts, vs };
 }
 function teamStrength() { const s = {}; TK.forEach(t => { const top = PL.filter(p => p.t === t).sort((a, b) => b.price - a.price).slice(0, 11); s[t] = sum(top.map(p => p.price)); }); const v = Object.values(s).sort((a, b) => a - b); TK.forEach(t => s[t] = s[t] >= v[5] ? 3 : s[t] >= v[2] ? 2 : 1); return s; }
+/* ----- Player intelligence: free 360 report ----- */
+const BATTY = r => r !== "BOWL";
+function pGames(id) { const p = P[id], g = []; for (let no = 1; no <= S.played; no++) { const m = PSL.sim(no), x = m.perf[id]; if (!x) continue; const f = FX[no - 1]; g.push({ no, f, opp: f.h === p.t ? f.a : f.h, city: f.city, x, won: m.winner === p.t }); } return g; }
+function pAgg(gs) {
+  const a = { n: gs.length, r: 0, b: 0, f4: 0, s6: 0, inns: 0, outs: 0, hs: 0, o: 0, rc: 0, w: 0, ct: 0, pts: 0, best: null, f50: 0 };
+  gs.forEach(({ x }) => { a.r += x.r; a.b += x.b; a.f4 += x.f4; a.s6 += x.s6; if (x.bat) { a.inns++; if (x.out) a.outs++; } if (x.r >= 50) a.f50++; a.hs = Math.max(a.hs, x.r); a.o += x.o; a.rc += x.rc; a.w += x.w; a.ct += x.ct + x.st + x.ro; a.pts += x.pts; if (x.o && (!a.best || x.w > a.best[0] || (x.w === a.best[0] && x.rc < a.best[1]))) a.best = [x.w, x.rc]; });
+  a.avg = a.n ? a.pts / a.n : null; a.sr = a.b ? a.r / a.b * 100 : null; a.bavg = a.outs ? a.r / a.outs : null; a.eco = a.o ? a.rc / a.o : null; return a;
+}
+function teamProf() {
+  if (teamProf.k === S.played) return teamProf.v;
+  const v = {}; TK.forEach(t => v[t] = { n: 0, sc: 0, con: 0, wk: 0 }); const city = {}; let tot = 0, nn = 0;
+  for (let no = 1; no <= S.played; no++) { const m = PSL.sim(no), f = FX[no - 1]; [[f.h, f.a], [f.a, f.h]].forEach(([t, o]) => { v[t].n++; v[t].sc += m.i[t].runs; v[t].con += m.i[o].runs; v[t].wk += m.i[o].wk; }); const c = city[f.city] || (city[f.city] = { n: 0, first: 0 }); c.n++; c.first += m.i[m.first].runs; tot += m.i[f.h].runs + m.i[f.a].runs; nn += 2; }
+  teamProf.k = S.played; return teamProf.v = { t: v, city, avg: nn ? tot / nn : null };
+}
+function intelMatch(p) {
+  const sc = ui.intelScope; if (sc && sc.from && sc.from.startsWith("md-")) { const n = +sc.from.slice(3), f = FX[n - 1]; if (f && (f.h === p.t || f.a === p.t)) return n; }
+  for (let n = S.played + 1; n <= NM; n++) { const f = FX[n - 1]; if (f.h === p.t || f.a === p.t) return n; } return null;
+}
+function intelRate(id, no) {
+  const p = P[id], gs = pGames(id), f = no ? FX[no - 1] : null, opp = f ? (f.h === p.t ? f.a : f.h) : null, tp = teamProf(), str = teamStrength();
+  const last = pAgg(gs.slice(-3)), vs = pAgg(gs.filter(g => g.opp === opp)), at = pAgg(gs.filter(g => f && g.city === f.city));
+  const cap = v => Math.max(0, Math.min(1, v));
+  const f10 = (PSL.D.form[id] || []).filter(v => v != null);
+  const form = last.n ? cap(last.avg / 9) : f10.length ? cap(sum(f10) / f10.length / 11) : cap((p.price - 4) / 8);
+  const vsS = vs.n ? cap(vs.avg / 9) : .5, atS = at.n ? cap(at.avg / 9) : .5;
+  let mu = .5, muTxt = "";
+  if (opp) { const o = tp.t[opp]; if (o.n && tp.avg) { if (BATTY(p.role)) { mu = cap(.5 + (o.con / o.n - tp.avg) / 60); muTxt = `${tn(opp)} concede ${Math.round(o.con / o.n)} runs a match (league ${Math.round(tp.avg)})`; } else { mu = cap(.5 + (tp.avg - o.sc / o.n) / 60); muTxt = `${tn(opp)} score ${Math.round(o.sc / o.n)} runs a match (league ${Math.round(tp.avg)})`; } } else { mu = { 1: .68, 2: .5, 3: .34 }[str[opp]]; muTxt = `${tn(opp)} are ${{ 1: "one of the weaker sides", 2: "a mid-table side", 3: "one of the strongest sides" }[str[opp]]} on paper`; } }
+  const score = Math.round(100 * (.4 * form + .2 * vsS + .15 * atS + .25 * mu));
+  const label = score >= 68 ? "Strong pick" : score >= 52 ? "Solid pick" : score >= 38 ? "Risky" : "Avoid";
+  return { score, label, form, vsS, atS, mu, muTxt, last, vs, at, opp, f, gs };
+}
+function ring(v, lab) { const c = 2 * Math.PI * 34, col = v >= 68 ? "#9BD400" : v >= 52 ? "#4DD8FF" : v >= 38 ? "#F2A100" : "#E53935"; return `<div class="iring" role="img" aria-label="Rating ${v} out of 100, ${lab}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c * v / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/></svg><b>${v}</b></div>`; }
+const meter = (lab, v, note) => `<div class="imt"><div class="row"><span>${lab}</span><b>${Math.round(v * 100)}</b></div><i><em style="width:${Math.round(v * 100)}%"></em></i>${note ? `<small>${note}</small>` : ""}</div>`;
+const n1 = v => v == null ? "–" : (Math.round(v * 10) / 10).toString();
+function statGrid(a, role, empty) {
+  if (!a.n) return `<p class="mute" style="margin:0">${empty}</p>`;
+  const bat = `<span><small>Runs</small><b>${a.r}</b></span><span><small>Strike rate</small><b>${a.sr == null ? "–" : Math.round(a.sr)}</b></span>`, bowl = `<span><small>Wickets</small><b>${a.w}</b></span><span><small>Economy</small><b>${n1(a.eco)}</b></span>`;
+  return `<div class="ibd"><span><small>Games</small><b>${a.n}</b></span>${BATTY(role) ? bat + (role === "AR" ? bowl : "") : bowl + `<span><small>Runs</small><b>${a.r}</b></span>`}<span><small>Points a game</small><b>${n1(a.avg)}</b></span></div>`;
+}
 function vIntel() {
-  S.intel = S.intel || {};
-  const q = ui.iq || "", sc = ui.intelScope, list = PL.filter(p => p.avail && (!q || p.name.toLowerCase().includes(q.toLowerCase())) && (!sc || !sc.ids || sc.ids.includes(p.id))).sort((a, b) => seasonPts(b.id) - seasonPts(a.id) || b.price - a.price).slice(0, 30);
+  const q = ui.iq || "", sc = ui.intelScope, scMd = sc && sc.from && sc.from.startsWith("md-") ? +sc.from.slice(3) : null;
+  let list = PL.filter(p => p.avail && (!q || p.name.toLowerCase().includes(q.toLowerCase())) && (!sc || !sc.ids || sc.ids.includes(p.id)));
+  const rates = {}; list.forEach(p => rates[p.id] = intelRate(p.id, scMd && (FX[scMd - 1].h === p.t || FX[scMd - 1].a === p.t) ? scMd : intelMatch(p)).score);
+  list = list.sort((a, b) => scMd ? rates[b.id] - rates[a.id] : seasonPts(b.id) - seasonPts(a.id) || rates[b.id] - rates[a.id]).slice(0, 40);
   const id = ui.intelId && P[ui.intelId] ? ui.intelId : list[0] && list[0].id, p = P[id];
-  const side = `<div class="card ilist">${sc ? `<div class="iscope"><a class="iback" href="#${sc.from}">‹ ${sc.back}</a>${sc.ids ? `<span class="chip lime">${esc(sc.label)}</span><button class="btn sm" data-a="intelAll">Show all</button>` : `<span class="mute">All players</span>`}</div>` : ""}<label class="sr" for="iq">Search players</label><input class="inp" id="iq" placeholder="Search players (e.g. Shadab Khan)" value="${esc(q)}" data-in="iq"><div class="ilr">${list.map(x => `<button class="${x.id === id ? "on" : ""}" data-a="intelSel" data-v="${x.id}">${kit(x.t)}<span><b>${esc(x.name)}</b><small>${tn(x.t)} · ${RN[x.role]}</small></span>${S.intel[x.id] ? `<span class="chip lime">Open</span>` : `<span class="chip">Rs 50</span>`}</button>`).join("")}</div></div>`;
-  if (!p) return banner("Player intelligence", "Deeper numbers on every player.", ["HK"]) + `<section class="band"><div class="wrap">${side}</div></section>`;
-  const open = !!S.intel[id], st = intelStats(id), sp = selPct()[id] || 0, slug = PCSLUG[p.name], str = teamStrength();
-  const up = []; for (let no = S.played + 1; no <= NM && up.length < 5; no++) { const f = FX[no - 1]; if (f.h === p.t || f.a === p.t) up.push(f); }
-  const detail = `<article class="card idet${open ? "" : " locked"}"><div class="ihd">${slug ? pcut(slug, "icut") : `<span class="ikit">${kit(p.t)}</span>`}<div><span class="chip">${esc(TEAMS[p.t].name)}</span><h2>${esc(p.name)}</h2><p class="mute" style="margin:0">${RN[p.role]} · Rs ${fmt(p.price)}m${p.em ? " · Emerging" : ""}</p></div></div>
-    <div class="ikv tones"><div><small>Season points</small><span class="g">${st.pts}</span></div><div><small>Points a match</small><span class="g">${st.games ? (st.pts / st.games).toFixed(1) : "–"}</span></div><div><small>PSL 10 form</small><span class="g">${formSum(id)}</span></div><div><small>Picked by</small><span class="g">${sp}%</span></div></div>
-    <div class="isec"><h3>Last three games (PSL 10)</h3>${formBars(id)}</div>
-    <div class="isec"><h3>Points breakdown this season</h3><div class="ibd"><span><small>Runs</small><b>${st.r}</b></span><span><small>Wickets</small><b>${st.w}</b></span><span><small>Catches, stumpings, run-outs</small><b>${st.ct}</b></span><span><small>Match bonus</small><b>${st.bonus}</b></span><span><small>Games</small><b>${st.games}</b></span></div></div>
-    <div class="isec"><h3>Points against each team</h3>${Object.keys(st.vs).length ? `<div class="ivs">${Object.entries(st.vs).sort((a, b) => b[1] - a[1]).map(([t, v]) => `<span>${logo(t)}<b>${v}</b><small>${t}</small></span>`).join("")}</div>` : `<p class="mute">No games played yet this season.</p>`}</div>
-    <div class="isec"><h3>Next fixtures</h3>${up.length ? `<div class="ifx">${up.map(f => { const o = f.h === p.t ? f.a : f.h; return `<span class="fd d${str[o]}"><b>${f.h === p.t ? "v" : "@"} ${o}</b><small>R${f.round}</small></span>`; }).join("")}</div><p class="mute" style="font-size:13px;margin:8px 0 0">Colour shows how strong the other side is: lime easier, azure middle, blue harder.</p>` : `<p class="mute">No fixtures left.</p>`}</div>
-    ${open ? "" : `<div class="ilock"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>Unlock ${esc(p.name)}</h3><p>Rs 50 from your game wallet. You have Rs ${S.wallet.toLocaleString()}.</p><button class="btn pri" data-a="intelBuy" data-v="${id}" ${S.wallet < 50 ? "disabled" : ""}>Unlock for Rs 50</button><a class="lnk2" href="#wallet">Top up wallet</a></div></div>`}</article>`;
-  return banner("Player intelligence", "Form, matchups and fixtures for every player. Rs 50 each from your game wallet.", ["HK"]) + `<section class="band" style="padding-top:16px"><div class="wrap igrid">${side}${detail}</div></section>`;
+  const rc = v => v >= 68 ? "r1" : v >= 52 ? "r2" : v >= 38 ? "r3" : "r4";
+  const side = `<div class="card ilist">${sc ? `<div class="iscope"><a class="iback" href="#${sc.from}">‹ ${sc.back}</a>${sc.ids ? `<span class="chip lime">${esc(sc.label)}</span><button class="btn sm" data-a="intelAll">Show all</button>` : `<span class="mute">All players</span>`}</div>` : ""}<label class="sr" for="iq">Search players</label><input class="inp" id="iq" placeholder="Search players (e.g. Shadab Khan)" value="${esc(q)}" data-in="iq">${scMd ? `<p class="mute" style="font-size:13px;margin:8px 2px 0">Sorted by 360 rating for this match.</p>` : ""}<div class="ilr">${list.map(x => `<button class="${x.id === id ? "on" : ""}" data-a="intelSel" data-v="${x.id}">${kit(x.t)}<span><b>${esc(x.name)}</b><small>${tn(x.t)} · ${RN[x.role]}</small></span><span class="irt ${rc(rates[x.id])}" title="360 rating">${rates[x.id]}</span></button>`).join("")}</div></div>`;
+  if (!p) return banner("Player intelligence", "A free 360 report on every player.", ["HK"]) + `<section class="band"><div class="wrap">${side}</div></section>`;
+  const no = scMd && (FX[scMd - 1].h === p.t || FX[scMd - 1].a === p.t) ? scMd : intelMatch(p), R3 = intelRate(id, no), { f, opp, gs } = R3;
+  const all = pAgg(gs), sp = selPct()[id] || 0, slug = PCSLUG[p.name], str = teamStrength(), tp = teamProf(), a10 = p10(id);
+  const up = []; for (let n = S.played + 1; n <= NM && up.length < 5; n++) { const x = FX[n - 1]; if (x.h === p.t || x.a === p.t) up.push(x); }
+  const vsAll = {}; gs.forEach(g => vsAll[g.opp] = (vsAll[g.opp] || 0) + g.x.pts);
+  const reasons = [];
+  if (R3.last.n) reasons.push(`${R3.last.avg >= 6 ? "In form" : R3.last.avg >= 3 ? "Steady" : "Out of form"}: ${n1(R3.last.avg)} points a game over his last ${R3.last.n}.`);
+  else { const f10 = (PSL.D.form[id] || []).filter(v => v != null); reasons.push(f10.length ? `No PSL 11 games yet. Last three in PSL 10: ${f10.join(", ")} points.` : `No recent games on record yet.`); }
+  if (opp) reasons.push(R3.vs.n ? `Against ${tn(opp)}: ${n1(R3.vs.avg)} points a game in ${R3.vs.n} game${R3.vs.n > 1 ? "s" : ""}${BATTY(p.role) ? `, ${R3.vs.r} runs` : ""}${R3.vs.w ? `, ${R3.vs.w} wickets` : ""}.` : `Hasn't faced ${tn(opp)} yet this season.`);
+  if (R3.muTxt) reasons.push(R3.muTxt + (BATTY(p.role) ? (R3.mu >= .5 ? ": good news for batters." : ": a tough attack for batters.") : (R3.mu >= .5 ? ": a chance for bowlers." : ": a strong batting side for bowlers.")));
+  if (f) reasons.push(R3.at.n ? `At ${f.city}: ${n1(R3.at.avg)} points a game in ${R3.at.n} game${R3.at.n > 1 ? "s" : ""}.` : `First game at ${f.city} this season.`);
+  const ctx = f ? `<div class="ictx"><span class="chip lime">Match ${no}</span><span class="ivsb">${logo(p.t)}<b>v</b>${logo(opp)}</span><span><b>${tn(p.t)} v ${tn(opp)}</b><small>${f.city} · ${PSL.when(f.ts)} PKT</small></span></div>` : "";
+  const last5 = gs.slice(-5), mx = Math.max(12, ...last5.map(g => Math.abs(g.x.pts)));
+  const form = last5.length ? `<div class="ifm">${last5.map(g => `<span class="${g.x.pts >= 8 ? "hi" : g.x.pts >= 3 ? "md" : g.x.pts < 0 ? "neg" : "lo"}"><em>${g.x.pts}</em><i style="height:${Math.max(6, Math.min(100, Math.abs(g.x.pts) / mx * 100))}%"></i>${logo(g.opp)}<small>${g.x.bat ? `${g.x.r}${g.x.out ? "" : "*"}` : "dnb"}${g.x.o ? ` · ${g.x.w}/${g.x.rc}` : ""}</small></span>`).join("")}</div>` : `<div class="row" style="gap:12px"><span class="mute" style="font-size:14px">PSL 10, last three games</span>${formBars(id)}</div>`;
+  const op = opp && tp.t[opp].n ? tp.t[opp] : null, cy = f && tp.city[f.city];
+  const detail = `<article class="card idet"><div class="ihd">${slug ? pcut(slug, "icut") : `<span class="ikit">${kit(p.t)}</span>`}<div><span class="chip">${esc(TEAMS[p.t].name)}</span><h2>${esc(p.name)}</h2><p class="mute" style="margin:0">${RN[p.role]} · Rs ${fmt(p.price)}m${PSL.isMarquee(p) ? " · Marquee" : ""}${p.em ? " · Emerging" : ""}</p></div></div>
+    ${ctx}
+    <div class="iverd"><div class="ivr">${ring(R3.score, R3.label)}<div><small>360 rating${f ? ` for match ${no}` : ""}</small><h3>${R3.label}</h3></div></div><ul>${reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+      <div class="imts">${meter("Form", R3.form)}${meter(opp ? `v ${tn(opp)}` : "Matchup", R3.vsS)}${meter(f ? `At ${f.city}` : "Venue", R3.atS)}${meter("Opposition", R3.mu)}</div></div>
+    <div class="ikv tones"><div><small>Season points</small><span class="g">${all.pts}</span></div><div><small>Points a game</small><span class="g">${n1(all.avg)}</span></div><div><small>Last 3 games</small><span class="g">${R3.last.n ? R3.last.pts : "–"}</span></div><div><small>Picked by</small><span class="g">${sp}%</span></div></div>
+    <div class="isec"><h3>Recent form</h3>${form}</div>
+    ${opp ? `<div class="isec"><h3>Against ${esc(TEAMS[opp].name)}</h3>${statGrid(R3.vs, p.role, `No games against ${tn(opp)} yet this season.`)}
+      ${op ? `<div class="iop"><div><small>${tn(opp)} score</small><b>${Math.round(op.sc / op.n)}</b><span>runs a match</span></div><div><small>${tn(opp)} concede</small><b>${Math.round(op.con / op.n)}</b><span>runs a match</span></div><div><small>Wickets they take</small><b>${n1(op.wk / op.n)}</b><span>a match</span></div><div><small>League average</small><b>${Math.round(tp.avg)}</b><span>runs an innings</span></div></div>` : `<p class="mute" style="font-size:14px;margin:8px 0 0">Strength on paper: ${{ 1: "weaker side", 2: "middle", 3: "strong side" }[str[opp]]}.</p>`}</div>` : ""}
+    ${f ? `<div class="isec"><h3>At ${esc(f.city)}</h3>${statGrid(R3.at, p.role, `No games at ${f.city} yet this season.`)}${cy ? `<p class="mute" style="font-size:14px;margin:8px 0 0">Average first-innings score here: <b>${Math.round(cy.first / cy.n)}</b> in ${cy.n} game${cy.n > 1 ? "s" : ""}.</p>` : ""}</div>` : ""}
+    <div class="isec"><h3>Season numbers</h3>${all.n ? `<div class="ibd"><span><small>Runs</small><b>${all.r}</b></span><span><small>Average</small><b>${n1(all.bavg)}</b></span><span><small>Strike rate</small><b>${all.sr == null ? "–" : Math.round(all.sr)}</b></span><span><small>Best score</small><b>${all.hs}</b></span><span><small>Fours / sixes</small><b>${all.f4} / ${all.s6}</b></span><span><small>Wickets</small><b>${all.w}</b></span><span><small>Economy</small><b>${n1(all.eco)}</b></span><span><small>Best bowling</small><b>${all.best ? all.best.join("/") : "–"}</b></span><span><small>Catches, stumpings, run-outs</small><b>${all.ct}</b></span></div>` : `<p class="mute" style="margin:0">No PSL 11 games yet.</p>`}</div>
+    <div class="isec"><h3>PSL 10</h3><div class="ibd"><span><small>Matches</small><b>${a10[0]}</b></span><span><small>Runs</small><b>${a10[1]}</b></span><span><small>Wickets</small><b>${a10[2]}</b></span><span><small>Sixes</small><b>${a10[3]}</b></span><span><small>Catches</small><b>${a10[4]}</b></span></div></div>
+    <div class="isec"><h3>Points against each team</h3>${Object.keys(vsAll).length ? `<div class="ivs">${Object.entries(vsAll).sort((a, b) => b[1] - a[1]).map(([t, v]) => `<span class="${t === opp ? "on" : ""}">${logo(t)}<b>${v}</b><small>${t}</small></span>`).join("")}</div>` : `<p class="mute">No games played yet this season.</p>`}</div>
+    <div class="isec"><h3>Next fixtures</h3>${up.length ? `<div class="ifx">${up.map(x => { const o = x.h === p.t ? x.a : x.h; return `<span class="fd d${str[o]}"><b>${x.h === p.t ? "v" : "@"} ${o}</b><small>R${x.round || ""} · ${x.city}</small></span>`; }).join("")}</div><p class="mute" style="font-size:13px;margin:8px 0 0">Colour shows how strong the other side is: lime easier, azure middle, blue harder.</p>` : `<p class="mute">No fixtures left.</p>`}</div>
+  </article>`;
+  return banner("Player intelligence", "A free 360 report on every player: form, the opposition, the venue and more.", ["HK"]) + `<section class="band" style="padding-top:16px"><div class="wrap igrid">${side}${detail}</div></section>`;
 }
 
 /* ----- Wallet (demo) ----- */
 function txAdd(label, amt) { S.tx = S.tx || []; S.tx.unshift({ l: label, a: amt, d: Date.now() }); }
 function vWallet() {
   const tx = S.tx || [], inn = sum(tx.filter(t => t.a > 0).map(t => t.a)), out = -sum(tx.filter(t => t.a < 0).map(t => t.a));
-  return banner("Wallet", "Your game balance. Pay for extra transfers and player reports.", ["RP"]) + `<section class="band" style="padding-top:16px"><div class="wrap">
+  return banner("Wallet", "Your game balance. Pay for extra transfers, marquee slots, super subs and swaps.", ["RP"]) + `<section class="band" style="padding-top:16px"><div class="wrap">
     <div class="wbal"><div><small>Game balance</small><span class="g">Rs ${S.wallet.toLocaleString()}</span><span class="demo">Demo</span></div><button class="btn pri" data-a="topup">Add balance</button></div>
     <div class="stats4 tones" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Added</small><span class="g">Rs ${inn.toLocaleString()}</span></div><div><small>Spent</small><span class="g">Rs ${out.toLocaleString()}</span></div></div>
     <h3 style="margin:18px 0 8px">History</h3><div class="card" style="padding:4px 14px">${tx.length ? tx.map(t => `<div class="lrow txr"><span class="txi ${t.a > 0 ? "in" : "out"}" aria-hidden="true">${t.a > 0 ? "+" : "–"}</span><span class="nm">${esc(t.l)}<small>${new Date(t.d).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</small></span><span class="pr ${t.a > 0 ? "pos" : ""}">${t.a > 0 ? "+" : "–"}Rs ${Math.abs(t.a).toLocaleString()}</span></div>`).join("") : `<p class="mute" style="padding:12px 0">No activity yet. Your Rs 1,000 starting balance pays for extra transfers.</p>`}</div>
@@ -2446,6 +2536,7 @@ function openPlayer(id) {
   openSheet(`<div class="bh"><h2 style="font-size:22px">Player card</h2><button class="ibtn" data-a="close" aria-label="Close">${ico("x")}</button></div>
   <div class="pcx">${CARDS[id] ? `<div class="p11">${card11(id)}</div>` : gen}</div>
   ${acts ? `<div class="acts">${acts}</div>` : ""}
+  <button class="btn intb big i360" data-a="intelP" data-v="${id}">${fico("intel", 18)}<span class="lg">360 report${md && md > S.played ? ` v ${tn(FX[md - 1].h === p.t ? FX[md - 1].a : FX[md - 1].h)}` : ""}</span><small>Free</small></button>
   <div class="glance">
     <div><small>Price</small><b>Rs ${fmt(p.price)}m</b></div><div><small>Season points</small><b>${sl.pts}</b></div><div><small>Picked by</small><b>${sp}%</b></div><div><small>Matches</small><b>${sl.m}</b></div>
     <div><small>Runs</small><b>${sl.r}</b></div><div><small>Wickets</small><b>${sl.w}</b></div><div><small>PSL 10 form</small><b>${f10.length ? sum(f10) : "–"}</b></div><div><small>Next</small><b>${nx ? `${nx.h === p.t ? "v" : "@"} ${nx.h === p.t ? nx.a : nx.h}` : "–"}</b></div>
@@ -2844,7 +2935,7 @@ document.addEventListener("click", ev => {
       ui.intelId = null; ui.iq = ""; location.hash = "#intel"; break; }
     case "intelAll": ui.intelScope = ui.intelScope && { ...ui.intelScope, ids: null, all: true }; ui.intelId = null; render(); break;
     case "intelSel": ui.intelId = v; render(); { const d = $(".idet"); if (d && innerWidth < 980) d.scrollIntoView({ behavior: "smooth", block: "start" }); } break;
-    case "intelBuy": if (S.wallet >= 50) { S.wallet -= 50; S.intel = S.intel || {}; S.intel[v] = true; txAdd(`Player report: ${P[v].name}`, -50); save(); toast("Report unlocked"); render(); } break;
+    case "intelP": { const md = ui.view.startsWith("md-") ? ui.view : null; closeSheet(); if (md) { const f = FX[+md.slice(3) - 1]; ui.intelScope = { from: md, back: "Back to your XI", label: `${tn(f.h)} v ${tn(f.a)} players`, ids: PL.filter(p => p.t === f.h || p.t === f.a).map(p => p.id) }; } else if (ui.view === "team") ui.intelScope = { from: "team", back: "Back to my team", label: "Your squad", ids: S.squad.length ? [...S.squad] : null }; else ui.intelScope = null; ui.intelId = v; ui.iq = ""; location.hash = "#intel"; if (innerWidth < 980) setTimeout(() => { const d = $(".idet"); d && d.scrollIntoView({ block: "start" }); }, 80); break; }
     case "topup": openTopup(); break;
     case "topAmt": openTopup(+v); break;
     case "topConfirm": S.wallet += +v; txAdd("Balance added (demo)", +v); save(); closeSheet(); toast(`Demo: Rs ${(+v).toLocaleString()} added`); render(); break;
