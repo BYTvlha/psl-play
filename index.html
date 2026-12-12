@@ -1623,6 +1623,11 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 .ct.cxhc .btn.pri{width:100%}
 button .ts{display:none}
 @media (max-width:600px){button>.tl{display:none}button>.ts{display:inline}}
+.pcbv{font-size:13px;font-weight:600;color:#0B6B3A;text-decoration:none;margin-top:2px}.pcbv:hover{text-decoration:underline}
+.pcbc.tix .pcbart{background:linear-gradient(160deg,#E3FF00,#4DD8FF)}
+.pcbc.tix .pcbs{color:#057BC1}
+:root[data-theme=dark] .pcbv{color:#7FD36B}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pcbv{color:#7FD36B}}
 
 </style>
 </head>
@@ -2492,27 +2497,30 @@ const VOUCH = [["Team jersey", "15% off any PSL 11 jersey", 3], ["Stadium seat d
 const PCB_URL = "https://shop.pcb.com.pk/";
 const RWG = "#0B6B3A", RWD = "#01411C";
 const RWART = {
-  tag: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 24h52l26 21-26 21H20a6 6 0 0 1-6-6V30a6 6 0 0 1 6-6z" fill="${RWG}"/><circle cx="78" cy="45" r="6" fill="#F8F4ED"/><text x="44" y="53" text-anchor="middle" font-family="Garp,Inter,sans-serif" font-size="22" font-weight="700" fill="#F8F4ED">10%</text></svg>`,
-  band: `<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="50" cy="48" rx="30" ry="26" fill="none" stroke="${RWG}" stroke-width="12"/><ellipse cx="50" cy="48" rx="30" ry="26" fill="none" stroke="#F8F4ED" stroke-width="2" stroke-dasharray="4 6"/><circle cx="96" cy="30" r="10" fill="none" stroke="#C9A227" stroke-width="4"/><rect x="88" y="40" width="16" height="22" rx="5" fill="${RWG}"/><path d="M96 46l2 4 4 .5-3 3 .7 4-3.7-2-3.7 2 .7-4-3-3 4-.5z" fill="#F8F4ED"/></svg>`,
-  cap: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M24 58c0-22 15-38 36-38s34 14 36 36z" fill="${RWG}"/><path d="M60 20v38M40 26c4 10 5 22 4 32M80 26c-4 10-5 22-4 32" stroke="${RWD}" stroke-width="2" fill="none" opacity=".6"/><path d="M18 58h86c6 0 10 4 6 8-8 6-28 8-50 6-20-2-34-6-42-14z" fill="${RWD}"/><circle cx="60" cy="19" r="4" fill="${RWD}"/><path d="M53 38l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#F8F4ED"/></svg>`,
-  shirt: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M42 10l-26 12 8 22 12-5v46h48V39l12 5 8-22-26-12c-2 7-9 11-18 11s-16-4-18-11z" fill="${RWG}"/><path d="M42 10c2 7 9 11 18 11s16-4 18-11" fill="none" stroke="#C9A227" stroke-width="3"/><path d="M36 50h48M36 60h48" stroke="${RWD}" stroke-width="3" opacity=".5"/><path d="M56 30l2.5 5 5.5.7-4 3.8 1 5.5-5-2.6-5 2.6 1-5.5-4-3.8 5.5-.7z" fill="#F8F4ED"/></svg>`,
-  kit: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M28 8l-18 9 6 16 8-4v34h34V29l8 4 6-16-18-9c-2 5-6 8-13 8s-11-3-13-8z" fill="${RWG}"/><path d="M70 40h36l4 40H92l-4-22-4 22H66z" fill="${RWD}"/><path d="M70 40h36" stroke="#C9A227" stroke-width="3"/><path d="M28 8c2 5 6 8 13 8s11-3 13-8" fill="none" stroke="#C9A227" stroke-width="2.5"/></svg>`,
-  star: `<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="14" width="76" height="62" rx="10" fill="${RWD}"/><rect x="28" y="20" width="64" height="50" rx="7" fill="none" stroke="#C9A227" stroke-width="2"/><path d="M48 66l22-40 6 3-18 40z" fill="#E8C98A"/><path d="M68 28l6 3 4-8-6-3z" fill="#8A5A2B"/><path d="M40 34c6-4 12 2 18-2s10 2 14 0" fill="none" stroke="#F8F4ED" stroke-width="2.2" stroke-linecap="round"/></svg>`
+  ticket: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 22h92v14a9 9 0 0 0 0 18v14H14V54a9 9 0 0 0 0-18z" fill="#083645"/><path d="M80 24v42" stroke="#E3FF00" stroke-width="2" stroke-dasharray="3 4"/><text x="47" y="45" text-anchor="middle" font-family="Garp,Inter,sans-serif" font-size="13" font-weight="700" fill="#E3FF00" textLength="52" lengthAdjust="spacingAndGlyphs">HBL PSL</text><text x="47" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" font-weight="700" fill="#F8F4ED" textLength="52" lengthAdjust="spacingAndGlyphs">MATCH TICKET</text><path d="M93 38l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z" fill="#4DD8FF"/></svg>`,
+  hat: `<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="58" rx="50" ry="14" fill="${RWD}"/><path d="M34 56c0-18 10-32 26-32s26 14 26 32c-8 4-44 4-52 0z" fill="${RWG}"/><path d="M35 50c8 4 42 4 50 0" stroke="#F8F4ED" stroke-width="4" fill="none"/><path d="M60 26v24" stroke="${RWD}" stroke-width="1.6" opacity=".5"/><ellipse cx="60" cy="58" rx="50" ry="14" fill="none" stroke="#F8F4ED" stroke-width="1.2" stroke-dasharray="2 3" opacity=".6"/></svg>`,
+  tshirt: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M42 10l-26 12 8 22 12-5v46h48V39l12 5 8-22-26-12c-3 6-9 9-18 9s-15-3-18-9z" fill="${RWG}"/><path d="M36 30l20 55M84 30L64 85" stroke="#7FD36B" stroke-width="5" opacity=".55"/><path d="M42 10c3 6 9 9 18 9s15-3 18-9" fill="none" stroke="#F8F4ED" stroke-width="2.5"/><path d="M68 30l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#F8F4ED"/></svg>`,
+  trouser: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M38 8h44l6 78H66L60 36l-6 50H32z" fill="${RWD}"/><path d="M38 8h44v8H38z" fill="${RWG}"/><path d="M41 18l-6 68M79 18l6 68" stroke="#7FD36B" stroke-width="3"/><path d="M56 12h8" stroke="#F8F4ED" stroke-width="2"/></svg>`,
+  polo: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M42 12l-24 11 7 19 11-4v45h48V38l11 4 7-19-24-11-9 8h-18z" fill="#F48FB1"/><path d="M51 20l9 12 9-12-3-8H54z" fill="#F8F4ED"/><path d="M60 32v16" stroke="#C2185B" stroke-width="2"/><circle cx="60" cy="38" r="1.6" fill="#C2185B"/><circle cx="60" cy="44" r="1.6" fill="#C2185B"/><path d="M36 80h48" stroke="#C2185B" stroke-width="3" opacity=".5"/><path d="M73 46l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="${RWG}"/></svg>`,
+  bag: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M44 26v-6a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v6" fill="none" stroke="#222" stroke-width="5"/><rect x="14" y="26" width="92" height="52" rx="14" fill="#1C1C1C"/><path d="M14 46h92" stroke="#3A3A3A" stroke-width="3"/><rect x="50" y="40" width="20" height="12" rx="3" fill="${RWG}"/><path d="M60 42l1.4 2.8 3 .4-2.2 2.1.5 3-2.7-1.4-2.7 1.4.5-3-2.2-2.1 3-.4z" fill="#F8F4ED"/><path d="M22 72h76" stroke="#C9A227" stroke-width="2"/></svg>`,
+  jacket: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M44 8l-22 10-8 64h22l2-30v32h44V52l2 30h22l-8-64-22-10-6 8H50z" fill="#C9A227"/><path d="M60 16v68" stroke="#8C6D14" stroke-width="3"/><path d="M26 30h68M24 44h72M22 58h76M21 72h78" stroke="#A8871F" stroke-width="2.4" opacity=".7"/><path d="M50 16l10 10 10-10" fill="none" stroke="#8C6D14" stroke-width="3"/><path d="M70 34l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="${RWG}"/></svg>`
 };
+const PCBP = u => `${PCB_URL}products/${u}`;
 const PCBR = [
-  ["v10", 1000, "PCB Shop voucher", "10% off your next order on the PCB Shop", "tag"],
-  ["band", 2500, "Pakistan wristband & keyring", "Green team wristband with a star keyring", "band"],
-  ["cap", 5000, "Pakistan cricket cap", "Green Pakistan team cap from the PCB Shop range", "cap"],
-  ["shirt", 8000, "Pakistan cricket shirt", "Green Pakistan team shirt from the PCB Shop range", "shirt"],
-  ["kit", 12000, "Pakistan training kit", "Training shirt and shorts set", "kit"],
-  ["sig", 20000, "Collector's item", "An exclusive collector's piece from the PCB Shop range", "star"]
+  ["tix", 1000, "HBL PSL match ticket", "A seat at an HBL PSL 11 match", "ticket", null],
+  ["hat", 5000, "Test Hat · Green", "The green Pakistan Test hat", "hat", "test-hat-green"],
+  ["tshirt", 8000, "PCT Training Shirt", "Pakistan Cricket Team training shirt", "tshirt", "pct-training-shirt"],
+  ["trouser", 10000, "PCT Training Trouser", "Pakistan Cricket Team training trousers", "trouser", "pct-training-trouser"],
+  ["polo", 12000, "PCT Pink Travel Polo (Women)", "Limited edition pink travel polo shirt", "polo", "pct-%E2%80%93-limited-edition-pink-travel-polo-shirt-women"],
+  ["bag", 15000, "PCT Travel Bag · Black Edition", "Pakistan Cricket Team travel bag", "bag", "pct-travel-bag-black-edition"],
+  ["jacket", 20000, "Padded Jacket · Gold", "Gold padded jacket from the PCB range", "jacket", "padded-jacket-gold"]
 ];
 function pcbHTML(x) {
   const nxt = PCBR.find(r => x < r[1]), prev = [...PCBR].reverse().find(r => x >= r[1]), lo = prev ? prev[1] : 0, pct = nxt ? Math.round((x - lo) / (nxt[1] - lo) * 100) : 100;
   const C = S.rwc || {};
   return `<div class="pcbh"><div class="pcbx"><small>Your XP</small><span class="g">${x.toLocaleString()} XP</span><p>${nxt ? `<b>${(nxt[1] - x).toLocaleString()} XP</b> to ${esc(nxt[2])}` : "Every reward unlocked. Legend."}</p><div class="pcbbar"><i style="width:${pct}%"></i></div></div><a class="btn pcbgo" href="${PCB_URL}" target="_blank" rel="noopener">Visit PCB Shop ${ico("arrow", 18)}</a></div>
-  <div class="pcbg">${PCBR.map(([k, need, name, desc, art]) => { const ok = x >= need, code = C[k]; return `<article class="pcbc${ok ? " ok" : ""}${code ? " got" : ""}"><div class="pcbart">${RWART[art]}<span class="pcbxp">${need.toLocaleString()} XP</span></div><div class="pcbb"><span class="pcbs">PCB Shop</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
-    ${code ? `<div class="pcbcode"><small>Your demo code</small><b>${code}</b></div><a class="btn sm" href="${PCB_URL}" target="_blank" rel="noopener">Shop now</a>` : ok ? `<button class="btn pri" data-a="pcbClaim" data-v="${k}">Claim reward</button>` : `<div class="pcbl"><i style="width:${Math.min(100, Math.round(x / need * 100))}%"></i></div><small class="mute">${(need - x).toLocaleString()} XP to go</small>`}</div></article>`; }).join("")}</div>
+  <div class="pcbg">${PCBR.map(([k, need, name, desc, art, slug]) => { const ok = x >= need, code = C[k]; const href = slug ? PCBP(slug) : null; return `<article class="pcbc${ok ? " ok" : ""}${code ? " got" : ""}${slug ? "" : " tix"}"><div class="pcbart">${RWART[art]}<span class="pcbxp">${need.toLocaleString()} XP</span></div><div class="pcbb"><span class="pcbs">${slug ? "PCB Shop" : "HBL PSL"}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
+    ${code ? `<div class="pcbcode"><small>Your demo code</small><b>${code}</b></div>${href ? `<a class="btn sm" href="${href}" target="_blank" rel="noopener">View on PCB Shop</a>` : ""}` : ok ? `<button class="btn pri" data-a="pcbClaim" data-v="${k}">Claim reward</button>` : `<div class="pcbl"><i style="width:${Math.min(100, Math.round(x / need * 100))}%"></i></div><small class="mute">${(need - x).toLocaleString()} XP to go</small>`}${!code && href ? `<a class="pcbv" href="${href}" target="_blank" rel="noopener">See it on the PCB Shop ↗</a>` : ""}</div></article>`; }).join("")}</div>
   <div class="note" style="margin-top:14px"><b>Demo rewards.</b> Claiming gives a sample code only: no real order is placed. The PCB Shop button opens the official store.</div>
   <h3 style="margin:20px 0 8px">How to earn XP</h3><div class="pcbe">${[["Batter, bowler and catches challenges", `${CXP} XP for every challenge point`], ["Daily trivia", "10 XP a right answer, 25 XP bonus for 5/5"], ["Match day squad", "Your XI's points as XP, plus 50 XP for each top batter or bowler call"], ["Predict Six", "25 XP for each winner you call"], ["Kit Quiz", "10 XP a kit"]].map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`).join("")}</div>`;
 }
@@ -2523,7 +2531,7 @@ function vRewards() {
   if (tab === "shop") body = pcbHTML(x);
   else if (tab === "badges") body = `<p class="mute" style="margin:0 0 12px">${got} of ${bl.length} earned.</p><div class="bgrid">${bl.map(([k, n, how, on], i) => `<button class="bcell${on ? "" : " off"}" data-a="badge" data-v="${k}" aria-label="${esc(n)}: ${on ? "earned" : "locked"}. ${esc(how)}">${badgeSvg(k, i, on)}<b>${esc(n)}</b><small>${esc(how)}</small></button>`).join("")}</div>`;
   else body = `<p class="mute" style="margin:0 0 12px">One PSL 11 card unlocks with every level. Commons first, legends last.</p><div class="cgrid">${cardsOrder().map(c => { const own = lvl >= c.need; return `<button class="ccell r-${c.rar.toLowerCase()}${own ? "" : " lock"}" ${own ? `data-a="player" data-v="${c.id}"` : "disabled"} aria-label="${esc(P[c.id].name)}, ${c.rar}${own ? "" : ", unlocks at level " + c.need}">${card11(c.id)}<span class="rar">${c.rar}</span>${own ? "" : `<span class="need">Level ${c.need}</span>`}</button>`; }).join("")}</div>`;
-  return banner("Rewards", "Turn your XP into PCB Shop rewards: caps, shirts, kits and more.", ["KK"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">
+  return banner("Rewards", "Turn your XP into an HBL PSL ticket and Pakistan cricket gear from the PCB Shop.", ["KK"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">
     ${tab === "shop" ? "" : `<div class="lvc"><div><small>Your level</small><span class="g">Level ${lvl}</span></div><div class="lvb"><div class="lvf" style="width:${into / 5}%"></div></div><p>${x.toLocaleString()} XP · ${500 - into} XP to level ${lvl + 1}</p></div>`}${body}</div></section>`;
 }
 
@@ -3182,7 +3190,7 @@ document.addEventListener("click", ev => {
     case "rw": ui.rw = v; render(); break;
     case "lb": ui.lb = v; render(); break;
     case "lbGo": ui.lb = v; if (location.hash === "#leagues") render(); else location.hash = "#leagues"; break;
-    case "pcbClaim": { const r = PCBR.find(r => r[0] === v); if (!r || xp() < r[1]) break; S.rwc = S.rwc || {}; if (!S.rwc[v]) S.rwc[v] = `PCB-${v.toUpperCase()}-${String(seedOf((S.profile.name || "you") + v) % 9000 + 1000)}`; save(); toast(`${r[2]} claimed. Demo code ready.`); render(); break; }
+    case "pcbClaim": { const r = PCBR.find(r => r[0] === v); if (!r || xp() < r[1]) break; S.rwc = S.rwc || {}; if (!S.rwc[v]) S.rwc[v] = `${v === "tix" ? "PSL" : "PCB"}-${v.toUpperCase()}-${String(seedOf((S.profile.name || "you") + v) % 9000 + 1000)}`; save(); toast(`${r[2]} claimed. Demo code ready.`); render(); break; }
     case "lbs": { const [k, x] = v.split(":"); ui[k] = x; render(); break; }
     case "chTab": ui.cht = v; if (v !== "play") ui.chf = null; render(); scrollTo(0, 0); break;
     case "cxOpen": cxStart(v); break;
