@@ -1498,6 +1498,131 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 .btn.i360 small{font-size:11px;font-weight:700;background:#E3FF00;color:#083645;padding:2px 7px;border-radius:99px;margin-left:4px}
 .ilr button span.irt{flex:0 0 auto;min-width:38px;padding:0 6px}
 .acts>.btn{min-width:0;white-space:normal;line-height:1.2;text-align:center}
+/* v7.19 challenges v2 */
+.cxw{display:grid;gap:14px;max-width:880px}
+.cxm{display:grid;justify-items:center;gap:6px;padding:16px;border-radius:22px;background:linear-gradient(135deg,#083645,#06507A 60%,#057BC1);color:#F8F4ED;text-align:center}
+.cxm small{opacity:.8;font-size:13px}
+.cxvs{display:flex;align-items:center;gap:12px}.cxvs img{width:44px;height:40px;object-fit:contain}.cxvs b{font-family:Garp,Inter,sans-serif;font-size:clamp(22px,3vw,30px);font-weight:700}.cxvs i{font-style:normal;opacity:.55;margin:0 4px}
+.cxt{font-size:clamp(24px,3vw,30px);margin:0 0 4px}
+.cxhub{display:grid;gap:12px}.cxhub .mute{margin:0}
+.cxcats{display:grid;gap:10px}
+.cxcat{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,border-color .2s}
+.cxcat:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(8,54,69,.35);border-color:#057BC1}
+.cxcat:disabled{opacity:.55;cursor:not-allowed}
+.cxcat.in{border-color:#9BD400;background:linear-gradient(90deg,rgba(227,255,0,.16),var(--card) 60%)}
+.cxct{flex:1;display:grid;gap:2px;min-width:0}.cxct b{font-size:18px;font-weight:700}.cxct small{color:var(--mute);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cxar{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--surf);flex:none}
+.cxi{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#E3FF00,#B8F04A);color:#083645;flex:none}
+.cxi svg{width:22px;height:22px}.cxi.big{width:54px;height:54px;border-radius:16px}.cxi.big svg{width:28px;height:28px}
+.cxlast{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:var(--surf);color:inherit;text-decoration:none}
+.cxlast span:nth-child(2){flex:1;display:grid}.cxlast small{color:var(--mute)}
+.cxflow{padding:18px;display:grid;gap:12px}
+.cxfh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cxback{border:0;background:none;font:inherit;font-weight:600;color:inherit;cursor:pointer;padding:6px 0}
+.cxprog{display:flex;gap:6px;list-style:none;margin:0;padding:0;counter-reset:s}
+.cxprog li{counter-increment:s;font-size:12.5px;padding:5px 10px 5px 6px;border-radius:99px;background:var(--surf);color:var(--mute);display:flex;align-items:center;gap:6px}
+.cxprog li::before{content:counter(s);width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:700;font-size:11px}
+.cxprog li.on{background:#083645;color:#E3FF00}.cxprog li.on::before{background:#E3FF00;color:#083645}
+.cxprog li.done{color:var(--ink)}.cxprog li.done::before{content:"✓";background:#E3FF00;color:#083645}
+.cxmodes{display:grid;gap:10px}
+.cxmode{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cxmode>span:nth-child(2){flex:1;display:grid;gap:2px}.cxmode b{font-size:17px}.cxmode small{color:var(--mute);font-size:13.5px}
+.cxmode .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;position:relative}
+.cxmode.on{border-color:#083645;box-shadow:0 0 0 3px rgba(227,255,0,.55)}
+.cxmode.on .rd{border-color:#083645;background:#083645}.cxmode.on .rd::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#E3FF00}
+.cxgo{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:4px}
+.cxpill{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:#083645;color:#F8F4ED;justify-self:start}.cxpill b{font-size:18px}
+.cxh3{font-size:22px;margin:4px 0 0}
+.cxtbl{border-radius:18px;overflow:hidden;border:1.5px solid var(--line)}
+.cxtbl>div{display:flex;justify-content:space-between;padding:11px 16px;border-top:1px solid var(--line);font-size:15px}
+.cxtbl .cxth{border-top:0;background:#083645;color:#F8F4ED;font-weight:600}
+.cxtbl .top{background:#E3FF00;color:#083645;font-weight:700}
+.cxlist{display:grid;gap:6px;max-height:440px;overflow-y:auto;padding:2px}
+.cxpl{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:58px}
+.cxpl>span:nth-child(2){flex:1;display:grid;min-width:0}.cxpl b{font-weight:600}.cxpl small{color:var(--mute);font-size:12.5px}
+.cxpl .cb{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#083645}
+.cxpl .cb svg{width:16px;height:16px}
+.cxpl.on{border-color:#9BD400;background:linear-gradient(90deg,rgba(227,255,0,.18),var(--card))}.cxpl.on .cb{background:#E3FF00;border-color:#9BD400}
+.cxpl:disabled{opacity:.45;cursor:not-allowed}
+.cxav{width:40px;height:40px;border-radius:50%;overflow:hidden;background:linear-gradient(180deg,#4DD8FF,#057BC1);flex:none;display:grid;place-items:end center}
+.cxav img{width:100%;height:auto;display:block}
+.cxbar{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-radius:18px;background:#083645;color:#F8F4ED;box-shadow:0 12px 26px -10px rgba(8,54,69,.5)}
+.cxbar b{color:#E3FF00;font-size:18px}
+@media (min-width:941px){.cxbar{bottom:16px}}
+.cxdone{display:grid;justify-items:center;text-align:center;gap:12px;padding:8px 0}
+.cxok{width:76px;height:76px;border-radius:50%;background:#E3FF00;color:#083645;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(227,255,0,.22);animation:cxPop .6s cubic-bezier(.34,1.56,.64,1)}
+.cxok svg{width:40px;height:40px}
+@keyframes cxPop{from{transform:scale(.3);opacity:0}}
+.cxdone h2{font-size:30px;margin:0}.cxdone>p{margin:0;color:var(--mute);max-width:420px}
+.cxsel{width:100%;padding:12px;border-radius:18px;border:1.5px solid var(--line)}.cxsel>small{display:block;text-align:left;font-weight:600;margin-bottom:8px}
+.cxsel>div{display:flex;justify-content:space-around;gap:8px}.cxsel>div>span{display:grid;justify-items:center;gap:4px}.cxsel .cxav{width:56px;height:56px}.cxsel b{font-size:13.5px}.cxsel small{font-size:12px;color:var(--mute)}
+.cxlk{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--surf);text-align:left}.cxlk>span svg{width:28px;height:28px;color:#057BC1}.cxlk p{margin:0;font-size:13.5px;color:var(--mute)}.cxlk b{display:block;color:var(--ink)}
+.cxdb{gap:10px;flex-wrap:wrap;justify-content:center}
+.cxms{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.cxms button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:7px 12px;border-radius:99px;cursor:pointer}
+.cxms button.on{background:#083645;color:#E3FF00;border-color:#083645}
+.cxres{display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#E3FF00,#B8F04A);color:#083645}
+.cxres h2{font-size:clamp(22px,3vw,28px);margin:2px 0}.cxres p{margin:0;font-weight:500}.cxres small{font-weight:600;opacity:.75}
+.cxtro{width:56px;height:56px;border-radius:50%;background:#083645;color:#E3FF00;display:grid;place-items:center;flex:none}.cxtro svg{width:28px;height:28px}
+.cxlive{display:grid;gap:10px}
+.cxls{border:1.5px solid var(--line);border-radius:20px;padding:12px;background:var(--card)}
+.cxlh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.cxlh b{flex:1;font-size:17px}.cxlh .cxi{width:32px;height:32px;border-radius:10px}.cxlh .cxi svg{width:18px;height:18px}
+.cxlr{display:flex;align-items:center;gap:12px;padding:8px 4px;border-top:1px solid var(--line)}
+.cxlr>span:nth-child(2){flex:1;display:grid}.cxlr small{color:var(--mute);font-size:13px}
+.cxpt{font-family:Garp,Inter,sans-serif;font-size:22px;color:var(--mute)}.cxpt.on{color:#057BC1}
+.cxbh{justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.cxbh p{margin:0;font-size:14px}
+.rk{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;font-weight:700;font-size:13px}
+.rk.t1{background:#E3FF00;color:#083645}.rk.t2{background:#4DD8FF;color:#083645}.rk.t3{background:#FFCE33;color:#3E1A00}
+.cxlb .pc img{width:30px;height:auto}
+@media (max-width:600px){.cxlb .hm{display:none}}
+/* v7.19 header XP link + PCB shop rewards */
+.xp{cursor:default}
+.xp a{color:inherit;text-decoration:none;display:flex;align-items:center}
+.xp .wl{border-radius:10px;padding:4px 2px}
+.xp .xpl i{transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.xp .xpl:hover i{transform:translateY(-1px);box-shadow:0 4px 10px rgba(155,212,0,.45)}
+.xp a:focus-visible{outline:2px solid #057BC1;outline-offset:2px;border-radius:10px}
+@media (max-width:1380px){.hdr .xp i{display:inline}}
+.pcbh{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px;border-radius:24px;background:linear-gradient(120deg,#01411C,#0B6B3A 55%,#13924F);color:#F8F4ED;margin-bottom:16px}
+.pcbx{flex:1;min-width:240px}.pcbx small{opacity:.8}.pcbx .g{display:block;font-size:clamp(34px,5vw,48px);color:#E3FF00}.pcbx p{margin:2px 0 10px;opacity:.95}
+.pcbbar{height:10px;border-radius:99px;background:rgba(248,244,237,.2);overflow:hidden}.pcbbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#E3FF00,#B8F04A)}
+.btn.pcbgo{background:#F8F4ED;color:#01411C;border:0;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.pcbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pcbc{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
+.pcbart{position:relative;display:grid;place-items:center;height:140px;background:linear-gradient(160deg,#F4EDE4,#E4F2E8)}
+.pcbart svg{width:150px;height:auto;filter:drop-shadow(0 8px 12px rgba(1,65,28,.25))}
+.pcbc:not(.ok) .pcbart svg{filter:grayscale(.6) opacity(.6)}
+.pcbxp{position:absolute;top:10px;left:10px;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px;background:#083645;color:#E3FF00}
+.pcbc.ok .pcbxp{background:#E3FF00;color:#083645}
+.pcbb{display:grid;gap:6px;padding:14px 16px 16px;flex:1;align-content:start}
+.pcbs{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0B6B3A}
+.pcbb h3{font-size:20px;margin:0}.pcbb p{margin:0 0 4px;font-size:14px;color:var(--mute)}
+.pcbb .btn{justify-self:start}
+.pcbl{height:8px;border-radius:99px;background:var(--surf);overflow:hidden}.pcbl i{display:block;height:100%;background:#0B6B3A;border-radius:inherit}
+.pcbc.ok{border-color:#9BD400;box-shadow:0 10px 24px -14px rgba(11,107,58,.5)}
+.pcbc.got{border-color:#0B6B3A}
+.pcbcode{padding:8px 12px;border-radius:12px;background:var(--surf);border:1.5px dashed #0B6B3A}.pcbcode small{display:block;font-size:12px;color:var(--mute)}.pcbcode b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.pcbe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.pcbe>div{padding:12px 14px;border-radius:16px;background:var(--surf);display:grid;gap:2px}.pcbe small{color:var(--mute)}
+:root[data-theme=dark] .pcbart{background:linear-gradient(160deg,#0E3B47,#0B3A2A)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pcbart{background:linear-gradient(160deg,#0E3B47,#0B3A2A)}}
+@media (max-width:1380px){.nav a svg{display:none}.nav a{padding:10px 9px}}
+@media (max-width:1120px){.nav a{padding:9px 6px;font-size:14px}.hdr .wrap{gap:10px}}
+@media (max-width:1020px){.nav a{padding:8px 4px;font-size:13px;letter-spacing:-.01em}.hdr .logo{height:30px}.xp .wl b{font-size:13.5px}.xp i{padding:5px 7px}}
+@media (max-width:1460px){.nav a svg{display:none}.nav a{padding:10px 9px}}
+@media (max-width:1180px){.nav a{padding:9px 6px;font-size:14px}.hdr .wrap{gap:10px}}
+@media (max-width:1060px){.nav a{padding:8px 4px;font-size:13px;letter-spacing:-.01em}.hdr .logo{height:30px}.xp .wl b{font-size:13.5px}.xp i{padding:5px 7px}}
+/* home challenge cards */
+.ct.cxhc .art{position:relative;height:170px;display:block;overflow:hidden}
+.ct.cb1{background:linear-gradient(135deg,#E3FF00,#B8F04A 50%,#4DD8FF)}
+.ct.cb2{background:linear-gradient(135deg,#4DD8FF,#057BC1 60%,#083645)}
+.ct.cb2 .body .k{color:#083645}
+.cxcut{position:absolute;right:6%;bottom:-6px;height:185px;width:auto;filter:drop-shadow(0 10px 18px rgba(8,54,69,.35))}
+.cxhm{position:absolute;left:20px;top:22px;display:grid;gap:8px;z-index:1}
+.cxhm b{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:99px;background:rgba(248,244,237,.92);color:#083645;font-size:14px;font-weight:600;box-shadow:0 6px 14px -8px rgba(8,54,69,.4)}
+.cxhm svg{width:20px;height:20px;padding:2px;border-radius:7px;background:#083645;color:#E3FF00}
+.ct.cxhc .btn.pri{width:100%}
+button .ts{display:none}
+@media (max-width:600px){button>.tl{display:none}button>.ts{display:inline}}
 
 </style>
 </head>
@@ -1506,14 +1631,14 @@ h1,.ob h2,.bt h1,.hero h1{font-weight:700}
 <header class="hdr"><div class="wrap">
   <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392"><img class="logo d" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392"></a>
   <nav class="nav" id="nav" aria-label="Main"></nav>
-  <a class="xp" id="xp" href="#wallet" aria-label="Your wallet and XP" style="margin-left:auto;text-decoration:none"></a>
+  <div class="xp" id="xp" style="margin-left:auto"></div>
   <button class="ibtn" id="theme" data-a="theme" aria-label="Switch theme"></button>
   <button class="ibtn" id="me" data-a="profile" aria-label="Your profile" style="font-weight:500;font-size:14px"></button>
 </div></header>
 <main id="main"><section class="wrap"><div class="hero"><div class="ht"><h1>PSL PLAY<span>Loading the season…</span></h1></div></div></section></main>
 <footer class="foot"><div class="wrap">
   <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392" style="height:44px"><img class="logo d" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392" style="height:44px"></a>
-  <nav aria-label="Footer"><a href="#team">League squad</a><a href="#matchday">Match day squad</a><a href="#points">Points</a><a href="#fixtures">Fixtures</a><a href="#stats">Stats</a><a href="#leagues">Leagues</a><a href="#predict">Predict Six</a><a href="#quiz">Kit Quiz</a><a href="#how">How to play</a></nav>
+  <nav aria-label="Footer"><a href="#team">League squad</a><a href="#matchday">Match day squad</a><a href="#points">Points</a><a href="#fixtures">Fixtures</a><a href="#stats">Stats</a><a href="#leagues">Leaderboards</a><a href="#challenges">Challenges</a><a href="#rewards">Rewards</a><a href="#how">How to play</a></nav>
   <p>PSL 11 season replay. Squads, prices and PSL 10 stats from PSL PLAY. Match results and the other managers are simulated on this device and are not real. Your team is saved in this browser.</p>
 </div></footer>
 <nav class="tabs" id="tabs" aria-label="Sections"></nav>
@@ -1995,7 +2120,7 @@ const formSum = id => sum((PSL.D.form[id] || []).map(v => v || 0));
 const p10 = id => PSL.D.psl10[id] || [0, 0, 0, 0, 0];
 
 /* ---------- shell ---------- */
-const NAV = [["home", "Home", "home"], ["team", "League squad", "team"], ["matchday", "Match day squad", "md"], ["points", "Points", "pts"], ["fixtures", "Fixtures", "fx"], ["stats", "Stats", "stats"], ["leagues", "Leagues", "lg"], ["more", "More", "more"]];
+const NAV = [["home", "Home", "home"], ["team", "League squad", "team"], ["matchday", "Match day squad", "md"], ["points", "Points", "pts"], ["fixtures", "Fixtures", "fx"], ["stats", "Stats", "stats"], ["leagues", "Leaderboards", "lg"], ["more", "More", "more"]];
 const TABS = [["home", "Home", "home"], ["team", "League squad", "team", "League"], ["matchday", "Match day squad", "md", "Match day"], ["fixtures", "Fixtures", "fx"], ["more", "More", "more"]];
 const navi = (k, s = 22) => `<svg viewBox="${NAVI[k][0]}" width="${s}" height="${s}" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${NAVI[k][1]}</svg>`;
 const STAR = { MS: "p80", PZ: "p36", KK: "p95", HK: "p3", RP: "p129", QG: "p66", IU: "p19", LQ: "p108" };
@@ -2015,8 +2140,7 @@ function shell() {
   tabs.querySelectorAll("a").forEach(a => { const on = isOn(a.dataset.k); a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   moveInd();
   { const xe = $("#xp"), w = S.wallet, low = w < MQX, prev = shell.w;
-    xe.innerHTML = `<span class="wl">${coin("sm")}<b>Rs ${(prev != null && prev !== w ? prev : w).toLocaleString()}</b></span><i>${x.toLocaleString()} XP</i>`;
-    xe.setAttribute("aria-label", `Wallet Rs ${w.toLocaleString()}${low ? ", empty: top up" : ""}. ${x.toLocaleString()} XP, level ${level(x)}`);
+    xe.innerHTML = `<a class="wl" href="#wallet" aria-label="Wallet Rs ${w.toLocaleString()}${low ? ", empty: top up" : ""}">${coin("sm")}<b>Rs ${(prev != null && prev !== w ? prev : w).toLocaleString()}</b></a><a class="xpl" href="#rewards" aria-label="${x.toLocaleString()} XP: see PCB Shop rewards"><i>${x.toLocaleString()} XP</i></a>`;
     xe.classList.toggle("empty", low); shell.w = w;
     if (prev != null && prev !== w) walletFx(w - prev, prev); }
   const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
@@ -2068,7 +2192,7 @@ function vHome() {
   ${lastSc ? scoreCard(lastR, lastSc) : ""}
   ${comp("Match day", `<div class="car" id="car">${up.map(mcard).join("")}${done.map(mcard).join("")}</div>`, `<button class="ibtn" data-a="car" data-v="-1" aria-label="Previous matches">${ico("left")}</button><button class="ibtn" data-a="car" data-v="1" aria-label="Next matches">${ico("arrow")}</button>`, "Pick eleven from the two teams playing. Locks at the toss.")}
   ${comp("PSL 11 cards", cardStrip(), "", "Real numbers from the 2026 season. Tap a card to open the player.")}
-  ${comp("Free contests", `<div class="two">${contestCards()}</div>`)}
+  ${comp("Challenges", `<div class="two">${chCards()}</div>`, `<button class="btn sm" data-a="lbGo" data-v="cx">Challenges leaderboard</button>`)}
   ${comp(`Round ${Math.min(cr, NR)}`, `<div class="two" style="align-items:start"><div class="fxl">${PSL.roundFx(Math.min(cr, NR)).map(fxRow).join("")}</div>${clockCard()}</div>`, `<a class="btn sm" href="#fixtures">All fixtures</a>`)}
   ${comp("Stats centre", `<div class="ll">${leaderList("Most picked", PL.map(p => [p.id, selPct()[p.id]]), v => v + "%", "Sample")}${leaderList("Most runs", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[1]]), v => v, "PSL 10")}${leaderList("Most wickets", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[2]]), v => v, "PSL 10")}${leaderList("Most sixes", Object.entries(PSL.D.psl10).map(([id, a]) => [id, a[3]]), v => v, "PSL 10")}</div>`, `<a class="btn sm" href="#stats">All stats</a>`)}
   ${comp("Who's in form", `<div class="seg" role="tablist" style="margin-bottom:10px">${[["", "All"], ["BAT", "Batters"], ["BOWL", "Bowlers"], ["AR", "All-rounders"], ["WK", "Keepers"]].map(([k, l]) => `<button class="${ui.formRole === k ? "on" : ""}" data-a="formRole" data-v="${k}">${l}</button>`).join("")}</div><div class="card scroll" style="padding:6px 14px">${formTable(8)}</div>`, "", "Fantasy points in each player's last three PSL 10 games.")}
@@ -2098,6 +2222,12 @@ function mcard(no) {
       ${side(f.a, "a")}</div>
       ${played ? `<div class="res"><span><b>${tn(m.winner)}</b> won by ${m.margin}</span>${mine ? `<span class="chip lime">${fmt(PSL.mdScore(e, no))} pts</span>` : ""}</div>${perfs}` : `<div class="res"><span>${esc(f.city)} · locks at the toss</span>${mine ? `<span class="chip live">XI in</span>` : ""}</div>`}
       <div class="act"><a class="btn ${played ? "done" : ""}" href="#md-${no}">${played ? "See result" : mine ? "Edit your XI" : "Build your XI"} ${ico("chev", 18)}</a></div></div></article>`;
+}
+function chCards() {
+  const f = FX[(nextNo() || 1) - 1], no = nextNo(), E = no ? ((S.cx || {})[no] || {}) : {};
+  const one = (k, cls, slug, chips, title, desc) => { const c = E[k], M = c && c.ok ? CHX[k].modes[c.m] : null; return `<div class="ct cxhc ${cls} grain"><div class="art"><span class="cxhm">${chips}</span>${pcut(slug, "cxcut")}</div><div class="body"><span class="k">Free challenge · ${no ? `${f.h} v ${f.a}` : "season over"}</span><h3>${title}</h3><p>${M ? `Entered: ${M.name.toLowerCase()} with ${c.ids.map(id => esc(shortName(P[id]))).join(", ")}.` : desc}</p>${no ? `<button class="btn pri" data-a="cxGo" data-v="${k}">${M ? (cxLocked(no) ? "See my picks" : "Edit picks") : `Play ${title.toLowerCase()}`}</button>` : `<a class="btn pri" href="#challenges">See results</a>`}</div></div>`; };
+  return one("bat", "cb1", "babar-azam", `<b>${CXI.six}Sixes</b><b>${CXI.sr}Strike rate</b>`, "Batter challenge", "Pick 3 batters and a mode: sixes or strike rate. Earn points for every big hit, 10 XP a point.")
+    + one("bowl", "cb2", "shaheen-afridi", `<b>${CXI.wk}Wickets</b><b>${CXI.eco}Economy</b>`, "Bowler challenge", "Pick 3 bowlers and a mode: wickets or economy rate. Points climb the challenges leaderboard.");
 }
 function contestCards() {
   const n = nextNo(), q = S.quiz[today()];
@@ -2172,54 +2302,130 @@ function trivStreak() { let n = 0; const d = new Date(); for (;;) { const k = d.
 function xpExtra() {
   let x = 0;
   Object.keys(S.ch || {}).forEach(no => { const r = chResult(+no); if (r) x += r.total; });
+  x += cxXP();
   Object.values(S.tv || {}).forEach(d => x += d.ans.filter(a => a && a.ok).length * 10 + (d.done && d.ans.every(a => a && a.ok) ? 25 : 0));
   return x;
 }
 
-/* ----- Challenges: free games, separate from match day, with their own leaderboards ----- */
-function sampleCh(sm, no) {
-  const f = FX[no - 1], rnd = PSL.rng(seedOf(sm.id + ":ch:" + no));
-  const pick3 = arr => { const out = [], pool = [...arr]; while (out.length < 3 && pool.length) { const tot = sum(pool.map(p => (p.price - 4) ** 2)); let r = rnd() * tot, i = 0; for (; i < pool.length - 1; i++) { r -= (pool[i].price - 4) ** 2; if (r <= 0) break; } out.push(pool.splice(i, 1)[0].id); } return out; };
-  return { bat: pick3(sideIds(f, ["BAT", "WK"])), bowl: pick3(sideIds(f, ["BOWL", "AR"])) };
+/* ----- Challenges v2: batter, bowler and catches challenges with modes, scoring tables and a unified leaderboard ----- */
+const CXP = 10; /* XP for each challenge point */
+const sixes = n => `${n} six${n === 1 ? "" : "es"}`;
+const CHX = {
+  bat: { name: "Batter challenge", sub: "Predict big batting performances", who: "batters", roles: ["BAT", "WK", "AR"], ico: "bat",
+    modes: {
+      six: { name: "Sixes challenge", d: "Earn points based on the number of sixes hit.", how: "Pick any 3 batters. Each one earns points for the sixes he hits in the match.", per: "per batter", rows: [["2 sixes", 1], ["3 sixes", 2], ["4 sixes", 3], ["5+ sixes", 5]],
+        score: x => { const s = x.s6; return s >= 5 ? 5 : s >= 4 ? 3 : s >= 3 ? 2 : s >= 2 ? 1 : 0; }, stat: x => x.bat ? sixes(x.s6) : "Did not bat", hint: id => `${seasonLine(id).s6 ?? 0} sixes this season` },
+      sr: { name: "Strike rate challenge", d: "Earn points based on your batters' strike rate.", how: "Pick any 3 batters. Each one earns points for his strike rate in the match, if he faces at least 10 balls.", per: "per batter", rows: [["SR 130+", 1], ["SR 150+", 2], ["SR 175+", 3], ["SR 200+", 5]],
+        score: x => { if (!x.bat || x.b < 10) return 0; const s = x.r / x.b * 100; return s >= 200 ? 5 : s >= 175 ? 3 : s >= 150 ? 2 : s >= 130 ? 1 : 0; }, stat: x => x.bat ? `${x.r} off ${x.b} · SR ${x.b ? Math.round(x.r / x.b * 100) : 0}` : "Did not bat", hint: id => { const a = pAgg(pGames(id)); return a.sr ? `SR ${Math.round(a.sr)} this season` : "No balls faced yet"; } } } },
+  bowl: { name: "Bowler challenge", sub: "Predict bowling dominance", who: "bowlers", roles: ["BOWL", "AR"], ico: "ball",
+    modes: {
+      wk: { name: "Wickets challenge", d: "Earn points based on wickets taken.", how: "Pick any 3 bowlers. Each one earns points for the wickets he takes in the match.", per: "per bowler", rows: [["1 wicket", 1], ["2 wickets", 2], ["3 wickets", 3], ["4+ wickets", 5]],
+        score: x => { const w = x.w; return w >= 4 ? 5 : w; }, stat: x => x.o ? `${x.w}/${x.rc} in ${x.o} ov` : "Did not bowl", hint: id => `${seasonLine(id).w} wickets this season` },
+      eco: { name: "Economy rate challenge", d: "Earn points based on the bowler's economy rate.", how: "Pick any 3 bowlers. Each one earns points for his economy rate in the match, if he bowls at least 2 overs.", per: "per bowler", rows: [["Under 8.00", 1], ["Under 7.00", 2], ["Under 6.00", 3], ["Under 5.00", 5]],
+        score: x => { if (x.o < 2) return 0; const e = x.rc / x.o; return e < 5 ? 5 : e < 6 ? 3 : e < 7 ? 2 : e < 8 ? 1 : 0; }, stat: x => x.o ? `Econ ${(x.rc / x.o).toFixed(2)} · ${x.w}/${x.rc}` : "Did not bowl", hint: id => { const a = pAgg(pGames(id)); return a.eco ? `Economy ${a.eco.toFixed(2)} this season` : "No overs yet"; } } } },
+  catch: { name: "Catches challenge", sub: "Predict fielding impact", who: "players", roles: ["WK", "BAT", "AR", "BOWL"], ico: "glove",
+    modes: {
+      ct: { name: "Catches challenge", d: "Earn points based on catches taken.", how: "Pick any 3 players. Each one earns points for the catches he takes in the match.", per: "per player", rows: [["1 catch", 1], ["2 catches", 2], ["3+ catches", 3]],
+        score: x => Math.min(3, x.ct), stat: x => `${x.ct} catch${x.ct === 1 ? "" : "es"}${x.st ? ` · ${x.st} st` : ""}`, hint: id => `${seasonLine(id).ct ?? 0} catches this season` } } }
+};
+const CXI = {
+  bat: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l8.5-8.5M14 9l5-5 1 1-5 5zM12 12l-1.6-1.6 3.2-3.2L15.2 8.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="2.4" fill="currentColor"/></svg>`,
+  ball: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 5c2.2 3.6 2.2 10.4 0 14M15.5 5c-2.2 3.6-2.2 10.4 0 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 1.6"/></svg>`,
+  glove: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4m0-5a1.5 1.5 0 0 1 3 0v5m0-4a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6 7-2.6 0-4.3-1.4-5.4-3.4L3 14.5a1.5 1.5 0 0 1 2.4-1.7L7 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  six: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l8.5-8.5M14 9l5-5 1 1-5 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 6l2 2M8 3l.5 2.5M3 10.5l2.5-.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  sr: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>`,
+  wk: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V6M12 20V5M16 20V6M7 5h4M13 5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  eco: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 15.5L17 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  ct: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4m0-5a1.5 1.5 0 0 1 3 0v5m0-4a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6 7-2.6 0-4.3-1.4-5.4-3.4L3 14.5a1.5 1.5 0 0 1 2.4-1.7L7 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ok: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  lock: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>`
+};
+function cxEntry(no) { S.cx = S.cx || {}; return S.cx[no] || (S.cx[no] = {}); }
+const cxLocked = no => no <= S.played || S.tossed === no;
+function cxScore(no, k, ent) {
+  const c = ent || ((S.cx || {})[no] || {})[k]; if (!c || !c.ok || c.ids.length !== 3) return null;
+  const M = CHX[k].modes[c.m], played = no <= S.played, pf = played ? PSL.sim(no).perf : null;
+  const rows = c.ids.map(id => { const x = pf && pf[id]; return { id, stat: !played ? "" : x ? M.stat(x) : "Not in the XI", pts: x ? M.score(x) : 0 }; });
+  return { k, m: c.m, M, rows, pts: played ? sum(rows.map(r => r.pts)) : null };
 }
-function chBoard(kind, span) {
-  const nos = span === "last" ? (S.played ? [S.played] : []) : Array.from({ length: S.played }, (_, i) => i + 1);
-  const val = (ids, no) => { const pf = PSL.sim(no).perf; return sum(ids.map(id => pf[id] ? (kind === "bat" ? pf[id].r : pf[id].w) : 0)); };
-  const rows = PSL.SAMPLES.map(sm => { let t = 0, n = 0; nos.forEach(no => { t += val(sampleCh(sm, no)[kind], no); n++; }); return { id: sm.id, name: sm.name, team: sm.team, t, n }; });
-  let mt = 0, mn = 0; nos.forEach(no => { const c = (S.ch || {})[no]; if (c && c[kind].length === 3) { mt += val(c[kind], no); mn++; } });
-  if (mn) rows.push({ id: "me", name: S.profile.name || "You", team: S.profile.team || "Your picks", t: mt, n: mn });
-  rows.sort((x, y) => y.t - x.t || x.name.localeCompare(y.name)); rows.forEach((r, i) => r.rank = i && rows[i - 1].t === r.t ? rows[i - 1].rank : i + 1);
+function cxMatchPts(no, src) { let t = { bat: 0, bowl: 0, catch: 0 }; ["bat", "bowl", "catch"].forEach(k => { const r = cxScore(no, k, src && src[k]); if (r && r.pts) t[k] = r.pts; }); t.total = t.bat + t.bowl + t.catch; return t; }
+function cxXP() { let x = 0; Object.keys(S.cx || {}).forEach(no => { if (+no <= S.played) x += cxMatchPts(+no).total * CXP; }); return x; }
+function trivXP() { let x = 0; Object.values(S.tv || {}).forEach(d => x += d.ans.filter(a => a && a.ok).length * 10 + (d.done && d.ans.every(a => a && a.ok) ? 25 : 0)); return x; }
+function sampleCx(sm, no) {
+  const f = FX[no - 1], rnd = PSL.rng(seedOf(sm.id + ":cx:" + no));
+  const pick3 = arr => { const out = [], pool = [...arr]; while (out.length < 3 && pool.length) { const tot = sum(pool.map(p => (p.price - 4) ** 2)); let r = rnd() * tot, i = 0; for (; i < pool.length - 1; i++) { r -= (pool[i].price - 4) ** 2; if (r <= 0) break; } out.push(pool.splice(i, 1)[0].id); } return out; };
+  const o = { bat: { m: rnd() < .5 ? "six" : "sr", ids: pick3(sideIds(f, CHX.bat.roles)), ok: true }, bowl: { m: rnd() < .5 ? "wk" : "eco", ids: pick3(sideIds(f, CHX.bowl.roles)), ok: true } };
+  if (rnd() < .7) o.catch = { m: "ct", ids: pick3(sideIds(f, CHX.catch.roles)), ok: true };
+  o.triv = Math.round(rnd() * 5) * 10;
+  return o;
+}
+function cxBoard(span) {
+  let nos = Array.from({ length: S.played }, (_, i) => i + 1);
+  if (span === "last") nos = S.played ? [S.played] : []; else if (span === "round") { const r = S.played ? fxRound(S.played) : 0; nos = nos.filter(n => fxRound(n) === r); }
+  const rows = PSL.SAMPLES.map(sm => { const o = { id: sm.id, name: sm.name, team: sm.team, fav: sm.fav, bat: 0, bowl: 0, catch: 0, triv: 0, n: 0 }; nos.forEach(no => { const s = sampleCx(sm, no), p = cxMatchPts(no, s); o.bat += p.bat * CXP; o.bowl += p.bowl * CXP; o.catch += p.catch * CXP; if (span === "season") o.triv += s.triv; o.n++; }); return o; });
+  const me = { id: "me", name: S.profile.name || "You", team: S.profile.team || "Your picks", fav: S.profile.fav, bat: 0, bowl: 0, catch: 0, triv: span === "season" ? trivXP() : 0, n: 0 };
+  nos.forEach(no => { if ((S.cx || {})[no]) { const p = cxMatchPts(no); me.bat += p.bat * CXP; me.bowl += p.bowl * CXP; me.catch += p.catch * CXP; me.n++; } });
+  if (me.n || me.triv) rows.push(me);
+  rows.forEach(r => r.total = r.bat + r.bowl + r.catch + r.triv);
+  rows.sort((a, b) => b.total - a.total || (a.id === "me" ? -1 : b.id === "me" ? 1 : a.name.localeCompare(b.name))); rows.forEach((r, i) => r.rank = i && rows[i - 1].total === r.total ? rows[i - 1].rank : i + 1);
   return rows;
 }
+const ord = n => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
+function cxBoardHTML(span) {
+  const rows = cxBoard(span), me = rows.find(r => r.id === "me");
+  const seg = `<div class="seg">${[["season", "Season"], ["round", "This round"], ["last", "Last match"]].map(([k, l]) => `<button class="${span === k ? "on" : ""}" data-a="chSpan" data-v="${k}">${l}</button>`).join("")}</div>`;
+  if (!S.played) return `<div class="row cxbh">${seg}</div><div class="empty">No matches played yet. The challenges leaderboard starts after match 1.</div>`;
+  return `<div class="row cxbh"><p class="mute">Batter, bowler and catches challenge points (${CXP} XP each)${span === "season" ? " plus daily trivia XP" : ""}. ${span === "last" ? `Match ${S.played}.` : span === "round" ? `Round ${fxRound(S.played)}.` : ""}</p>${seg}</div>
+  ${me ? `<div class="note good" style="margin-bottom:12px">You're <b>${ord(me.rank)}</b> of ${rows.length} with ${me.total.toLocaleString()} XP.</div>` : `<div class="note" style="margin-bottom:12px">You're not on this board yet. <a href="#challenges">Enter a challenge</a> for the next match.</div>`}
+  <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="r hm">Batter</th><th scope="col" class="r hm">Bowler</th><th scope="col" class="r hm">Catches</th>${span === "season" ? `<th scope="col" class="r hm">Trivia</th>` : ""}<th scope="col" class="r">XP</th></tr></thead><tbody>${rows.slice(0, 50).map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td><span class="rk${r.rank <= 3 ? " t" + r.rank : ""}">${r.rank}</span></td><td><div class="pc">${r.fav ? kit(r.fav) : ""}<span><b>${esc(r.team)}</b><small>${esc(r.name)}</small></span></div></td><td class="r hm">${r.bat}</td><td class="r hm">${r.bowl}</td><td class="r hm">${r.catch}</td>${span === "season" ? `<td class="r hm">${r.triv}</td>` : ""}<td class="r g" style="font-size:22px">${r.total.toLocaleString()}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function cxAv(id) { const p = P[id], sl = PCSLUG[p.name]; return `<span class="cxav">${sl ? pcut(sl, "") : kit(p.t)}</span>`; }
 function vChallenges() {
-  const tab = ui.cht || "play", span = ui.chs || "season", f = openMatch();
-  const tabs = [["play", "Play"], ["bat", "Batter leaderboard"], ["bowl", "Bowler leaderboard"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-a="chTab" data-v="${k}">${l}</button>`).join("");
-  const head = banner("Challenges", "Free games for every match, with their own leaderboards. Separate from the match day game.", ["QG"], tabs);
-  if (tab !== "play") {
-    const rows = chBoard(tab, span), me = rows.find(r => r.id === "me"), unit = tab === "bat" ? "runs" : "wickets";
-    const seg = `<div class="seg">${[["season", "Season"], ["last", "Last match"]].map(([k, l]) => `<button class="${span === k ? "on" : ""}" data-a="chSpan" data-v="${k}">${l}</button>`).join("")}</div>`;
-    return head + `<section class="band" style="padding-top:16px"><div class="wrap">
-      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><p class="mute" style="margin:0">${tab === "bat" ? "Total runs made by each player's 3 batters." : "Total wickets taken by each player's 3 bowlers."} ${span === "last" && S.played ? `Match ${S.played}.` : ""}</p>${seg}</div>
-      ${S.played ? `${me ? `<div class="note good" style="margin-bottom:12px">You're <b>${me.rank}${["th", "st", "nd", "rd"][(me.rank % 100 > 10 && me.rank % 100 < 14) ? 0 : Math.min(me.rank % 10, 4) % 4] || "th"}</b> of ${rows.length} with ${me.t} ${unit}.</div>` : `<div class="note" style="margin-bottom:12px">You're not on this board yet. Pick 3 ${tab === "bat" ? "batters" : "bowlers"} for the next match on the Play tab.</div>`}
-      <div class="card" style="padding:0;overflow:hidden"><table class="ft lbt"><thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="r">Matches</th><th scope="col" class="r">${tab === "bat" ? "Runs" : "Wickets"}</th></tr></thead><tbody>${rows.slice(0, 50).map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td>${r.rank}</td><td><b>${esc(r.team)}</b><small style="display:block;color:var(--mute)">${esc(r.name)}</small></td><td class="r">${r.n}</td><td class="r g" style="font-size:22px">${r.t}</td></tr>`).join("")}</tbody></table></div>`
-      : `<div class="empty">No matches played yet. The leaderboard starts after match 1.</div>`}
-    </div></section>`;
+  const tab = ui.cht || "play", f = openMatch(), fl = ui.chf;
+  const tabs = [["play", "Play"], ["mine", "My challenges"], ["board", "Leaderboard"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-a="chTab" data-v="${k}">${l}</button>`).join("");
+  const head = banner("Challenges", "Free batter, bowler and catches challenges for every match. Earn points, climb the leaderboard, win PCB Shop rewards.", ["QG"], tabs);
+  const wrap = h => head + `<section class="band" style="padding-top:16px"><div class="wrap cxw">${h}</div></section>`;
+  if (tab === "board") return wrap(cxBoardHTML(ui.chs || "season"));
+  if (tab === "mine") return wrap(cxMine());
+  if (!f) return wrap(`<div class="empty">The season is over. Every challenge has been played.</div>`);
+  const no = f.no, E = cxEntry(no), locked = cxLocked(no);
+  const mhead = `<div class="cxm"><span class="chip ${locked ? "" : "lime"}">${locked ? "Locked at the toss" : "Open · locks at the toss"}</span><div class="cxvs">${logo(f.h)}<b>${tn(f.h)} <i>v</i> ${tn(f.a)}</b>${logo(f.a)}</div><small>Match ${no} · ${esc(f.date)}, ${PSL.time(f.ts)} PKT</small></div>`;
+  if (fl && fl.no === no && !locked) {
+    const C = CHX[fl.k], modeKeys = Object.keys(C.modes), m = fl.m || modeKeys[0], M = C.modes[m];
+    const back = `<button class="cxback" data-a="cxStep" data-v="${fl.step === "rules" && modeKeys.length > 1 ? "mode" : fl.step === "pick" ? "rules" : "hub"}">‹ ${fl.step === "mode" || (fl.step === "rules" && modeKeys.length === 1) ? "All challenges" : "Back"}</button>`;
+    const steps = (modeKeys.length > 1 ? ["mode", "rules", "pick"] : ["rules", "pick"]);
+    const prog = `<ol class="cxprog">${steps.map((s, i) => `<li class="${s === fl.step ? "on" : steps.indexOf(fl.step) > i ? "done" : ""}">${{ mode: "Mode", rules: "Rules", pick: "Players" }[s]}</li>`).join("")}</ol>`;
+    let body = "";
+    if (fl.step === "mode") body = `<h2 class="cxt">Choose a challenge mode</h2><p class="mute">Select how you want to play the ${C.name.toLowerCase()}.</p><div class="cxmodes" role="radiogroup" aria-label="Challenge mode">${modeKeys.map(k => { const X = C.modes[k]; return `<button role="radio" aria-checked="${k === m}" class="cxmode${k === m ? " on" : ""}" data-a="cxMode" data-v="${k}"><span class="cxi">${CXI[k]}</span><span><b>${X.name}</b><small>${X.d}</small></span><i class="rd" aria-hidden="true"></i></button>`; }).join("")}</div><button class="btn pri big cxgo" data-a="cxStep" data-v="rules">Continue ${ico("arrow", 18)}</button>`;
+    else if (fl.step === "rules") body = `<div class="cxpill"><span class="cxi">${CXI[m]}</span><b>${M.name}</b></div><h3 class="cxh3">How it works</h3><p class="mute">${M.how}</p><div class="cxtbl"><div class="cxth">Scoring table (${M.per})</div>${M.rows.map(([a, b], i) => `<div class="${i === M.rows.length - 1 ? "top" : ""}"><span>${a}</span><b>+${b} point${b > 1 ? "s" : ""}</b></div>`).join("")}</div><p class="mute" style="font-size:13px">Each challenge point is worth ${CXP} XP. Picks lock at the toss.</p><button class="btn pri big cxgo" data-a="cxStep" data-v="pick">Select players ${ico("arrow", 18)}</button>`;
+    else if (fl.step === "pick") {
+      const sel = fl.ids || [], q = (ui.cxq || "").toLowerCase(), pool = sideIds(f, C.roles).filter(p => !q || p.name.toLowerCase().includes(q));
+      body = `<h2 class="cxt">Select 3 ${C.who}</h2><p class="mute">Pick any 3 players for the ${M.name.toLowerCase()}.</p><label class="sr" for="cxq">Search players</label><input class="inp" id="cxq" data-in="cxq" placeholder="Search players…" value="${esc(ui.cxq || "")}">
+      <div class="cxlist">${pool.map(p => { const on = sel.includes(p.id), dis = !on && sel.length >= 3; return `<button class="cxpl${on ? " on" : ""}" data-a="cxPick" data-v="${p.id}" aria-pressed="${on}" ${dis ? "disabled" : ""}>${cxAv(p.id)}<span><b>${esc(p.name)}</b><small>${tn(p.t)} · ${RN[p.role]} · ${esc(M.hint(p.id))}</small></span><i class="cb" aria-hidden="true">${on ? CXI.ok : ""}</i></button>`; }).join("") || `<p class="mute">No players match.</p>`}</div>
+      <div class="cxbar"><span><b>${sel.length}/3</b> players selected</span><button class="btn pri" data-a="cxConfirm" ${sel.length === 3 ? "" : "disabled"}>Confirm team ${ico("arrow", 18)}</button></div>`;
+    } else if (fl.step === "done") {
+      const c = E[fl.k];
+      body = `<div class="cxdone"><span class="cxok">${CXI.ok}</span><h2>Challenge confirmed!</h2><p>Your ${C.name.toLowerCase()} (${M.name.replace(" challenge", "").toLowerCase()} mode) is set for ${tn(f.h)} v ${tn(f.a)}.</p>
+      <div class="cxsel"><small>Selected players</small><div>${c.ids.map(id => `<span>${cxAv(id)}<b>${esc(shortName(P[id]))}</b><small>${tn(P[id].t)}</small></span>`).join("")}</div></div>
+      <div class="cxlk"><span>${CXI.lock}</span><p><b>Locks at the toss</b>You can change players or mode until then.</p></div>
+      <div class="row cxdb"><button class="btn pri" data-a="cxStep" data-v="hub">More challenges</button><button class="btn" data-a="chTab" data-v="mine">My challenges</button></div></div>`;
+    }
+    return wrap(`${mhead}<div class="card cxflow">${fl.step !== "done" ? `<div class="cxfh">${back}${prog}</div>` : ""}${body}</div>`);
   }
-  if (!f) return head + `<section class="band" style="padding-top:16px"><div class="wrap"><div class="empty">The season is over. Every challenge has been played.</div></div></section>`;
-  const no = f.no, c = chState(no), last = S.played ? chResult(S.played) : null, locked = S.tossed === no;
-  const card = (k, icon, title, rule, xpTxt, done, body) => `<article class="chc${done ? " done" : ""}"><div class="chh"><span class="chi">${icon}</span><div><h3>${title}</h3><p>${rule}</p></div><span class="chip lime">${xpTxt}</span></div>${body}</article>`;
-  const pickRows = (ids, key, max) => `<div class="chp">${ids.map(p => { const on = c[key].includes(p.id); return `<button class="${on ? "on" : ""}" data-a="chPick" data-v="${key}:${p.id}" aria-pressed="${on}" ${locked || (!on && c[key].length >= max) ? "disabled" : ""}>${kit(p.t)}<span><b>${esc(shortName(p))}</b><small>${tn(p.t)} · ${RN[p.role]}</small></span>${on ? `<i aria-hidden="true">✓</i>` : ""}</button>`; }).join("")}</div>`;
-  const ICB = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9m2-2l4-4m-2 6l-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="18" r="2.4" fill="currentColor"/></svg>`;
-  const ICW = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6c2 3 2 9 0 12M16 6c-2 3-2 9 0 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
-  const ICC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4m0-5a1.5 1.5 0 0 1 3 0v5m0-4a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6 7-2.6 0-4.3-1.4-5.4-3.4L3 14.5a1.5 1.5 0 0 1 2.4-1.7L7 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  return head + `<section class="band" style="padding-top:16px"><div class="wrap">
-  <div class="chtop"><div><span class="chip lime">Free to play</span><h2>${tn(f.h)} v ${tn(f.a)}</h2><p class="mute">Match ${no} · ${esc(f.date)}, ${PSL.time(f.ts)} PKT · ${locked ? "<b>Picks locked at the toss</b>" : "picks lock at the toss"}</p></div><div class="row"><button class="btn sm" data-a="chTab" data-v="bat">Batter leaderboard</button><button class="btn sm" data-a="chTab" data-v="bowl">Bowler leaderboard</button></div></div>
-  ${last && (S.ch || {})[S.played] ? `<div class="note good" style="margin-bottom:14px">Last match: your batters made ${last.runs} runs, your bowlers took ${last.wk} wickets and there were ${last.catches} catches. You earned <b>${last.total} XP</b>.</div>` : ""}
-  <div class="chgrid">
-  ${card("bat", ICB, "Batter challenge", "Pick 3 batters or keepers. They go on the batter leaderboard by runs, and earn 1 XP for every 2 runs.", "Leaderboard", c.bat.length === 3, `<div class="chm"><b>${c.bat.length}/3 picked</b></div>${pickRows(sideIds(f, ["BAT", "WK"]), "bat", 3)}`)}
-  ${card("bowl", ICW, "Bowler challenge", "Pick 3 bowlers or all-rounders. They go on the bowler leaderboard by wickets, and earn 20 XP a wicket.", "Leaderboard", c.bowl.length === 3, `<div class="chm"><b>${c.bowl.length}/3 picked</b></div>${pickRows(sideIds(f, ["BOWL", "AR"]), "bowl", 3)}`)}
-  ${card("catch", ICC, "Catches challenge", "How many catches will be taken in the match?", "40 XP", !!c.catch, `<div class="chband" role="radiogroup" aria-label="Catches in the match">${["0-3", "4-6", "7+"].map(b => `<button role="radio" aria-checked="${c.catch === b}" class="${c.catch === b ? "on" : ""}" data-a="chCatch" data-v="${b}" ${locked ? "disabled" : ""}>${b}<small>catches</small></button>`).join("")}</div>`)}
-  </div></div></section>`;
+  const card = k => { const C = CHX[k], c = E[k], M = c && c.ok ? C.modes[c.m] : null; return `<button class="cxcat${M ? " in" : ""}" data-a="cxOpen" data-v="${k}" ${locked && !M ? "disabled" : ""}><span class="cxi big">${CXI[C.ico]}</span><span class="cxct"><b>${C.name}</b><small>${M ? `${M.name} · ${c.ids.map(id => esc(shortName(P[id]))).join(", ")}` : C.sub}</small></span>${M ? `<span class="chip lime">${locked ? "Locked" : "Entered · edit"}</span>` : `<span class="cxar" aria-hidden="true">${ico("arrow", 18)}</span>`}</button>`; };
+  const n = ["bat", "bowl", "catch"].filter(k => E[k] && E[k].ok).length, lastE = S.played && (S.cx || {})[S.played], lastP = lastE ? cxMatchPts(S.played) : null;
+  return wrap(`${mhead}<div class="cxhub"><div><h2 class="cxt">Pick a challenge</h2><p class="mute">Choose a category, then your mode and 3 players. ${n}/3 entered for this match.</p></div><div class="cxcats">${card("bat")}${card("bowl")}${card("catch")}</div></div>
+  ${lastP ? `<a class="cxlast" href="#challenges" data-a="chTab" data-v="mine"><span class="cxi">${CXI.ok}</span><span><b>Last match: ${lastP.total} challenge points</b><small>+${lastP.total * CXP} XP · see your breakdown</small></span>${ico("arrow", 18)}</a>` : ""}`);
+}
+function cxMine() {
+  const nos = Object.keys(S.cx || {}).map(Number).filter(no => ["bat", "bowl", "catch"].some(k => S.cx[no][k] && S.cx[no][k].ok)).sort((a, b) => b - a);
+  if (!nos.length) return `<div class="empty">You haven't entered a challenge yet. <a href="#challenges" data-a="chTab" data-v="play">Pick one for the next match</a>.</div>`;
+  const no = nos.includes(ui.cxm) ? ui.cxm : nos[0], f = FX[no - 1], played = no <= S.played, P3 = cxMatchPts(no);
+  const sel = `<div class="cxms" role="tablist" aria-label="Your matches">${nos.slice(0, 12).map(n => `<button role="tab" aria-selected="${n === no}" class="${n === no ? "on" : ""}" data-a="cxMatch" data-v="${n}">M${n} · ${FX[n - 1].h} v ${FX[n - 1].a}</button>`).join("")}</div>`;
+  const sec = k => { const r = cxScore(no, k); if (!r) return ""; return `<div class="cxls"><div class="cxlh"><span class="cxi">${CXI[r.m]}</span><b>${r.M.name}</b>${played ? `<span class="chip lime">${r.pts} pt${r.pts === 1 ? "" : "s"}</span>` : ""}</div>${r.rows.map(x => `<div class="cxlr">${cxAv(x.id)}<span><b>${esc(P[x.id].name)}</b><small>${played ? esc(x.stat) : `${tn(P[x.id].t)} · ${RN[P[x.id].role]}`}</small></span><b class="cxpt${x.pts ? " on" : ""}">${played ? `+${x.pts}` : "–"}</b></div>`).join("")}</div>`; };
+  const status = played ? `<div class="cxres"><span class="cxtro">${CXI.ok}</span><div><small>Challenge result</small><h2>You earned ${P3.total} challenge point${P3.total === 1 ? "" : "s"}</h2><p>+${(P3.total * CXP).toLocaleString()} XP · batter ${P3.bat}, bowler ${P3.bowl}, catches ${P3.catch}</p></div></div>` : `<div class="note" style="margin:0">${S.tossed === no ? "Picks are locked. Points come in when the match is played." : "Waiting for the toss. You can still change your picks on the Play tab."}</div>`;
+  return `${sel}<div class="cxm"><div class="cxvs">${logo(f.h)}<b>${tn(f.h)} <i>v</i> ${tn(f.a)}</b>${logo(f.a)}</div><small>Match ${no} · ${played ? `${esc(PSL.sim(no).winner ? tn(PSL.sim(no).winner) + " won" : "")}` : esc(f.date)}</small></div>${status}<div class="cxlive">${sec("bat")}${sec("bowl")}${sec("catch")}</div>
+  <div class="row cxdb"><button class="btn pri" data-a="chTab" data-v="board">View leaderboard</button>${openMatch() ? `<button class="btn" data-a="chTab" data-v="play">Play next match</button>` : ""}</div>`;
 }
 
 /* ----- Daily trivia ----- */
@@ -2271,7 +2477,7 @@ function badgesList() {
     ["quiz", "Kit spotter", "Score 4/4 in a Kit Quiz", Object.values(S.quiz).some(q => q.score === 4)],
     ["triv", "Perfect five", "Get 5/5 in daily trivia", perfectDay],
     ["streak", "On fire", "Play trivia 5 days in a row", trivStreak() >= 5],
-    ["chal", "Challenger", "Finish all three challenges for a match", Object.values(S.ch || {}).some(c => c.bat.length === 3 && c.bowl.length === 3 && c.catch)],
+    ["chal", "Challenger", "Enter all three challenges for a match", Object.values(S.cx || {}).some(c => ["bat", "bowl", "catch"].every(k => c[k] && c[k].ok)) || Object.values(S.ch || {}).some(c => c.bat.length === 3 && c.bowl.length === 3 && c.catch)],
     ["chip", "Chip played", "Play any chip", Object.keys(S.chipsUsed).length > 0],
     ["top10", "Top ten", "Reach the top 10 overall", !!(me && me.rank <= 10)],
     ["lvl5", "Level 5", "Reach level 5", lvl >= 5],
@@ -2283,15 +2489,42 @@ const BCOL = [["#E3FF00", "#083645"], ["#4DD8FF", "#083645"], ["#057BC1", "#F8F4
 const badgeSvg = (k, i, on) => `<span class="bdg${on ? "" : " off"}" style="--b1:${BCOL[i % 4][0]};--b2:${BCOL[i % 4][1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${BADGE_ART[k]}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>${on ? "" : `<i class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2.5" fill="currentColor"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11" fill="none" stroke="currentColor" stroke-width="2"/></svg></i>`}</span>`;
 function cardsOrder() { const ids = Object.keys(CARDS).sort((a, b) => CARDS[a].pts - CARDS[b].pts); return ids.map((id, i) => ({ id, rar: i >= ids.length - 3 ? "Legendary" : i >= ids.length - 7 ? "Rare" : "Common", need: i + 1 })); }
 const VOUCH = [["Team jersey", "15% off any PSL 11 jersey", 3], ["Stadium seat draw", "One entry into a match ticket draw", 5], ["Kit store", "Rs 500 off a Rs 2,500 order", 8]];
+const PCB_URL = "https://shop.pcb.com.pk/";
+const RWG = "#0B6B3A", RWD = "#01411C";
+const RWART = {
+  tag: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 24h52l26 21-26 21H20a6 6 0 0 1-6-6V30a6 6 0 0 1 6-6z" fill="${RWG}"/><circle cx="78" cy="45" r="6" fill="#F8F4ED"/><text x="44" y="53" text-anchor="middle" font-family="Garp,Inter,sans-serif" font-size="22" font-weight="700" fill="#F8F4ED">10%</text></svg>`,
+  band: `<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="50" cy="48" rx="30" ry="26" fill="none" stroke="${RWG}" stroke-width="12"/><ellipse cx="50" cy="48" rx="30" ry="26" fill="none" stroke="#F8F4ED" stroke-width="2" stroke-dasharray="4 6"/><circle cx="96" cy="30" r="10" fill="none" stroke="#C9A227" stroke-width="4"/><rect x="88" y="40" width="16" height="22" rx="5" fill="${RWG}"/><path d="M96 46l2 4 4 .5-3 3 .7 4-3.7-2-3.7 2 .7-4-3-3 4-.5z" fill="#F8F4ED"/></svg>`,
+  cap: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M24 58c0-22 15-38 36-38s34 14 36 36z" fill="${RWG}"/><path d="M60 20v38M40 26c4 10 5 22 4 32M80 26c-4 10-5 22-4 32" stroke="${RWD}" stroke-width="2" fill="none" opacity=".6"/><path d="M18 58h86c6 0 10 4 6 8-8 6-28 8-50 6-20-2-34-6-42-14z" fill="${RWD}"/><circle cx="60" cy="19" r="4" fill="${RWD}"/><path d="M53 38l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#F8F4ED"/></svg>`,
+  shirt: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M42 10l-26 12 8 22 12-5v46h48V39l12 5 8-22-26-12c-2 7-9 11-18 11s-16-4-18-11z" fill="${RWG}"/><path d="M42 10c2 7 9 11 18 11s16-4 18-11" fill="none" stroke="#C9A227" stroke-width="3"/><path d="M36 50h48M36 60h48" stroke="${RWD}" stroke-width="3" opacity=".5"/><path d="M56 30l2.5 5 5.5.7-4 3.8 1 5.5-5-2.6-5 2.6 1-5.5-4-3.8 5.5-.7z" fill="#F8F4ED"/></svg>`,
+  kit: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M28 8l-18 9 6 16 8-4v34h34V29l8 4 6-16-18-9c-2 5-6 8-13 8s-11-3-13-8z" fill="${RWG}"/><path d="M70 40h36l4 40H92l-4-22-4 22H66z" fill="${RWD}"/><path d="M70 40h36" stroke="#C9A227" stroke-width="3"/><path d="M28 8c2 5 6 8 13 8s11-3 13-8" fill="none" stroke="#C9A227" stroke-width="2.5"/></svg>`,
+  star: `<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="14" width="76" height="62" rx="10" fill="${RWD}"/><rect x="28" y="20" width="64" height="50" rx="7" fill="none" stroke="#C9A227" stroke-width="2"/><path d="M48 66l22-40 6 3-18 40z" fill="#E8C98A"/><path d="M68 28l6 3 4-8-6-3z" fill="#8A5A2B"/><path d="M40 34c6-4 12 2 18-2s10 2 14 0" fill="none" stroke="#F8F4ED" stroke-width="2.2" stroke-linecap="round"/></svg>`
+};
+const PCBR = [
+  ["v10", 1000, "PCB Shop voucher", "10% off your next order on the PCB Shop", "tag"],
+  ["band", 2500, "Pakistan wristband & keyring", "Green team wristband with a star keyring", "band"],
+  ["cap", 5000, "Pakistan cricket cap", "Green Pakistan team cap from the PCB Shop range", "cap"],
+  ["shirt", 8000, "Pakistan cricket shirt", "Green Pakistan team shirt from the PCB Shop range", "shirt"],
+  ["kit", 12000, "Pakistan training kit", "Training shirt and shorts set", "kit"],
+  ["sig", 20000, "Collector's item", "An exclusive collector's piece from the PCB Shop range", "star"]
+];
+function pcbHTML(x) {
+  const nxt = PCBR.find(r => x < r[1]), prev = [...PCBR].reverse().find(r => x >= r[1]), lo = prev ? prev[1] : 0, pct = nxt ? Math.round((x - lo) / (nxt[1] - lo) * 100) : 100;
+  const C = S.rwc || {};
+  return `<div class="pcbh"><div class="pcbx"><small>Your XP</small><span class="g">${x.toLocaleString()} XP</span><p>${nxt ? `<b>${(nxt[1] - x).toLocaleString()} XP</b> to ${esc(nxt[2])}` : "Every reward unlocked. Legend."}</p><div class="pcbbar"><i style="width:${pct}%"></i></div></div><a class="btn pcbgo" href="${PCB_URL}" target="_blank" rel="noopener">Visit PCB Shop ${ico("arrow", 18)}</a></div>
+  <div class="pcbg">${PCBR.map(([k, need, name, desc, art]) => { const ok = x >= need, code = C[k]; return `<article class="pcbc${ok ? " ok" : ""}${code ? " got" : ""}"><div class="pcbart">${RWART[art]}<span class="pcbxp">${need.toLocaleString()} XP</span></div><div class="pcbb"><span class="pcbs">PCB Shop</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
+    ${code ? `<div class="pcbcode"><small>Your demo code</small><b>${code}</b></div><a class="btn sm" href="${PCB_URL}" target="_blank" rel="noopener">Shop now</a>` : ok ? `<button class="btn pri" data-a="pcbClaim" data-v="${k}">Claim reward</button>` : `<div class="pcbl"><i style="width:${Math.min(100, Math.round(x / need * 100))}%"></i></div><small class="mute">${(need - x).toLocaleString()} XP to go</small>`}</div></article>`; }).join("")}</div>
+  <div class="note" style="margin-top:14px"><b>Demo rewards.</b> Claiming gives a sample code only: no real order is placed. The PCB Shop button opens the official store.</div>
+  <h3 style="margin:20px 0 8px">How to earn XP</h3><div class="pcbe">${[["Batter, bowler and catches challenges", `${CXP} XP for every challenge point`], ["Daily trivia", "10 XP a right answer, 25 XP bonus for 5/5"], ["Match day squad", "Your XI's points as XP, plus 50 XP for each top batter or bowler call"], ["Predict Six", "25 XP for each winner you call"], ["Kit Quiz", "10 XP a kit"]].map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`).join("")}</div>`;
+}
 function vRewards() {
-  const x = xp(), lvl = level(x), into = x % 500, tab = ui.rw || "badges", bl = badgesList(), got = bl.filter(b => b[3]).length;
-  const tabs = [["badges", "Badges"], ["coll", "Collectibles"], ["vouch", "Vouchers"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-a="rw" data-v="${k}">${l}</button>`).join("");
+  const x = xp(), lvl = level(x), into = x % 500, tab = ui.rw || "shop", bl = badgesList(), got = bl.filter(b => b[3]).length;
+  const tabs = [["shop", "PCB Shop"], ["badges", "Badges"], ["coll", "Collectibles"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-a="rw" data-v="${k}">${l}</button>`).join("");
   let body = "";
-  if (tab === "badges") body = `<p class="mute" style="margin:0 0 12px">${got} of ${bl.length} earned.</p><div class="bgrid">${bl.map(([k, n, how, on], i) => `<button class="bcell${on ? "" : " off"}" data-a="badge" data-v="${k}" aria-label="${esc(n)}: ${on ? "earned" : "locked"}. ${esc(how)}">${badgeSvg(k, i, on)}<b>${esc(n)}</b><small>${esc(how)}</small></button>`).join("")}</div>`;
-  else if (tab === "coll") body = `<p class="mute" style="margin:0 0 12px">One PSL 11 card unlocks with every level. Commons first, legends last.</p><div class="cgrid">${cardsOrder().map(c => { const own = lvl >= c.need; return `<button class="ccell r-${c.rar.toLowerCase()}${own ? "" : " lock"}" ${own ? `data-a="player" data-v="${c.id}"` : "disabled"} aria-label="${esc(P[c.id].name)}, ${c.rar}${own ? "" : ", unlocks at level " + c.need}">${card11(c.id)}<span class="rar">${c.rar}</span>${own ? "" : `<span class="need">Level ${c.need}</span>`}</button>`; }).join("")}</div>`;
-  else body = `<div class="note" style="margin-bottom:12px">Demo vouchers from a sample partner. Codes aren't real.</div><div class="vgrid">${VOUCH.map(([b, o, need], i) => { const ok = lvl >= need; return `<article class="vc${ok ? "" : " lock"}"><span class="vb">Demo partner</span><h3>${b}</h3><p>${o}</p><div class="row" style="justify-content:space-between;align-items:center"><span class="chip ${ok ? "lime" : ""}">${ok ? "Unlocked" : "Level " + need}</span><button class="btn sm ${ok ? "pri" : ""}" data-a="redeem" data-v="${i}" ${ok ? "" : "disabled"}>Redeem</button></div></article>`; }).join("")}</div>`;
-  return banner("Rewards", "Earn XP from every game. Level up to unlock cards and vouchers.", ["KK"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">
-    <div class="lvc"><div><small>Your level</small><span class="g">Level ${lvl}</span></div><div class="lvb"><div class="lvf" style="width:${into / 5}%"></div></div><p>${x.toLocaleString()} XP · ${500 - into} XP to level ${lvl + 1}</p></div>${body}</div></section>`;
+  if (tab === "shop") body = pcbHTML(x);
+  else if (tab === "badges") body = `<p class="mute" style="margin:0 0 12px">${got} of ${bl.length} earned.</p><div class="bgrid">${bl.map(([k, n, how, on], i) => `<button class="bcell${on ? "" : " off"}" data-a="badge" data-v="${k}" aria-label="${esc(n)}: ${on ? "earned" : "locked"}. ${esc(how)}">${badgeSvg(k, i, on)}<b>${esc(n)}</b><small>${esc(how)}</small></button>`).join("")}</div>`;
+  else body = `<p class="mute" style="margin:0 0 12px">One PSL 11 card unlocks with every level. Commons first, legends last.</p><div class="cgrid">${cardsOrder().map(c => { const own = lvl >= c.need; return `<button class="ccell r-${c.rar.toLowerCase()}${own ? "" : " lock"}" ${own ? `data-a="player" data-v="${c.id}"` : "disabled"} aria-label="${esc(P[c.id].name)}, ${c.rar}${own ? "" : ", unlocks at level " + c.need}">${card11(c.id)}<span class="rar">${c.rar}</span>${own ? "" : `<span class="need">Level ${c.need}</span>`}</button>`; }).join("")}</div>`;
+  return banner("Rewards", "Turn your XP into PCB Shop rewards: caps, shirts, kits and more.", ["KK"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">
+    ${tab === "shop" ? "" : `<div class="lvc"><div><small>Your level</small><span class="g">Level ${lvl}</span></div><div class="lvb"><div class="lvf" style="width:${into / 5}%"></div></div><p>${x.toLocaleString()} XP · ${500 - into} XP to level ${lvl + 1}</p></div>`}${body}</div></section>`;
 }
 
 /* ----- Player intelligence ----- */
@@ -2728,7 +2961,7 @@ function walletFx(amt, from) {
   });
 }
 function freeLink(no) {
-  return `<a class="card freel" href="#challenges"><span class="chip lime">Free</span><b>Batter, bowler and catches challenges</b><small>Free games with their own leaderboards, separate from the match day game. ${no > S.played ? "Picks for this match lock at the toss." : "See how the picks went."}</small><span class="go">${ico("arrow", 18)}</span></a>`;
+  return `<a class="card freel" href="#challenges"><span class="chip lime">Free</span><b>Batter, bowler and catches challenges</b><small>Sixes, strike rate, wickets, economy and catches modes. 10 XP a point and a leaderboard of their own. ${no > S.played ? "Picks for this match lock at the toss." : "See how the picks went."}</small><span class="go">${ico("arrow", 18)}</span></a>`;
 }
 function mdAuto(no) {
   const f = FX[no - 1], e = S.md[no], keep = [...e.xi], rnd = PSL.rng(Date.now() % 1e9);
@@ -2794,19 +3027,40 @@ function openRival(id) {
   const byRole = ROLES.map(ro => { const ids = sc.rows.filter(x => P[x.id].role === ro); return ids.length ? `<div class="rolehd"><span>${RNS[ro]}</span></div>` + ids.map(x => `<div class="lrow">${kit(P[x.id].t)}<span class="nm">${esc(P[x.id].name)}${x.id === sc.capId ? ' <span class="chip lime">C</span>' : ""}${x.chem ? ' <span class="chip az">1.5x</span>' : ""}<small>${tn(P[x.id].t)}${x.pending ? " · still to play" : ""}</small></span><span class="pr">${fmt(Math.round(x.pts * x.mult))} pts</span></div>`).join("") : ""; }).join("");
   openSheet(`<div class="bh"><h2>${esc(s.team)}</h2><button class="ibtn" data-a="close" aria-label="Close">${ico("x")}</button></div><p class="mute" style="margin:0 0 10px">${esc(s.name)} · Round ${r}: <b>${sc.total} pts</b>${sc.subs.length ? ` · ${sc.subs.length} sub${sc.subs.length > 1 ? "s" : ""} came on` : ""}</p><div class="card" style="padding:4px 14px">${byRole}</div>`);
 }
+function cxStart(k, go) {
+  const f = openMatch(); if (!f) { if (go) location.hash = "#challenges"; return; } const no = f.no, c = cxEntry(no)[k];
+  if (cxLocked(no)) { ui.cht = "mine"; ui.cxm = no; ui.chf = null; } else { const mk = Object.keys(CHX[k].modes); ui.cxq = ""; ui.chf = { no, k, step: mk.length > 1 ? "mode" : "rules", m: c && c.ok ? c.m : mk[0], ids: c && c.ok ? [...c.ids] : [] }; }
+  if (go && location.hash !== "#challenges") { location.hash = "#challenges"; setTimeout(() => { const fl = $(".cxflow"); fl && fl.scrollIntoView({ block: "start" }); }, 60); return; }
+  render(); const fl = $(".cxflow"); fl && fl.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+function mdBoard(span) {
+  const nos = span === "last" ? (S.played ? [S.played] : []) : Array.from({ length: S.played }, (_, i) => i + 1);
+  const rows = PSL.SAMPLES.map(s => { let t = 0, n = 0; nos.forEach(no => { const x = PSL.sampleMD(s, no); if (x) { t += PSL.mdScore(x, no); n++; } }); return { id: s.id, name: s.name, team: s.team, fav: s.fav, total: t, n }; });
+  let t = 0, n = 0; nos.forEach(no => { const e = S.md[no]; if (e && e.xi && e.xi.length === 11) { t += PSL.mdScore(e, no); n++; } });
+  if (n) rows.push({ id: "me", name: S.profile.name || "You", team: S.profile.team || "Your team", fav: S.profile.fav, total: t, n });
+  rows.sort((a, b) => b.total - a.total || (a.id === "me" ? -1 : 1)).forEach((r, i) => r.rank = i + 1); return rows;
+}
 function vLeagues() {
-  const all = table(), fav = S.profile.fav, me = all.find(r => r.id === "me");
-  const tabs = [["overall", "Overall"], ...(fav ? [["fav", `${tn(fav)} fans`]] : []), ["md", "Last match day"]];
-  let rows, head = "Total", note = "";
-  if (ui.lg === "fav" && fav) { rows = all.filter(r => r.fav === fav).map((r, i) => ({ ...r, rank: i + 1 })); }
-  else if (ui.lg === "md") {
-    const no = S.played; if (!no) rows = [];
-    else { head = `Match ${no}`; rows = PSL.SAMPLES.map(s => ({ id: s.id, name: s.name, team: s.team, total: PSL.mdScore(PSL.sampleMD(s, no), no) })); const e = S.md[no]; if (e && e.xi && e.xi.length === 11) rows.push({ id: "me", name: S.profile.name || "You", team: S.profile.team || "Your team", total: PSL.mdScore(e, no) }); rows.sort((a, b) => b.total - a.total).forEach((r, i) => r.rank = i + 1); note = `${tn(FX[no - 1].h)} v ${tn(FX[no - 1].a)}.`; }
-  } else rows = all;
-  return banner("Leagues", me && S.played ? `You're ${me.rank} of ${all.length} overall.` : "Overall, your club's fans and the last match day.", ["IU", "LQ"], tabs.map(([k, l]) => `<button class="${ui.lg === k ? "on" : ""}" data-a="lg" data-v="${k}">${l}</button>`).join("")) + `<section class="band" style="padding-top:16px"><div class="wrap">
-  <p class="mute" style="font-size:14px">${note} The other managers are sample teams, scored by the same simulation on this device.${!fav ? ` <button class="btn sm" data-a="profile">Pick the team you support</button> to get a supporters' league.` : ""}</p>
-  ${rows.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Manager</th><th>#</th>${ui.lg === "md" ? "" : `<th class="hm">Last round</th>`}<th>${head}</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.id === "me" ? "me" : ""}" ${r.id === "me" ? 'data-a="go" data-v="points"' : ui.lg !== "md" ? `data-a="rival" data-v="${r.id}" tabindex="0" role="button" aria-label="See ${esc(r.team)}"` : ""}><td><div class="pc">${r.fav ? kit(r.fav) : ""}<span><b>${esc(r.team)}</b><small>${esc(r.name)}</small></span></div></td><td>${r.rank}</td>${ui.lg === "md" ? "" : `<td class="hm">${r.last}</td>`}<td class="g">${fmt(r.total)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">No results yet. Play a match from the season clock.</div>`}
-  ${!me && ui.lg !== "md" ? `<div class="note" style="margin-top:12px">You're not on the table yet. <a href="#team">Build your team</a> before the next deadline.</div>` : ""}</div></section>`;
+  const lb = ui.lb || "league", fav = S.profile.fav;
+  const tabs = [["league", "League squad", "League"], ["md", "Match day squad", "Match day"], ["cx", "Challenges", "Challenges"]].map(([k, l, s]) => `<button class="${lb === k ? "on" : ""}" data-a="lb" data-v="${k}" aria-label="${l}"><span class="tl">${l}</span><span class="ts" aria-hidden="true">${s}</span></button>`).join("");
+  const segs = (key, opts) => `<div class="seg">${opts.map(([k, l]) => `<button class="${(ui[key] || opts[0][0]) === k ? "on" : ""}" data-a="lbs" data-v="${key}:${k}">${l}</button>`).join("")}</div>`;
+  const rk = r => `<span class="rk${r.rank <= 3 ? " t" + r.rank : ""}">${r.rank}</span>`;
+  const mgr = r => `<div class="pc">${r.fav ? kit(r.fav) : ""}<span><b>${esc(r.team)}</b><small>${esc(r.name)}</small></span></div>`;
+  const sub = { league: "Season points from your 15-man league squad.", md: "Match day XI scores, one match at a time.", cx: "Batter, bowler and catches challenges plus daily trivia XP." }[lb];
+  let body = "";
+  if (lb === "league") {
+    const all = table(), me = all.find(r => r.id === "me"), sp = ui.lgs || "overall";
+    const rows = sp === "fav" && fav ? all.filter(r => r.fav === fav).map((r, i) => ({ ...r, rank: i + 1 })) : all;
+    body = `<div class="row cxbh"><p class="mute">${me && S.played ? `You're <b>${ord(me.rank)}</b> of ${all.length} overall.` : "Overall and your club's supporters."}</p>${segs("lgs", [["overall", "Overall"], ...(fav ? [["fav", `${tn(fav)} fans`]] : [])])}</div>
+    ${rows.length ? `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th>#</th><th>Manager</th><th class="r hm">Last round</th><th class="r">Points</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.id === "me" ? "me" : ""}" ${r.id === "me" ? 'data-a="go" data-v="points"' : `data-a="rival" data-v="${r.id}" tabindex="0" role="button" aria-label="See ${esc(r.team)}"`}><td>${rk(r)}</td><td>${mgr(r)}</td><td class="r hm">${r.last}</td><td class="r g" style="font-size:22px">${fmt(r.total)}</td></tr>`).join("")}</tbody></table></div></div>` : `<div class="empty">No teams yet.</div>`}
+    ${!me ? `<div class="note" style="margin-top:12px">You're not on the table yet. <a href="#team">Build your league squad</a> before the next deadline.</div>` : ""}${!fav ? `<p class="mute" style="font-size:14px;margin-top:10px"><button class="btn sm" data-a="profile">Pick the team you support</button> to get a supporters' league.</p>` : ""}`;
+  } else if (lb === "md") {
+    const sp = ui.mds || "season", rows = mdBoard(sp), me = rows.find(r => r.id === "me");
+    body = `<div class="row cxbh"><p class="mute">${sp === "last" && S.played ? `Match ${S.played}: ${tn(FX[S.played - 1].h)} v ${tn(FX[S.played - 1].a)}.` : "Total of every match day XI this season."}${me ? ` You're <b>${ord(me.rank)}</b> of ${rows.length}.` : ""}</p>${segs("mds", [["season", "Season"], ["last", "Last match"]])}</div>
+    ${S.played ? `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="ft lbt cxlb"><thead><tr><th>#</th><th>Manager</th><th class="r hm">Matches</th><th class="r">Points</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.id === "me" ? "me" : ""}"><td>${rk(r)}</td><td>${mgr(r)}</td><td class="r hm">${r.n}</td><td class="r g" style="font-size:22px">${fmt(Math.round(r.total))}</td></tr>`).join("")}</tbody></table></div></div>` : `<div class="empty">No matches played yet. The match day leaderboard starts after match 1.</div>`}
+    ${!me ? `<div class="note" style="margin-top:12px">You're not on this board yet. <a href="#matchday">Pick a match day XI</a>.</div>` : ""}`;
+  } else body = cxBoardHTML(ui.chs || "season");
+  return banner("Leaderboards", sub, ["IU", "LQ"], tabs) + `<section class="band" style="padding-top:16px"><div class="wrap">${body}<p class="mute" style="font-size:13px;margin-top:12px">The other managers are sample teams, scored by the same simulation on this device.</p></div></section>`;
 }
 
 /* ---------- predict six & quiz ---------- */
@@ -2926,7 +3180,18 @@ document.addEventListener("click", ev => {
     case "tvAns": tvAnswer(v); break;
     case "tvNext": { const d = trivDay(); if (d.i >= 4) d.done = true; else d.i++; save(); render(); break; }
     case "rw": ui.rw = v; render(); break;
-    case "chTab": ui.cht = v; render(); break;
+    case "lb": ui.lb = v; render(); break;
+    case "lbGo": ui.lb = v; if (location.hash === "#leagues") render(); else location.hash = "#leagues"; break;
+    case "pcbClaim": { const r = PCBR.find(r => r[0] === v); if (!r || xp() < r[1]) break; S.rwc = S.rwc || {}; if (!S.rwc[v]) S.rwc[v] = `PCB-${v.toUpperCase()}-${String(seedOf((S.profile.name || "you") + v) % 9000 + 1000)}`; save(); toast(`${r[2]} claimed. Demo code ready.`); render(); break; }
+    case "lbs": { const [k, x] = v.split(":"); ui[k] = x; render(); break; }
+    case "chTab": ui.cht = v; if (v !== "play") ui.chf = null; render(); scrollTo(0, 0); break;
+    case "cxOpen": cxStart(v); break;
+    case "cxGo": ui.cht = "play"; cxStart(v, true); break;
+    case "cxMode": if (ui.chf) { ui.chf.m = v; render(); { const b = document.querySelector(`[data-a=cxMode][data-v="${v}"]`); b && b.focus(); } } break;
+    case "cxStep": if (v === "hub" || !ui.chf) { ui.chf = null; render(); } else { ui.chf.step = v; ui.cxq = ""; render(); { const fl = $(".cxflow"); fl && fl.getBoundingClientRect().top < 0 && fl.scrollIntoView({ block: "start" }); } } break;
+    case "cxPick": if (ui.chf) { const a = ui.chf.ids, i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else if (a.length < 3) a.push(v); else { toast("You've picked 3. Remove one first."); break; } const y0 = scrollY; render(); scrollTo(0, y0); { const b = document.querySelector(`[data-a=cxPick][data-v="${v}"]`); b && b.focus({ preventScroll: true }); } } break;
+    case "cxConfirm": { const fl = ui.chf; if (!fl || fl.ids.length !== 3) break; if (cxLocked(fl.no)) { toast("Picks locked at the toss."); ui.chf = null; render(); break; } cxEntry(fl.no)[fl.k] = { m: fl.m, ids: [...fl.ids], ok: true }; save(); fl.step = "done"; render(); scrollTo(0, 0); toast(`${CHX[fl.k].name} confirmed`); break; }
+    case "cxMatch": ui.cxm = +v; render(); break;
     case "chSpan": ui.chs = v; render(); break;
     case "badge": { const b = badgesList().find(x => x[0] === v); if (b) toast(`${b[1]}: ${b[3] ? "earned" : b[2]}`); break; }
     case "redeem": toast(`Demo code: PSLPLAY-${(1000 + (+v) * 731) % 9000 + 1000}. Not a real voucher.`); break;
@@ -2998,6 +3263,7 @@ document.addEventListener("click", ev => {
 document.addEventListener("input", ev => {
   const t = ev.target;
   if (t.id === "pq") { ui.pick.q = t.value; pickList(); }
+  if (t.id === "cxq") { ui.cxq = t.value; const pos = t.selectionStart; render(); const n = $("#cxq"); n.focus(); n.setSelectionRange(pos, pos); }
   if (t.id === "iq") { ui.iq = t.value; const pos = t.selectionStart; render(); const n = $("#iq"); n.focus(); n.setSelectionRange(pos, pos); }
   if (t.id === "sq") { ui.stats.q = t.value; ui.stats.n = 30; const pos = t.selectionStart; render(); const n = $("#sq"); n.focus(); n.setSelectionRange(pos, pos); }
 });
