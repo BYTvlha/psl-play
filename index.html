@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1994,13 +1994,45 @@ tr.me .xpc b{color:#083645}
 @media (max-width:700px){.banner .hb.hkit{height:150px;bottom:12px;right:10px}}
 .banner .hb.hkit{height:82%;max-height:200px;top:auto;bottom:9%;right:clamp(24px,5vw,72px)}
 @media (max-width:700px){.banner .hb.hkit{height:120px;max-height:none;top:auto;bottom:18px;right:12px}}
+/* v7.39 manager dashboard inside the home banner */
+.hero.hx .dash{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:26px;background:rgba(8,54,69,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#F8F4ED;box-shadow:0 24px 50px -24px rgba(3,30,40,.55);max-width:560px}
+.dash .dmgr{display:flex;align-items:center;gap:14px}
+.dash .dbadge{flex:none;width:62px;height:62px;border-radius:16px;background:#F8F4ED;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 3px rgba(227,255,0,.35)}
+.dash .dbadge img{width:48px;height:auto}
+.dash .dmgr b{display:block;font-family:Garp,sans-serif;font-size:clamp(24px,2.4vw,32px);line-height:1;color:#F8F4ED}
+.dash .dmgr small{display:block;margin-top:4px;font-size:14px;color:rgba(248,244,237,.75)}
+.dash .dstats{display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:end;border-top:1px solid rgba(248,244,237,.16);border-bottom:1px solid rgba(248,244,237,.16);padding:14px 0}
+.dash .dstats>*{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:inherit;border-radius:16px;padding:6px 4px;transition:background-color .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.dash .dstats a:hover{background:rgba(248,244,237,.08)}
+.dash .dstats a:active{transform:scale(.97)}
+.dash .dstats b{font-family:Garp,sans-serif;font-size:clamp(30px,3vw,40px);line-height:1;color:#F8F4ED}
+.dash .dstats small{font-size:13.5px;color:rgba(248,244,237,.75);display:inline-flex;align-items:center;gap:4px}
+.dash .dmain small{color:#4DD8FF;font-weight:600}
+.dash .dmain small.lv{color:#E3FF00}
+.dash .dmain small i{width:8px;height:8px;border-radius:50%;background:#E3FF00;margin-right:4px;animation:dashLv 1.6s ease-in-out infinite}
+@keyframes dashLv{50%{opacity:.25}}
+.dash .dmain b{font-size:clamp(56px,6vw,78px);color:#E3FF00;text-shadow:0 6px 24px rgba(227,255,0,.25)}
+.dash .dmain span{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:15px}
+.dash .dnext{text-align:center;line-height:1.3}
+.dash .dnext small{display:block;font-size:13.5px;color:#4DD8FF;font-weight:600}
+.dash .dnext span{font-weight:600;font-size:clamp(15px,1.4vw,18px)}
+.dash .dbtns{display:grid;gap:10px}
+.dash .dbtns .btn{width:100%;justify-content:center;gap:10px;min-height:52px;font-size:16px}
+.dash .dbtns .btn.glass{background:rgba(248,244,237,.1);color:#F8F4ED;border:1.5px solid rgba(248,244,237,.22)}
+.dash .dbtns .btn.glass:hover{background:rgba(248,244,237,.18)}
+@media (prefers-reduced-motion:reduce){.dash .dmain small i{animation:none}}
+@media (max-width:820px){.hero.hx .dash{max-width:none;padding:16px;gap:12px}.dash .dbadge{width:52px;height:52px}.dash .dbadge img{width:40px}}
+.hero.hx .dash{flex:none;height:auto;align-self:flex-start;width:100%}
+.dash .dbtns .btn.pri{background:#E3FF00;color:#083645;border:0;box-shadow:0 10px 24px -10px rgba(227,255,0,.6)}
+.dash .dbtns .btn.pri:hover{background:#EEFF4D}
+@media (min-width:821px){.hero.hx .dash{margin-block:auto}}
 
 </style>
 </head>
 <body>
 <a href="#main" class="skipl" data-a="skip">Skip to content</a>
 <header class="hdr"><div class="wrap">
-  <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392"><img class="logo d" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392"></a>
+  <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="980" height="313"><img class="logo d" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="980" height="313"></a>
   <nav class="nav" id="nav" aria-label="Main"></nav>
   <div class="xp" id="xp" style="margin-left:auto"></div>
   <button class="ibtn" id="theme" data-a="theme" aria-label="Switch theme"></button>
@@ -2008,7 +2040,7 @@ tr.me .xpc b{color:#083645}
 </div></header>
 <main id="main"><section class="wrap"><div class="hero"><div class="ht"><h1>PSL PLAY<span>Loading the season…</span></h1></div></div></section></main>
 <footer class="foot"><div class="wrap">
-  <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392" style="height:44px"><img class="logo d" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392" style="height:44px"></a>
+  <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="980" height="313" style="height:44px"><img class="logo d" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="980" height="313" style="height:44px"></a>
   <nav aria-label="Footer"><a href="#team">League squad</a><a href="#matchday">Match day squad</a><a href="#points">Points</a><a href="#fixtures">Fixtures</a><a href="#stats">Stats</a><a href="#leagues">Leaderboards</a><a href="#challenges">Challenges</a><a href="#rewards">Rewards</a><a href="#how">How to play</a></nav>
   <p>PSL 11 season replay. Squads, prices and PSL 10 stats from PSL PLAY. Match results and the other managers are simulated on this device and are not real. Your team is saved in this browser.</p>
 </div></footer>
@@ -2018,7 +2050,7 @@ tr.me .xpc b{color:#083645}
 <script>
 /* PSL PLAY data. Squads, prices and fixtures for the PSL 11 replay; PSL 10 season stats and last-3 form. */
 window.PSL_DATA = {
-  rules: { budget: 100, squad: { WK: 2, BAT: 5, AR: 4, BOWL: 4 }, xiMin: { WK: 1, BAT: 3, AR: 1, BOWL: 3 }, teamCap: 4, freeTransfers: 5, extraTransferFee: 100, mdBudget: 100, mdSideCap: 7, mdMarquee: 2, emSquad: 2, emXI: 1, chemAt: 4, chemMult: 1.5, superSubs: 2 },
+  rules: { budget: 100, squad: { WK: 2, BAT: 5, AR: 4, BOWL: 4 }, xiMin: { WK: 1, BAT: 3, AR: 1, BOWL: 3 }, teamCap: 4, freeTransfers: 0, extraTransferFee: 100, maxTransfers: 3, transferFee: 100, mdBudget: 100, mdSideCap: 7, mdMarquee: 2, emSquad: 2, emXI: 1, chemAt: 4, chemMult: 1.5, superSubs: 2 },
   teams: {
     HK: { name: "Hyderabad Kingsmen", short: "Kingsmen", c1: "#141414", c2: "#D4A24C" },
     IU: { name: "Islamabad United", short: "United", c1: "#D7262E", c2: "#7A0E14" },
@@ -2421,20 +2453,27 @@ function myRound(r) { const h = S.hist[r]; if (!h || RS[r - 1] > S.played) retur
 function myTotal() { let t = 0; for (let r = 1; r <= NR; r++) { const s = myRound(r); if (s) t += s.total; } return t; }
 function transferInfo() {
   const prev = lastLocked();
-  if (S.ft === null || !prev) return { unlimited: true, used: 0, extra: 0, cost: 0 };
-  const used = S.squad.filter(id => P[id] && !prev.squad.includes(id)).length;
-  const free = S.chipNext === "wc" ? Infinity : S.ft;
-  const extra = Math.max(0, used - free);
-  return { unlimited: false, used, free: S.ft, extra, cost: extra * R.extraTransferFee };
+  if (S.ft === null || !prev) return { unlimited: true, used: 0, extra: 0, cost: 0, left: Infinity };
+  const used = S.squad.filter(id => P[id] && !prev.squad.includes(id)).length, wc = S.chipNext === "wc";
+  /* v7.39: at most 3 transfers a round, Rs 100 each, paid from the wallet when the round locks. Wildcard: unlimited and free. */
+  return { unlimited: false, wc, used, max: wc ? Infinity : R.maxTransfers, left: wc ? Infinity : Math.max(0, R.maxTransfers - used), extra: wc ? 0 : used, cost: wc ? 0 : used * R.transferFee, free: 0 };
+}
+/* can one more player come in? */
+function trBlock(id) {
+  const ti = transferInfo(), prev = lastLocked(); if (ti.unlimited || ti.wc || !prev || prev.squad.includes(id)) return "";
+  const er = editRound();
+  if (ti.used >= R.maxTransfers) return `You've used all ${R.maxTransfers} transfers for round ${er}. Bring a player back, or play the Wildcard.`;
+  if (S.wallet < (ti.used + 1) * R.transferFee) return `Each transfer costs Rs ${R.transferFee}. Top up your wallet to make another.`;
+  return "";
 }
 function lockRound(r) {
   if (!lineupOK()) { const prev = lastLocked(); if (!prev) { S.hist[r] = null; return; } S.squad = [...prev.squad]; S.xi = [...prev.xi]; S.bench = [...prev.bench]; S.cap = prev.cap; S.vc = prev.vc; }
   const ti = transferInfo();
-  if (!ti.unlimited) { S.wallet -= ti.cost; S.ft = S.chipNext === "wc" ? S.ft : Math.max(0, S.ft - ti.used); }
+  if (!ti.unlimited && ti.cost) { S.wallet -= ti.cost; if (typeof txAdd === "function") txAdd(`${ti.used} transfer${ti.used > 1 ? "s" : ""}, round ${r}`, -ti.cost); }
   S.hist[r] = { squad: [...S.squad], xi: [...S.xi], bench: [...S.bench], cap: S.cap, vc: S.vc, chip: S.chipNext, tr: ti.used, cost: ti.cost };
   if (S.chipNext) S.chipsUsed[S.chipNext] = r;
   S.chipNext = null;
-  S.ft = (S.ft === null ? 0 : S.ft) + R.freeTransfers;
+  S.ft = 0;
 }
 function advance(n = 1) {
   let last = null;
@@ -2483,7 +2522,9 @@ const ICON = {
   wc: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   left: '<path d="M15 6l-6 6 6 6"/>',
-  chev: '<path d="M9 6l6 6-6 6"/>'
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  shirt: '<path d="M8 3 3.5 5.5 5 10l2-.8V21h10V9.2l2 .8 1.5-4.5L16 3a4 4 0 0 1-8 0Z"/>',
+  swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>'
 };
 const ico = (n, s = 20) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2600); }
@@ -2551,12 +2592,12 @@ function vHome() {
   const done = []; for (let no = S.played; no >= Math.max(1, S.played - 3); no--) done.push(no);
   const cr = n ? fxRound(n) : NR, lastR = lastRoundStarted(), lastSc = lastR ? myRound(lastR) : null;
   return `
-  <section class="wrap"><div class="hero hx"><picture class="hx-pic"><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="(min-width: 1240px) 1140px, 92vw" width="2280" height="1490"><img class="hx-art" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi" width="1170" height="1593" fetchpriority="high"></picture><img class="hx-logo-m" src="assets/logo-light.svg" alt="" width="1150" height="392">
-    <div class="ht"><div class="ht-top"><img class="hx-logo" src="assets/logo-light.svg" alt="" width="1150" height="392"><div class="row"><span class="chip ${lr ? "lime dot" : "az"}">${lr ? `Round ${lr} live` : `Round ${Math.min(cr, NR)} of ${NR}`}</span><span class="chip">HBL PSL 11 replay</span></div></div>
-      <div class="ht-mid"><h1>${head}</h1>
+  <section class="wrap"><div class="hero hx"><picture class="hx-pic"><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="(min-width: 1240px) 1140px, 92vw" width="2280" height="1490"><img class="hx-art" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi" width="1170" height="1593" fetchpriority="high"></picture><img class="hx-logo-m" src="assets/logo-light.svg" alt="" width="980" height="313">
+    <div class="ht"><div class="ht-top"><img class="hx-logo" src="assets/logo-light.svg" alt="" width="980" height="313"><div class="row"><span class="chip ${lr ? "lime dot" : "az"}">${lr ? `Round ${lr} live` : `Round ${Math.min(cr, NR)} of ${NR}`}</span><span class="chip">HBL PSL 11 replay</span></div></div>
+      ${dashOn() ? dashHTML() : `<div class="ht-mid"><h1>${head}</h1>
       <p>Fifteen players, Rs 100m. Your eleven score from every ball, all season long. Plus a one-match game for every fixture.</p></div>
       <div class="ht-bot">${dl ? `<div class="dl"><div><small>Deadline</small><span class="g">${esc(dl.date)}</span></div><div><small>Toss</small><span class="g">${PSL.time(dl.ts)}</span></div><div><small>Played</small><span class="g">${S.played}/${NM}</span></div></div>` : ""}
-      <div class="row"><a class="btn pri" href="#team">${squadDone() ? "Pick your team" : "Build your team"} ${ico("arrow", 18)}</a><a class="btn glass" href="#how">How to play</a></div></div></div>
+      <div class="row"><a class="btn pri" href="#team">${squadDone() ? "Pick your team" : "Build your team"} ${ico("arrow", 18)}</a><a class="btn glass" href="#how">How to play</a></div></div>`}</div></div>
     
   </div>
   ${comp("Challenges", `<div class="two three popc"><div class="popfl" data-still aria-hidden="true"></div>${chCards()}</div>`, `<button class="btn sm" data-a="lbGo" data-v="cx">Challenges leaderboard</button>`)}
@@ -2586,6 +2627,25 @@ function mdModeCard(n) {
     <span class="mdb"><span class="mdteams">${logo(f.h, "lg mdl")}<h3>${tn(f.h)} <i>v</i> ${tn(f.a)}</h3>${logo(f.a, "lg mdl")}</span>
     <span class="mdmeta"><span>Match ${f.no} · ${esc(f.city)}</span><span class="mdt"><b>${PSL.time(f.ts)}</b> ${esc(f.date)}</span></span>
     <span class="m">${sub ? "Your XI is submitted" : "Pick eleven · locks at the toss"}</span></span></a>`;
+}
+/* v7.39: once round 1 is under way the home banner becomes the manager's own dashboard */
+const dashOn = () => S.played > 0 && (squadDone() || lockedRounds().length > 0);
+function dashHTML() {
+  const r = Math.max(1, lastRoundStarted()), sc = myRound(r), pts = sc ? sc.total : 0, live = liveRound() === r;
+  const all = PSL.SAMPLES.map(x => PSL.sampleSeason(x, S.played).byR[r - 1] || 0);
+  const avg = Math.round(sum(all) / all.length), hi = Math.max(...all, pts);
+  const er = editRound(), dl = er ? FX[RS[er - 1] - 1] : null, tab = table(), me = tab.find(t => t.id === "me");
+  const fav = S.profile.fav || (S.squad[0] && P[S.squad[0]] ? P[S.squad[0]].t : "LQ");
+  return `<div class="dash">
+    <div class="dmgr"><span class="dbadge"><img src="assets/kit-${fav}.webp" alt="" width="349" height="420"></span><div><b>${esc(S.profile.team || "My XI")}</b><small>${esc(S.profile.name || "Manager")}${me && S.played ? ` · Rank ${me.rank} of ${tab.length}` : ""}</small></div></div>
+    <div class="dstats">
+      <div class="dside"><b>${avg}</b><small>Average</small></div>
+      <a class="dmain" href="#points" data-a="dashPts" data-v="${r}"><small class="${live ? "lv" : ""}">${live ? `<i></i>Round ${r}, live` : `Round ${r}, final`}</small><b>${pts}</b><span>Points ${ico("arrow", 16)}</span></a>
+      <a class="dside" href="#leagues"><b>${hi}</b><small>Highest ${ico("arrow", 14)}</small></a>
+    </div>
+    ${dl ? `<div class="dnext"><small>Round ${er}</small><span>Deadline: ${esc(dl.date)}, ${PSL.time(dl.ts)} PKT</span></div>` : `<div class="dnext"><small>Season complete</small><span>Total ${myTotal()} points</span></div>`}
+    <div class="dbtns"><button class="btn pri" data-a="dashGo" data-v="pick">${ico("shirt", 20)} Pick team</button><button class="btn glass" data-a="dashGo" data-v="transfers" ${er ? "" : "disabled"}>${ico("swap", 20)} Transfers</button></div>
+  </div>`;
 }
 function scoreCard(r, sc) {
   const all = PSL.SAMPLES.map(s => PSL.sampleSeason(s, S.played).byR[r - 1] || 0);
@@ -2649,15 +2709,15 @@ function formTable(n) {
 /* ---------- splash & onboarding ---------- */
 function obHTML(i) {
   const dots = `<div class="dots">${[1, 2, 3].map(k => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div>`;
-  const badge = `<span class="badge lgb"><img class="lgd" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392"><img class="lgl" src="assets/logo-light.svg" alt="" width="1150" height="392"></span>`;
+  const badge = `<span class="badge lgb"><img class="lgd" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="980" height="313"><img class="lgl" src="assets/logo-light.svg" alt="" width="980" height="313"></span>`;
   if (i === 0) return `<div class="ph s0"><button class="skip" data-a="obDone">Skip</button>
-    <div class="art"><picture><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="1200px"><img class="full" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi"></picture><img class="obl" src="assets/logo-light.svg" alt="" width="1150" height="392"></div>
+    <div class="art"><picture><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="1200px"><img class="full" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi"></picture><img class="obl" src="assets/logo-light.svg" alt="" width="980" height="313"></div>
     <div class="low panel2">${badge}<h2>Your XI.<br>Every ball.</h2><p>The fantasy game of the HBL PSL. Two games, one season.</p><button class="btn dark" data-a="ob" data-v="1">Get started</button><button class="lnk" data-a="authLogin">I already play</button></div></div>`;
   if (i === 1) { const pick = S.profile.fav || null, order = ["LQ", "KK", "IU", "PZ", "QG", "MS", "HK", "RP"];
     const grid = `<div class="tg" role="radiogroup" aria-label="Favourite team">${order.map(t => `<button role="radio" aria-checked="${t === pick}" class="${t === pick ? "on" : ""}" data-a="fav" data-v="${t}" aria-label="${esc(TEAMS[t].name)}">${logo(t, "tlogo", 1)}<b>${esc(TEAMS[t].short)}</b></button>`).join("")}</div>`;
-    return `<div class="ph s1"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="obtl" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392"><img class="fit" src="assets/splash-3.webp" alt="Player cards for Faheem Ashraf, Maaz Sadaqat and Haris Rauf" width="860" height="1147"></div>
+    return `<div class="ph s1"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="obtl" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="980" height="313"><img class="fit" src="assets/splash-3.webp" alt="Player cards for Faheem Ashraf, Maaz Sadaqat and Haris Rauf" width="860" height="1147"></div>
     <div class="low panel2">${badge}${dots}<h2>Who's your<br>favourite team?</h2><p>Pick one. We'll show their matches first.</p>${grid}<button class="btn dark" data-a="ob" data-v="2" ${pick ? "" : "disabled"}>${pick ? `Next: back the ${esc(TEAMS[pick].short)}` : "Next"}</button></div></div>`; }
-  if (i === 2) return `<div class="ph s2"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="full" src="assets/splash-2.webp" alt="Shadab Khan"><img class="obtl" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392"><span class="x2">2x</span><span class="capt">Captain</span></div>
+  if (i === 2) return `<div class="ph s2"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="full" src="assets/splash-2.webp" alt="Shadab Khan"><img class="obtl" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="980" height="313"><span class="x2">2x</span><span class="capt">Captain</span></div>
     <div class="low panel2">${badge}${dots}<span class="obk md shine">Season-long Fantasy</span><h2>Pick your XI and captain</h2><p>Your captain scores double. Your team locks at the toss of each round's first match.</p><button class="btn dark" data-a="ob" data-v="3">Next</button></div></div>`;
   const n3 = nextNo() || 1, TROPHY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0zM12 12v4M8 20h8M6 5H4v2a3 3 0 0 0 3 3M18 5h2v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const league = `<article class="sc lgc" aria-label="Season-long Fantasy"><div class="stage"><img class="lgart" src="assets/ob-league.webp" alt="Babar Azam and Shaheen Shah Afridi" width="1200" height="505"><div class="top"><span></span><span class="chip live">10 rounds</span></div></div><span class="vs" aria-hidden="true"><b>${TROPHY}</b></span>
@@ -3430,12 +3490,12 @@ function vTeam() {
   const stars = [...new Set(S.squad.filter(id => PHOTO_OF[id]).map(id => PHOTO_OF[id]))].slice(0, 3);
   return banner(building ? "Build your squad" : esc(S.profile.team || "My team"), dl ? `Round ${er} deadline: ${PSL.when(dl.ts)} PKT` : "The season is over.", stars.length ? stars : ["IU", "PZ", "LQ"], building ? `<button class="on">Build squad</button>` : `<button class="${mode === "pick" ? "on" : ""}" data-a="tm" data-v="pick" ${squadDone() ? "" : "disabled"}>Pick team</button><button class="${mode === "transfers" ? "on" : ""}" data-a="tm" data-v="transfers">Transfers</button><a href="#points">Points</a>`) + `<section class="band" style="padding-top:16px"><div class="wrap">
     <div class="thead"><div class="seg"><button class="${!ui.list ? "on" : ""}" data-a="list" data-v="0">Pitch</button><button class="${ui.list ? "on" : ""}" data-a="list" data-v="1">List</button></div><span class="xbtns"><button class="btn sm intb" data-a="intelGo" data-v="team" aria-label="Player intelligence">${fico("intel", 18)}<span class="lg">Player intelligence</span><span class="sh" aria-hidden="true">Intel</span></button></span></div>
-    <div class="stats4 tones"><div><small>Money left</small><span class="g ${left < 0 ? "warn" : ""}">Rs ${fmt(left)}m</span></div><div><small>Squad</small><span class="g">${S.squad.length}/15</span></div><div><small>Free transfers</small><span class="g">${ti.unlimited ? "Unlimited" : (S.chipNext === "wc" ? "Wildcard" : Math.max(0, S.ft - ti.used) + " left")}</span></div><div><small>${ti.extra ? "Transfer cost" : "Wallet"}</small><span class="g ${ti.extra ? "warn" : ""}">Rs ${ti.extra ? ti.cost : S.wallet.toLocaleString()}</span></div></div>
+    <div class="stats4 tones"><div><small>Money left</small><span class="g ${left < 0 ? "warn" : ""}">Rs ${fmt(left)}m</span></div><div><small>Squad</small><span class="g">${S.squad.length}/15</span></div><div><small>Transfers left</small><span class="g">${ti.unlimited ? "Unlimited" : ti.wc ? "Wildcard" : `${ti.left} of ${R.maxTransfers}`}</span></div><div><small>${ti.extra ? "Transfer cost" : "Wallet"}</small><span class="g ${ti.extra ? "warn" : ""}">Rs ${ti.extra ? ti.cost : S.wallet.toLocaleString()}</span></div></div>
     <div class="tgrid"><div>${ui.list ? list : pitch}${ui.swap ? `<div class="note good" style="margin-top:12px">Pick a player to swap with ${esc(P[ui.swap].name)}. <button class="btn sm" data-a="cancelSwap">Cancel</button></div>` : ""}</div>
     <div class="side">
       <div class="card" style="padding:16px">${dl ? `<p class="m" style="margin:0">Round ${er} deadline</p><p class="mute" style="margin:0 0 8px">${PSL.when(dl.ts)} PKT, at the toss of ${tn(dl.h)} v ${tn(dl.a)}</p>` : `<p class="m">The season is over.</p>`}
         ${building ? `${probs.length ? `<div class="note">${probs.map(esc).join(". ")}.</div>` : ""}<div class="row" style="margin-top:12px"><button class="btn pri" data-a="auto">Auto-pick the rest</button><button class="btn" data-a="clearSquad">Clear</button></div><p class="mute" style="font-size:14px;margin:12px 0 0">Tap an empty shirt to add a player. At most ${R.teamCap} from one team.</p>${saveBar()}`
-      : mode === "transfers" ? `${ti.unlimited ? `<div class="note good">Transfers are free and unlimited until your first round locks.</div>` : `<div class="note ${ti.extra ? "bad" : ""}">${ti.used} transfer${ti.used === 1 ? "" : "s"} made${ti.extra ? `, ${ti.extra} over your free ones: Rs ${ti.cost} comes out of your wallet when round ${er} locks` : ""}.</div>`}${probs.length ? `<div class="note bad" style="margin-top:8px">${probs.map(esc).join(". ")}.</div>` : ""}<div class="row" style="margin-top:12px">${S.squad.length < 15 ? `<button class="btn pri" data-a="auto">Auto-pick the rest</button>` : ""}<button class="btn" data-a="undoTr" ${lastLocked() ? "" : "disabled"}>Undo transfers</button></div><p class="mute" style="font-size:14px;margin:12px 0 0">Tap a player to transfer him out, then pick a replacement in the same role.</p>${saveBar()}`
+      : mode === "transfers" ? `${ti.unlimited ? `<div class="note good">Transfers are free and unlimited until your first round locks.</div>` : ti.wc ? `<div class="note good">Wildcard on: unlimited free transfers for round ${er}.</div>` : `<div class="note ${ti.left ? "" : "bad"}"><b>${ti.used} of ${R.maxTransfers}</b> transfers used for round ${er}. Each costs Rs ${R.transferFee}${ti.cost ? `: Rs ${ti.cost} comes out of your wallet when round ${er} locks` : ""}.${ti.left ? "" : " No more this round."}</div>`}${probs.length ? `<div class="note bad" style="margin-top:8px">${probs.map(esc).join(". ")}.</div>` : ""}<div class="row" style="margin-top:12px">${S.squad.length < 15 ? `<button class="btn pri" data-a="auto">Auto-pick the rest</button>` : ""}<button class="btn" data-a="undoTr" ${lastLocked() ? "" : "disabled"}>Undo transfers</button></div><p class="mute" style="font-size:14px;margin:12px 0 0">Tap a player to transfer him out, then pick a replacement in the same role.</p>${saveBar()}`
       : `${!lineupOK() ? `<div class="note bad">Your eleven needs at least 1 keeper, 3 batters, 1 all-rounder, 3 bowlers and 1 emerging player, plus a captain and a vice-captain.</div>` : `<div class="note good">Your team is saved for round ${er || "–"}. Tap a player to make him captain or swap him with the bench.</div>`}${chemNote()}${saveBar()}`}
       </div>
       ${!building ? `<div class="card" style="padding:16px"><h3 style="margin-bottom:10px">Chips <span class="mute" style="font-family:Inter;font-size:14px">one each per season</span></h3><div class="chips">${[["tc", "Triple captain", "Captain scores 3x"], ["bb", "Bench boost", "Bench players score too"], ["wc", "Wildcard", "Unlimited free transfers"]].map(([k, l, d]) => { const used = S.chipsUsed[k], on = S.chipNext === k; return `<div class="chipc c-${k} ${on ? "on" : ""} ${used ? "used" : ""}"><span class="ico">${ico(k)}</span><b>${l}</b><small>${used ? "Played in round " + used : d}</small>${used ? "" : `<button class="btn sm ${on ? "dk" : ""}" data-a="chip" data-v="${k}" ${er ? "" : "disabled"}>${on ? "Cancel" : "Play"}</button>`}</div>`; }).join("")}</div><p class="mute" style="font-size:13px;margin:10px 0 0">One chip a round. It plays when round ${er || "–"} locks.</p></div>
@@ -3448,7 +3508,7 @@ function removeP(id) {
   if (S.cap === id) S.cap = h; if (S.vc === id) S.vc = h;
 }
 function addP(id, quiet) {
-  const why = PSL.canAdd(S.squad, id); if (why) { if (!quiet) toast(why); return false; }
+  const why = trBlock(id) || PSL.canAdd(S.squad, id); if (why) { if (!quiet) toast(why); return false; }
   S.squad.push(id); const h = ph(P[id].role);
   const i = S.xi.indexOf(h); if (i >= 0) S.xi[i] = id; else { const j = S.bench.indexOf(h); if (j >= 0) S.bench[j] = id; }
   if (S.cap === h) S.cap = id; if (S.vc === h) S.vc = id;
@@ -3855,7 +3915,7 @@ function vHow() {
   <h3>Your squad</h3><p>Fifteen players for Rs ${R.budget}m: 2 keepers, 5 batters, 4 all-rounders and 4 bowlers, with at most ${R.teamCap} from one team. Prices run from Rs 5.5m to Rs 9.5m.</p>
   <h3>Your eleven</h3><p>Eleven start each round, with at least 1 keeper, 3 batters, 1 all-rounder and 3 bowlers. Your captain scores double; if he doesn't play, your vice-captain does. Super subs (SS1, SS2) come on first for any starter who didn't play, then the rest of the bench in order.</p>
   <h3>Rounds and deadlines</h3><p>${NR} rounds of 3 to 5 matches. Your team locks at the toss of each round's first match.</p>
-  <h3>Transfers</h3><p>Unlimited and free until round 1 locks. After that each round brings ${R.freeTransfers} free transfers; each extra one costs Rs ${R.extraTransferFee} from your wallet.</p>
+  <h3>Transfers</h3><p>Unlimited and free until round 1 locks. After that you can make at most ${R.maxTransfers} transfers a round, and each one costs Rs ${R.transferFee} from your wallet, taken when the round locks. Undo a transfer before the deadline and you aren’t charged. The Wildcard chip gives one round of unlimited free transfers.</p>
   <h3>Chips</h3><p>One use each per season, one per round: <b>Triple captain</b> (captain scores 3x), <b>Bench boost</b> (all 15 score) and <b>Wildcard</b> (unlimited free transfers for a round). A chip plays when the round locks, and you can cancel it until then.</p>
 
   <h2 id="h-score">How players score</h2><p>The same points count in the League squad and the Match day squad.</p><table>${pts.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>
@@ -3935,7 +3995,7 @@ function route() {
   routed = true;
 }
 let routed = false;
-function applyTheme() { if (S.theme) document.documentElement.dataset.theme = S.theme; }
+function applyTheme() { document.documentElement.dataset.theme = S.theme || "light"; } /* v7.39: light mode first; dark only when the player picks it */
 
 /* ---------- events ---------- */
 document.addEventListener("click", ev => {
@@ -4016,6 +4076,8 @@ document.addEventListener("click", ev => {
     case "formRole": ui.formRole = v; render(); break;
     case "adv": { const no = nextNo(); const m = advance(+v || 1); if (m) toast(+v > 1 ? `Played to match ${S.played}. ${tn(m.winner)} won the last one.` : `Match ${no}: ${tn(m.winner)} won by ${m.margin}`); render(); break; }
     case "resetSeason": if (el.dataset.ok) { const keep = { profile: S.profile, theme: S.theme, welcome: false }; S = Object.assign(fresh(), keep); save(); render(); toast("The season starts again"); } else { el.dataset.ok = 1; el.textContent = "Tap again to restart"; setTimeout(() => { if (el.isConnected) { delete el.dataset.ok; el.textContent = "Start the season again"; } }, 3000); } break;
+    case "dashGo": ui.tm = v; ui.swap = null; ui.list = false; location.hash = "#team"; scrollTo(0, 0); break;
+    case "dashPts": ui.ptsRound = +v; break;
     case "tm": ui.tm = v; ui.swap = null; if (sheetOpen()) closeSheet(); render(); break;
     case "list": ui.list = v === "1"; render(); break;
     case "vmenu": ui.vOpen = !ui.vOpen; render(); if (ui.vOpen) { const o = $(".vlist .on"); o && o.focus(); } else { const b = $(".vbtn"); b && b.focus(); } break;
@@ -4127,9 +4189,9 @@ function afield(id, label, type, icon, val = "", err = "", ac = "") {
 }
 function authHTML(mode, st = {}) {
   const e = st.err || {}, v = st.val || {};
-  const lg = `<img class="alogo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="1150" height="392"><img class="alogo d" src="assets/logo-dark.svg" alt="" width="1150" height="392">`;
-  if (mode === "splash") return `<div class="ph auth asplash"><img src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="1150" height="392"><span class="tag">Your XI. Every ball.</span></div>`;
-  const side = `<div class="aside" aria-hidden="true"><img class="asl" src="assets/logo-dark.svg" alt="" width="1150" height="392"><p>Fifteen players. Rs 100m.<br>Ten rounds of the HBL PSL.</p><img class="abg" src="assets/login-art.webp" alt="" width="900" height="1440" decoding="async"></div>`;
+  const lg = `<img class="alogo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="980" height="313"><img class="alogo d" src="assets/logo-dark.svg" alt="" width="980" height="313">`;
+  if (mode === "splash") return `<div class="ph auth asplash"><img src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="980" height="313"><span class="tag">Your XI. Every ball.</span></div>`;
+  const side = `<div class="aside" aria-hidden="true"><img class="asl" src="assets/logo-dark.svg" alt="" width="980" height="313"><p>Fifteen players. Rs 100m.<br>Ten rounds of the HBL PSL.</p><img class="abg" src="assets/login-art.webp" alt="" width="900" height="1440" decoding="async"></div>`;
   const social = `<div class="or"><span>Or continue with</span></div><div class="soc"><button type="button" class="btn" data-a="authSocial" data-v="Google">${GOOGLE}Google</button><button type="button" class="btn" data-a="authSocial" data-v="Apple">${APPLE}Apple</button></div>`;
   const top = back => `<div class="atop"><button class="aback" data-a="${back}" aria-label="Back">${aico("back")}</button>${lg}<span class="demo">Demo</span></div>`;
   if (mode === "signup") return `<div class="ph auth">${side}<form class="aform" data-k="signup" novalidate>${top("authBack")}<h2>Create an account</h2><p class="asub">Save your squad and play with friends. It takes a minute.</p>
