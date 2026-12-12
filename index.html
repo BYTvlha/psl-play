@@ -2079,7 +2079,7 @@ tr.me .xpc b{color:#083645}
 <body>
 <a href="#main" class="skipl" data-a="skip">Skip to content</a>
 <header class="hdr"><div class="wrap">
-  <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="980" height="313"><img class="logo d" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="980" height="313"></a>
+  <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg?v=3" alt="HBL PSL PLAY" width="980" height="313"><img class="logo d" src="assets/logo-dark.svg?v=3" alt="HBL PSL PLAY" width="980" height="313"></a>
   <nav class="nav" id="nav" aria-label="Main"></nav>
   <div class="xp" id="xp" style="margin-left:auto"></div>
   <button class="ibtn" id="theme" data-a="theme" aria-label="Switch theme"></button>
@@ -2087,7 +2087,7 @@ tr.me .xpc b{color:#083645}
 </div></header>
 <main id="main"><section class="wrap"><div class="hero"><div class="ht"><h1>PSL PLAY<span>Loading the season…</span></h1></div></div></section></main>
 <footer class="foot"><div class="wrap">
-  <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="980" height="313" style="height:44px"><img class="logo d" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="980" height="313" style="height:44px"></a>
+  <a href="#home" aria-label="PSL PLAY home"><img class="logo l" src="assets/logo-light.svg?v=3" alt="HBL PSL PLAY" width="980" height="313" style="height:44px"><img class="logo d" src="assets/logo-dark.svg?v=3" alt="HBL PSL PLAY" width="980" height="313" style="height:44px"></a>
   <nav aria-label="Footer"><a href="#team">League squad</a><a href="#matchday">Match day squad</a><a href="#points">Points</a><a href="#fixtures">Fixtures</a><a href="#stats">Stats</a><a href="#leagues">Leaderboards</a><a href="#challenges">Challenges</a><a href="#rewards">Rewards</a><a href="#how">How to play</a></nav>
   <p>PSL 11 season replay. Squads, prices and PSL 10 stats from PSL PLAY. Match results and the other managers are simulated on this device and are not real. Your team is saved in this browser.</p>
 </div></footer>
@@ -2640,8 +2640,8 @@ function vHome() {
   const cr = n ? fxRound(n) : NR, lastR = lastRoundStarted(), lastSc = lastR ? myRound(lastR) : null;
   return `
   ${dashOn() ? `<section class="wrap">${dashHTML()}</section>` : `
-  <section class="wrap"><div class="hero hx"><picture class="hx-pic"><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="(min-width: 1240px) 1140px, 92vw" width="2280" height="1490"><img class="hx-art" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi" width="1170" height="1593" fetchpriority="high"></picture><img class="hx-logo-m" src="assets/logo-light.svg" alt="" width="980" height="313">
-    <div class="ht"><div class="ht-top"><img class="hx-logo" src="assets/logo-light.svg" alt="" width="980" height="313"><div class="row"><span class="chip ${lr ? "lime dot" : "az"}">${lr ? `Round ${lr} live` : `Round ${Math.min(cr, NR)} of ${NR}`}</span><span class="chip">HBL PSL 11 replay</span></div></div>
+  <section class="wrap"><div class="hero hx"><picture class="hx-pic"><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="(min-width: 1240px) 1140px, 92vw" width="2280" height="1490"><img class="hx-art" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi" width="1170" height="1593" fetchpriority="high"></picture><img class="hx-logo-m" src="assets/logo-light.svg?v=3" alt="" width="980" height="313">
+    <div class="ht"><div class="ht-top"><img class="hx-logo" src="assets/logo-light.svg?v=3" alt="" width="980" height="313"><div class="row"><span class="chip ${lr ? "lime dot" : "az"}">${lr ? `Round ${lr} live` : `Round ${Math.min(cr, NR)} of ${NR}`}</span><span class="chip">HBL PSL 11 replay</span></div></div>
       <div class="ht-mid"><h1>${head}</h1>
       <p>Fifteen players, Rs 100m. Your eleven score from every ball, all season long. Plus a one-match game for every fixture.</p></div>
       <div class="ht-bot">${dl ? `<div class="dl"><div><small>Deadline</small><span class="g">${esc(dl.date)}</span></div><div><small>Toss</small><span class="g">${PSL.time(dl.ts)}</span></div><div><small>Played</small><span class="g">${S.played}/${NM}</span></div></div>` : ""}
@@ -2686,7 +2686,7 @@ function dashHTML() {
   const er = editRound(), dl = er ? FX[RS[er - 1] - 1] : null, tab = table(), me = tab.find(t => t.id === "me");
   const fav = S.profile.fav || (S.squad[0] && P[S.squad[0]] ? P[S.squad[0]].t : "LQ");
   return `<div class="dashc">
-    <div class="dtop"><span class="dlg"><img src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="980" height="313"></span><span>The fantasy game of the HBL PSL</span></div>
+    <div class="dtop"><span class="dlg"><img src="assets/logo-dark.svg?v=3" alt="HBL PSL PLAY" width="980" height="313"></span><span>The fantasy game of the HBL PSL</span></div>
     <div class="dmgr"><span class="dbadge"><img src="assets/kit-${fav}.webp" alt="" width="349" height="420"></span><div><b>${esc(S.profile.team || "My XI")}</b><small>${esc(S.profile.name || "Manager")}</small></div>${me ? `<a class="drank" href="#leagues"><small>Rank</small><b>${me.rank}</b><small>of ${tab.length}</small></a>` : ""}</div>
     <div class="dstats">
       <div class="dside"><b>${avg}</b><small>Average</small></div>
@@ -2759,15 +2759,15 @@ function formTable(n) {
 /* ---------- splash & onboarding ---------- */
 function obHTML(i) {
   const dots = `<div class="dots">${[1, 2, 3].map(k => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div>`;
-  const badge = `<span class="badge lgb"><img class="lgd" src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="980" height="313"><img class="lgl" src="assets/logo-light.svg" alt="" width="980" height="313"></span>`;
+  const badge = `<span class="badge lgb"><img class="lgd" src="assets/logo-dark.svg?v=3" alt="HBL PSL PLAY" width="980" height="313"><img class="lgl" src="assets/logo-light.svg?v=3" alt="" width="980" height="313"></span>`;
   if (i === 0) return `<div class="ph s0"><button class="skip" data-a="obDone">Skip</button>
-    <div class="art"><picture><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="1200px"><img class="full" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi"></picture><img class="obl" src="assets/logo-light.svg" alt="" width="980" height="313"></div>
+    <div class="art"><picture><source media="(min-width: 821px)" srcset="assets/hero-web-1400.webp 1400w, assets/hero-web.webp 2280w" sizes="1200px"><img class="full" src="assets/splash-1.webp" alt="HBL PSL PLAY: Babar Azam, Shadab Khan and Shaheen Shah Afridi"></picture><img class="obl" src="assets/logo-light.svg?v=3" alt="" width="980" height="313"></div>
     <div class="low panel2">${badge}<h2>Your XI.<br>Every ball.</h2><p>The fantasy game of the HBL PSL. Two games, one season.</p><button class="btn dark" data-a="ob" data-v="1">Get started</button><button class="lnk" data-a="authLogin">I already play</button></div></div>`;
   if (i === 1) { const pick = S.profile.fav || null, order = ["LQ", "KK", "IU", "PZ", "QG", "MS", "HK", "RP"];
     const grid = `<div class="tg" role="radiogroup" aria-label="Favourite team">${order.map(t => `<button role="radio" aria-checked="${t === pick}" class="${t === pick ? "on" : ""}" data-a="fav" data-v="${t}" aria-label="${esc(TEAMS[t].name)}">${logo(t, "tlogo", 1)}<b>${esc(TEAMS[t].short)}</b></button>`).join("")}</div>`;
-    return `<div class="ph s1"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="obtl" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="980" height="313"><img class="fit" src="assets/splash-3.webp" alt="Player cards for Faheem Ashraf, Maaz Sadaqat and Haris Rauf" width="860" height="1147"></div>
+    return `<div class="ph s1"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="obtl" src="assets/logo-light.svg?v=3" alt="HBL PSL PLAY" width="980" height="313"><img class="fit" src="assets/splash-3.webp" alt="Player cards for Faheem Ashraf, Maaz Sadaqat and Haris Rauf" width="860" height="1147"></div>
     <div class="low panel2">${badge}${dots}<h2>Who's your<br>favourite team?</h2><p>Pick one. We'll show their matches first.</p>${grid}<button class="btn dark" data-a="ob" data-v="2" ${pick ? "" : "disabled"}>${pick ? `Next: back the ${esc(TEAMS[pick].short)}` : "Next"}</button></div></div>`; }
-  if (i === 2) return `<div class="ph s2"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="full" src="assets/splash-2.webp" alt="Shadab Khan"><img class="obtl" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="980" height="313"><span class="x2">2x</span><span class="capt">Captain</span></div>
+  if (i === 2) return `<div class="ph s2"><button class="skip" data-a="obDone">Skip</button><div class="art"><img class="full" src="assets/splash-2.webp" alt="Shadab Khan"><img class="obtl" src="assets/logo-light.svg?v=3" alt="HBL PSL PLAY" width="980" height="313"><span class="x2">2x</span><span class="capt">Captain</span></div>
     <div class="low panel2">${badge}${dots}<span class="obk md shine">Season-long Fantasy</span><h2>Pick your XI and captain</h2><p>Your captain scores double. Your team locks at the toss of each round's first match.</p><button class="btn dark" data-a="ob" data-v="3">Next</button></div></div>`;
   const n3 = nextNo() || 1, TROPHY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0zM12 12v4M8 20h8M6 5H4v2a3 3 0 0 0 3 3M18 5h2v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const league = `<article class="sc lgc" aria-label="Season-long Fantasy"><div class="stage"><img class="lgart" src="assets/ob-league.webp" alt="Babar Azam and Shaheen Shah Afridi" width="1200" height="505"><div class="top"><span></span><span class="chip live">10 rounds</span></div></div><span class="vs" aria-hidden="true"><b>${TROPHY}</b></span>
@@ -4239,9 +4239,9 @@ function afield(id, label, type, icon, val = "", err = "", ac = "") {
 }
 function authHTML(mode, st = {}) {
   const e = st.err || {}, v = st.val || {};
-  const lg = `<img class="alogo l" src="assets/logo-light.svg" alt="HBL PSL PLAY" width="980" height="313"><img class="alogo d" src="assets/logo-dark.svg" alt="" width="980" height="313">`;
-  if (mode === "splash") return `<div class="ph auth asplash"><img src="assets/logo-dark.svg" alt="HBL PSL PLAY" width="980" height="313"><span class="tag">Your XI. Every ball.</span></div>`;
-  const side = `<div class="aside" aria-hidden="true"><img class="asl" src="assets/logo-dark.svg" alt="" width="980" height="313"><p>Fifteen players. Rs 100m.<br>Ten rounds of the HBL PSL.</p><img class="abg" src="assets/login-art.webp" alt="" width="900" height="1440" decoding="async"></div>`;
+  const lg = `<img class="alogo l" src="assets/logo-light.svg?v=3" alt="HBL PSL PLAY" width="980" height="313"><img class="alogo d" src="assets/logo-dark.svg?v=3" alt="" width="980" height="313">`;
+  if (mode === "splash") return `<div class="ph auth asplash"><img src="assets/logo-dark.svg?v=3" alt="HBL PSL PLAY" width="980" height="313"><span class="tag">Your XI. Every ball.</span></div>`;
+  const side = `<div class="aside" aria-hidden="true"><img class="asl" src="assets/logo-dark.svg?v=3" alt="" width="980" height="313"><p>Fifteen players. Rs 100m.<br>Ten rounds of the HBL PSL.</p><img class="abg" src="assets/login-art.webp" alt="" width="900" height="1440" decoding="async"></div>`;
   const social = `<div class="or"><span>Or continue with</span></div><div class="soc"><button type="button" class="btn" data-a="authSocial" data-v="Google">${GOOGLE}Google</button><button type="button" class="btn" data-a="authSocial" data-v="Apple">${APPLE}Apple</button></div>`;
   const top = back => `<div class="atop"><button class="aback" data-a="${back}" aria-label="Back">${aico("back")}</button>${lg}<span class="demo">Demo</span></div>`;
   if (mode === "signup") return `<div class="ph auth">${side}<form class="aform" data-k="signup" novalidate>${top("authBack")}<h2>Create an account</h2><p class="asub">Save your squad and play with friends. It takes a minute.</p>
