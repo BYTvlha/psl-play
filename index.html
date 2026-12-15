@@ -2151,7 +2151,7 @@ html.lp-on,html.lp-on body{overflow:hidden}
 
 /* More games */
 #lp .l-more{display:flex;justify-content:center;margin:30px 0 10px}
-#lp .l-mg{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;max-width:520px;min-height:78px;padding:12px 12px 12px 14px;border-radius:24px;background:var(--tw);color:#fff;text-decoration:none;box-shadow:0 18px 34px -22px rgba(8,54,69,.8);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+#lp .l-mg{border:0;font:inherit;text-align:left;cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;max-width:520px;min-height:78px;padding:12px 12px 12px 14px;border-radius:24px;background:var(--tw);color:#fff;text-decoration:none;box-shadow:0 18px 34px -22px rgba(8,54,69,.8);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
 #lp .l-mg:hover{transform:translateY(-2px);box-shadow:0 24px 40px -22px rgba(8,54,69,.85)}
 #lp .l-mg:active{transform:scale(.97)}
 #lp .l-mg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);animation:lpShine 4.5s ease-in-out 1.2s infinite}
@@ -2285,6 +2285,74 @@ html.lp-on,html.lp-on body{overflow:hidden}
 @keyframes splZoom{45%{opacity:0}to{transform:translate(-50%,-50%) scale(9);opacity:0}}
 @keyframes splFade{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){#spl *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+
+/* ===== v7.44 More games page (.gm) ===== */
+.gm{padding-top:18px;padding-bottom:28px}
+.gm-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);border-radius:30px;overflow:hidden;background:radial-gradient(70% 90% at 0% 0%,rgba(77,216,255,.35),transparent 60%),linear-gradient(135deg,#057BC1 0%,#0767A3 38%,#083645 100%);color:#F8F4ED;box-shadow:0 26px 50px -34px rgba(8,54,69,.7)}
+.gm-ht{position:relative;z-index:2;padding:30px 26px 24px}
+.gm-k{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:99px;background:rgba(248,244,237,.14);border:1px solid rgba(248,244,237,.22);font:500 13px Inter,sans-serif;letter-spacing:-.01em;color:#DFF3F8}
+.gm-hero h1{margin:14px 0 0;font-size:clamp(34px,9.2vw,56px);line-height:.96;color:#F8F4ED;max-width:none;text-wrap:balance}
+.gm-hero h1 em{font-style:normal;color:#E3FF00;display:block}
+.gm-hero p{margin:12px 0 0;font:300 16px/1.55 Inter,sans-serif;letter-spacing:-.02em;color:#D6EBF1;max-width:36ch}
+.gm-sur{margin-top:20px;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px 0 20px;border:0;border-radius:999px;background:#E3FF00;color:#083645;font:500 16px Inter,sans-serif;letter-spacing:-.01em;cursor:pointer;box-shadow:0 12px 24px -12px rgba(227,255,0,.7);transition:transform .15s}
+.gm-sur:hover{transform:translateY(-2px)}.gm-sur:active{transform:scale(.97)}
+.gm-sur:focus-visible{outline:3px solid #4DD8FF;outline-offset:3px}
+.gm-art{position:relative;height:190px;overflow:hidden}
+.gm-art img{width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block}
+.gm-art::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0767A3 0%,rgba(7,103,163,0) 34%),linear-gradient(0deg,rgba(8,54,69,.35),transparent 40%);pointer-events:none}
+@media (min-width:821px){
+ .gm-hero{grid-template-columns:minmax(0,1fr);min-height:340px}
+ .gm-ht{padding:44px 20px 40px 48px;align-self:center;max-width:620px}
+ .gm-hero h1{font-size:clamp(44px,4.2vw,56px)}
+ .gm-art{position:absolute;inset:0 0 0 44%;height:auto}
+ .gm-art img{object-position:85% 50%}
+ .gm-art::before{background:linear-gradient(90deg,#0767A3 0%,rgba(7,103,163,.6) 18%,rgba(7,103,163,0) 46%),linear-gradient(0deg,rgba(8,54,69,.3),transparent 40%)}
+}
+/* category strip */
+.gm-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;margin:18px -16px 0;padding:4px 16px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none}
+.gm-strip::-webkit-scrollbar{display:none}
+.gm-s{scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:space-between;height:92px;padding:0 6px 0 20px;border:0;border-radius:22px;overflow:hidden;color:#F8F4ED;cursor:pointer;text-align:left;font:inherit;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 55%),var(--sg);box-shadow:0 14px 28px -20px rgba(8,54,69,.7);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.gm-s:hover{transform:translateY(-3px)}.gm-s:active{transform:scale(.97)}
+.gm-s span{position:relative;z-index:1;font-family:Garp,Inter,sans-serif;font-weight:400;font-size:22px;line-height:1.02;letter-spacing:normal;text-shadow:0 2px 10px rgba(8,54,69,.45)}
+.gm-s img{height:86px;width:auto;margin-right:-4px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.gm-s1{--sg:linear-gradient(135deg,#045E95,#057BC1)}.gm-s2{--sg:linear-gradient(135deg,#0A6E7E,#13A3B5)}.gm-s3{--sg:linear-gradient(135deg,#083645,#0E5A73)}.gm-s4{--sg:linear-gradient(135deg,#056A9E,#2FB6E6)}.gm-s5{--sg:linear-gradient(135deg,#064259,#0C6B8A)}
+.gm-s:focus-visible,.gm-chip:focus-visible,.gm-t:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (min-width:821px){.gm-strip{margin:20px 0 0;padding:4px 0 6px;grid-auto-columns:1fr}}
+/* heading + chips */
+.gm-head{margin-top:30px}
+.gm-head h2{font-size:clamp(26px,3vw,34px);color:var(--ink)}
+.gm-head h2 em{font-style:normal;color:var(--blue)}
+.gm-head p{margin:8px 0 0;font:300 16px/1.55 Inter,sans-serif;letter-spacing:-.02em;color:var(--mute);max-width:46ch}
+.gm-chips{display:flex;gap:8px;margin:16px -16px 0;padding:2px 16px 4px;scroll-padding-inline:16px;overflow-x:auto;scrollbar-width:none}
+.gm-chips::-webkit-scrollbar{display:none}
+.gm-chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.gm-chip:active{transform:scale(.96)}
+.gm-chip i{font-style:normal;display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:99px;background:var(--surf2);font-size:12px}
+.gm-chip.on{background:#E3FF00;border-color:#E3FF00;color:#083645}
+.gm-chip.on i{background:rgba(8,54,69,.12)}
+@media (min-width:821px){.gm-chips{margin:18px 0 0;padding:2px 0 4px;flex-wrap:wrap}}
+/* bento grid */
+.gm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:10px;margin-top:16px}
+.gm-t{position:relative;display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--surf2);text-decoration:none;color:#fff;box-shadow:0 12px 24px -18px rgba(8,54,69,.75);animation:gmIn .45s cubic-bezier(.22,1,.36,1) calc(var(--d,0) * 30ms) both;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.gm-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.gm-t::after{content:"";position:absolute;inset:42% 0 0;background:linear-gradient(180deg,transparent,rgba(8,54,69,.92));pointer-events:none}
+.gm-t:hover{transform:translateY(-3px);box-shadow:0 20px 34px -20px rgba(8,54,69,.85)}
+.gm-t:hover img{transform:scale(1.05)}
+.gm-t:active{transform:scale(.97)}
+.gm-nm{position:absolute;z-index:1;left:12px;right:12px;bottom:11px;font-family:Garp,Inter,sans-serif;font-weight:400;font-size:15px;line-height:1.02;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 8px rgba(8,54,69,.5)}
+.gm-go{position:absolute;z-index:1;right:10px;top:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#E3FF00;color:#083645;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.34,1.56,.64,1);box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.gm-t:hover .gm-go,.gm-t:focus-visible .gm-go{opacity:1;transform:none}
+.gm-big{grid-column:span 2;grid-row:span 2}
+.gm-big.r{grid-column:2/span 2}
+.gm-big .gm-nm{font-size:clamp(22px,6vw,30px);left:16px;bottom:15px;white-space:normal}
+.gm-big .gm-go{opacity:1;transform:none;width:42px;height:42px;right:14px;top:14px}
+.gm-tag{position:absolute;z-index:1;left:14px;top:14px;height:26px;display:inline-flex;align-items:center;padding:0 11px;border-radius:99px;background:#083645;color:#E3FF00;font:500 12px Inter,sans-serif;letter-spacing:-.01em}
+@media (min-width:821px){.gm-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.gm-big.r{grid-column:auto/span 2}.gm-nm{font-size:17px}.gm-t{border-radius:22px}}
+@keyframes gmIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.gm-note{display:flex;align-items:center;gap:8px;margin:20px 0 0;font:300 14px/1.5 Inter,sans-serif;letter-spacing:-.02em;color:var(--mute)}
+.gm-note svg{flex:none;color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.gm-t{animation:none}.gm-t,.gm-t img,.gm-s,.gm-sur{transition:none}}
 
 </style>
 </head>
@@ -2794,7 +2862,7 @@ const formSum = id => sum((PSL.D.form[id] || []).map(v => v || 0));
 const p10 = id => PSL.D.psl10[id] || [0, 0, 0, 0, 0];
 
 /* ---------- shell ---------- */
-const NAV = [["home", "Home", "home"], ["team", "League squad", "team", "League"], ["matchday", "Match day squad", "md", "Match day"], ["stats", "Stats", "stats"], ["leagues", "Leaderboards", "lg", "Ranks"], ["more", "More", "more", ""]];
+const NAV = [["home", "Home", "home"], ["team", "League squad", "team", "League"], ["matchday", "Match day squad", "md", "Match day"], ["stats", "Stats", "stats"], ["leagues", "Leaderboards", "lg", "Ranks"], ["games", "More games", "", "Games"], ["more", "More", "more", ""]];
 const TABS = [["home", "Home", "home"], ["team", "League squad", "team", "League"], ["matchday", "Match day squad", "md", "Match day"], ["fixtures", "Fixtures", "fx"], ["more", "More", "more"]];
 const navi = (k, s = 22) => `<svg viewBox="${NAVI[k][0]}" width="${s}" height="${s}" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${NAVI[k][1]}</svg>`;
 const STAR = { MS: "p80", PZ: "p36", KK: "p95", HK: "p3", RP: "p129", QG: "p66", IU: "p19", LQ: "p108" };
@@ -2807,8 +2875,8 @@ const PHOTO_OF = Object.fromEntries(Object.entries(STAR).map(([t, id]) => [id, t
 const PLW = { HK: 430, IU: 547, KK: 496, LQ: 504, MS: 480, PZ: 399, QG: 491, RP: 466 }, LGW = { HK: 100, IU: 105, KK: 174, LQ: 116, MS: 168, PZ: 99, QG: 94, RP: 120 };
 const photo = (t, cls = "") => `<img src="assets/pl-${t}.webp" alt="${esc(P[STAR[t]].name)}, ${esc(TEAMS[t].name)}" class="${cls}" loading="lazy" width="${PLW[t]}" height="900">`;
 function shell() {
-  const x = xp(), isOn = k => ui.view === k || (k === "matchday" && ui.view.startsWith("md-")) || (k === "more" && ["how", "predict", "quiz", "challenges", "trivia", "rewards", "intel", "wallet", "more", "private"].includes(ui.view) && !(ui.view === "more" && false));
-  $("#nav").innerHTML = NAV.map(([k, l, i, sh]) => `<a href="#${k}" class="${isOn(k) && !(k === "more" && ["private", "challenges", "trivia", "quiz", "rewards"].includes(ui.view)) ? "on" : ""}${sh === "" ? " nmore" : ""}" aria-label="${l}">${i ? navi(i, 18) : ""}${sh != null ? `<span class="nl">${l}</span><span class="ns">${sh}</span>` : l}</a>${k === "leagues" ? pvMenu() + rdxNav() : k === "matchday" ? chMenu() : ""}`).join("");
+  const x = xp(), isOn = k => ui.view === k || (k === "matchday" && ui.view.startsWith("md-")) || (k === "more" && ["how", "predict", "quiz", "challenges", "trivia", "rewards", "intel", "wallet", "more", "private", "games"].includes(ui.view) && !(ui.view === "more" && false));
+  $("#nav").innerHTML = NAV.map(([k, l, i, sh]) => `<a href="#${k}" class="${isOn(k) && !(k === "more" && ["private", "challenges", "trivia", "quiz", "rewards", "games"].includes(ui.view)) ? "on" : ""}${sh === "" ? " nmore" : ""}" aria-label="${l}">${i ? navi(i, 18) : ""}${sh != null ? `<span class="nl">${l}</span><span class="ns">${sh}</span>` : l}</a>${k === "leagues" ? pvMenu() + rdxNav() : k === "matchday" ? chMenu() : ""}`).join("");
   const tabs = $("#tabs");
   if (!tabs.querySelector("a")) { tabs.innerHTML = `<i class="ind" aria-hidden="true"></i>` + TABS.map(([k, l, i, sh]) => `<a href="#${k}" data-k="${k}" aria-label="${l}">${navi(i)}<span>${sh ? `<i class="tl">${l}</i><i class="ts">${sh}</i>` : l}</span></a>`).join(""); if (window.ResizeObserver) new ResizeObserver(moveInd).observe(tabs); tabs.querySelectorAll("a").forEach(a => a.addEventListener("transitionend", moveInd)); }
   tabs.querySelectorAll("a").forEach(a => { const on = isOn(a.dataset.k); a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
@@ -3738,15 +3806,15 @@ function lpHTML() {
       </button>
     </div>
     <div class="l-fdots" id="fdots" role="tablist" aria-label="Cards"><i class="l-on" role="tab" aria-label="Card 1"></i><i role="tab" aria-label="Card 2"></i><i role="tab" aria-label="Card 3"></i></div>
-    <div class="l-more"><a class="l-mg" href="${CAT_URL}" target="${LP_INFRAME ? "_blank" : "_self"}" rel="noopener">
+    <div class="l-more"><button type="button" class="l-mg" data-a="lpLook" data-v="games">
       <span class="l-ic" aria-hidden="true">
         <span style="background:#E3FF00"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#083645" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M8 4.8c1.6 2 1.6 12.4 0 14.4M16 4.8c-1.6 2-1.6 12.4 0 14.4" stroke-dasharray="2 2"/></svg></span>
         <span style="background:#4DD8FF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#083645" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.4" fill="#083645"/><circle cx="15" cy="15" r="1.4" fill="#083645"/><circle cx="15" cy="9" r="1.4" fill="#083645"/><circle cx="9" cy="15" r="1.4" fill="#083645"/></svg></span>
         <span style="background:#F8F4ED"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#083645"/><circle cx="12" cy="12" r="3.6" fill="#fff"/><text x="12" y="14.2" font-size="5.6" font-family="Inter" font-weight="700" text-anchor="middle" fill="#083645">8</text></svg></span>
       </span>
-      <span class="l-tx"><b>More games</b><small>Ludo, Carrom &amp; more</small></span>
-      <span class="l-go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-    </a></div>
+      <span class="l-tx"><b>More games</b><small>31 free games · Ludo, Carrom &amp; more</small></span>
+      <span class="l-go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </button></div>
   </section>
 </main>
 <section class="l-games" aria-label="More ways to play"><div class="l-wrap">
@@ -3830,6 +3898,51 @@ function showSplash(withLanding) {
     }, 110);
   }, { once: true });
 }
+
+
+/* ---------- v7.44: More games (the games catalogue, in PSL PLAY's look) ---------- */
+const GM_HOST = "https://catalogue.playforge-games.com";
+const GM_PLAY = slug => `${GM_HOST}/play/sign-in?next=${encodeURIComponent(`/play/g/${slug}/?locale=en`)}`;
+/* [name, game slug, art file, category] in catalogue order */
+const GAMES = [
+  ["8-Ball Pool", "pool", "pool", "Sports"], ["Archery", "archery", "archery", "Sports"], ["Bowled Out", "bowl-out", "bowlout", "Cricket"], ["Carrom", "carrom", "carrom", "Board"],
+  ["Cricket Predictor", "psl-predictor", "psl", "Prediction"], ["Cricket Tic Tac Toe", "psl-tic-tac-toe", "psl-tic-tac-toe", "Cricket"], ["Cricket Trivia", "cricket-trivia", "trivia", "Quiz"],
+  ["Gilli Danda", "gilli-danda", "gilli-danda", "Sports"], ["Hockey Drag-Flick", "hockey", "hockey", "Sports"], ["Javelin Throw", "javelin", "javelin", "Sports"], ["Kabaddi Raid", "kabaddi", "kabaddi", "Sports"],
+  ["Kite Fight", "kite-fight", "kite", "Sports"], ["Last Man Standing", "last-man-standing", "last-man-standing", "Cricket"], ["Ludo", "ludo", "ludo", "Board"], ["Mind the Gap", "mind-the-gap", "mind-the-gap", "Cricket"],
+  ["Penalty Shootout", "penalty-shootout", "penalty", "Sports"], ["Pressure Partnership", "pressure-partnership", "pressure-partnership", "Cricket"], ["Race to Hundred", "psl-snakes-ladders", "psl-snakes-ladders", "Cricket"],
+  ["Rassa Kashi", "rassa-kashi", "rassa-kashi", "Sports"], ["Rickshaw Rush", "rickshaw-rush", "rickshaw", "Arcade"], ["Runner", "runner", "runner", "Arcade"], ["Six Machine", "six-machine", "sixmachine", "Cricket"],
+  ["Snakes & Ladders", "snakes-ladders", "snakes", "Party"], ["Squash Rally", "squash", "squash", "Sports"], ["Strike Lane", "bowling", "bowling", "Sports"], ["Super Over", "super-over", "superover", "Cricket"],
+  ["Table Tennis", "table-tennis", "table-tennis", "Sports"], ["Target Practice", "target-practice", "targetpractice", "Cricket"], ["Tic Tac Toe", "tic-tac-toe", "tictactoe", "Board"], ["Urdu Word Game", "urdu-words", "urdu", "Word"], ["Word Rush", "scrabble", "word-rush", "Word"]
+];
+const GM_CATS = ["Sports", "Cricket", "Board", "Arcade", "Word", "Party", "Quiz", "Prediction"];
+const GM_STRIP = [["Play your way", "", 1], ["Sports", "Sports", 2], ["Board games", "Board", 3], ["Arcade", "Arcade", 4], ["Word play", "Word", 5]];
+const GM_ICO = { All: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2" fill="currentColor"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="3.25" fill="currentColor"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="3.25" fill="currentColor"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2" fill="currentColor"/></svg>' };
+const gmNew = () => ' target="_blank" rel="noopener"';
+function vGames() {
+  const cat = ui.gcat || "", list = GAMES.filter(g => !cat || g[3] === cat), cnt = c => GAMES.filter(g => g[3] === c).length;
+  const arrow = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+  const playI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  let big = 0;
+  const tiles = list.map((g, i) => { const b = i % 7 === 0 && list.length > 3, side = b ? (big++ % 2 ? " r" : "") : "";
+    return `<a class="gm-t${b ? " gm-big" + side : ""}" href="${GM_PLAY(g[1])}"${gmNew()} style="--d:${Math.min(i, 14)}" aria-label="Play ${esc(g[0])}, ${g[3]}. Opens in a new tab">
+      <img src="assets/games/${g[2]}.webp" alt="" width="320" height="320" loading="${i < 9 ? "eager" : "lazy"}" decoding="async">
+      ${b ? `<span class="gm-tag">${g[3]}</span>` : ""}<span class="gm-nm">${esc(g[0])}</span><span class="gm-go" aria-hidden="true">${playI}</span></a>`; }).join("");
+  const chips = [["", `All games`, GAMES.length], ...GM_CATS.map(c => [c, c, cnt(c)])].map(([v, l, n]) => `<button class="gm-chip${cat === v ? " on" : ""}" data-a="gmCat" data-v="${v}" role="tab" aria-selected="${cat === v}">${v ? "" : GM_ICO.All}${l}${v ? "" : `<i>${n}</i>`}</button>`).join("");
+  const strip = GM_STRIP.map(([l, v, k]) => `<button class="gm-s gm-s${k}" data-a="gmCat" data-v="${v}"><span>${l}</span><img src="assets/games/strip-${k}.webp" alt="" width="190" height="148" loading="lazy"></button>`).join("");
+  return `<section class="wrap gm">
+  <div class="gm-hero">
+    <div class="gm-ht"><span class="gm-k">${GAMES.length} free games</span><h1>A little play goes <em>a long way.</em></h1><p>Quick games for between overs. Cricket, sports, board games and more.</p>
+      <button class="gm-sur" data-a="gmSurprise">${playI}Surprise me</button></div>
+    <div class="gm-art"><img src="assets/games/hero-banner.webp" alt="Rickshaw Rush, Ludo and 8-Ball Pool" width="1800" height="600"></div>
+  </div>
+  <div class="gm-strip" aria-label="Categories">${strip}</div>
+  <div class="gm-head"><h2>Find your <em>kind of fun.</em></h2><p>From a perfect shot to a clever move, there's a game for every mood.</p></div>
+  <div class="gm-chips" role="tablist" aria-label="Filter games">${chips}</div>
+  <div class="gm-grid" id="gmgrid">${tiles}</div>
+  <p class="gm-note">${arrow}<span>Games open in a new tab, so your team stays right here. Some ask you to sign in first.</span></p>
+</section>`;
+}
+function gmSurprise() { const g = GAMES[Math.floor(Math.random() * GAMES.length)]; const w = window.open(GM_PLAY(g[1]), "_blank"); if (w) { try { w.opener = null; } catch (e) { } toast(`Surprise: ${g[0]}`); } else location.href = GM_PLAY(g[1]); }
 
 /* ---------- my team ---------- */
 function shortName(p) { const n = p.name; if (n.length <= 12) return n; const w = n.split(" "), last = w[w.length - 1], s2 = w[0][0] + ". " + last; return s2.length <= 13 ? s2 : last; }
@@ -4348,7 +4461,7 @@ function vHow() {
   <div class="row" style="margin-top:20px"><a class="btn pri" href="#team">Build your team</a><a class="btn" href="#rewards">See rewards</a></div></div></section>`;
 }
 function vMore() {
-  const items = [["challenges", "Challenges", "Batter, bowler and catches picks for every match"], ["trivia", "Daily trivia", "Five questions a day, keep your streak"], ["rewards", "Rewards", "PSL tickets and team jerseys for your XP"], ["intel", "Player intelligence", "Form, matchups and fixtures"], ["wallet", "Wallet", "Your game balance"], ["points", "Points", "Your score round by round"], ["fixtures", "Fixtures", "Every match, results and scorecards"], ["stats", "Stats", "Every player, sorted your way"], ["private", "My Leagues", "Friends Leagues and Match Day Rooms"], ["leagues", "Leaderboards", "Where you rank"], ["quiz", "Kit Quiz", "Name the shirts, daily"], ["how", "How to play & XP rules", "Rules and scoring"]];
+  const items = [["games", "More games", `${GAMES.length} free games: cricket, sports, board games and more`], ["challenges", "Challenges", "Batter, bowler and catches picks for every match"], ["trivia", "Daily trivia", "Five questions a day, keep your streak"], ["rewards", "Rewards", "PSL tickets and team jerseys for your XP"], ["intel", "Player intelligence", "Form, matchups and fixtures"], ["wallet", "Wallet", "Your game balance"], ["points", "Points", "Your score round by round"], ["fixtures", "Fixtures", "Every match, results and scorecards"], ["stats", "Stats", "Every player, sorted your way"], ["private", "My Leagues", "Friends Leagues and Match Day Rooms"], ["leagues", "Leaderboards", "Where you rank"], ["quiz", "Kit Quiz", "Name the shirts, daily"], ["how", "How to play & XP rules", "Rules and scoring"]];
   const ac = S.acct, acct = `<div class="card acct" style="margin-bottom:14px">${avatar(S.profile.name || "You", ac ? ac.av || 0 : 0, 56)}<div class="who"><b>${esc(S.profile.name || "Guest manager")}</b><small>${ac && ac.in ? `Signed in${ac.method && ac.method !== "email" ? " with " + esc(ac.method) : ""} · demo` : "Not signed in · your team is saved on this device"}</small></div><div class="row">${ac && ac.in ? `<button class="btn sm" data-a="editProfile">Edit profile</button><button class="btn sm" data-a="signOut">Sign out</button>` : `<button class="btn sm pri" data-a="authGo" data-v="signup">Create account</button><button class="btn sm" data-a="authGo" data-v="login">Log in</button>`}</div></div>`;
   return banner("More", "", ["KK"]) + `<section class="band" style="padding-top:16px"><div class="wrap">${acct}<div class="lst card" style="padding:4px 14px"><button class="lrow" data-a="obShow" style="grid-template-columns:minmax(0,1fr) auto;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;min-height:60px;cursor:pointer"><span class="nm">Watch the intro<small>The four welcome screens again</small></span>${ico("arrow")}</button>${items.map(([k, l, d]) => `<a class="lrow" href="#${k}" style="grid-template-columns:minmax(0,1fr) auto;text-decoration:none;min-height:60px"><span class="nm">${l}<small>${d}</small></span>${ico("arrow")}</a>`).join("")}<button class="lrow" data-a="profile" style="grid-template-columns:minmax(0,1fr) auto;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;min-height:60px;cursor:pointer"><span class="nm">Profile<small>Your name, team name and club</small></span>${ico("arrow")}</button></div></div></section>`;
 }
@@ -4365,7 +4478,7 @@ function openProfile() {
 }
 
 /* ---------- render & routing ---------- */
-const VIEWS = { home: vHome, team: vTeam, points: vPoints, matchday: vMatchday, fixtures: vFixtures, stats: vStats, leagues: vLeagues, quiz: vQuiz, how: vHow, more: vMore, challenges: vChallenges, trivia: vTrivia, rewards: vRewards, intel: vIntel, wallet: vWallet, private: vPrivate };
+const VIEWS = { home: vHome, team: vTeam, points: vPoints, matchday: vMatchday, fixtures: vFixtures, stats: vStats, leagues: vLeagues, quiz: vQuiz, how: vHow, more: vMore, challenges: vChallenges, trivia: vTrivia, rewards: vRewards, intel: vIntel, wallet: vWallet, private: vPrivate, games: vGames };
 function render() {
   const v = ui.view, y = scrollY;
   let html;
@@ -4379,7 +4492,7 @@ function route() {
   const nv = ok ? h : "home"; if (!ok && h && h !== "home") history.replaceState(null, "", location.pathname + location.search + "#home");
   const changed = nv !== ui.view, prev = ui.view; ui.view = nv; ui.swap = null; if (nv !== "intel") ui.intelScope = null;
   if (sheetOpen()) closeSheet();
-  const order = k => { const i = TABS.findIndex(([t]) => t === k || (t === "matchday" && k.startsWith("md-")) || (t === "more" && ["points", "stats", "leagues", "how", "predict", "quiz", "more"].includes(k))); return i < 0 ? 0 : i; };
+  const order = k => { const i = TABS.findIndex(([t]) => t === k || (t === "matchday" && k.startsWith("md-")) || (t === "more" && ["points", "stats", "leagues", "how", "predict", "quiz", "more", "games"].includes(k))); return i < 0 ? 0 : i; };
   const go = () => { render(); };
   if (changed && routed && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const a = order(prev), b = order(nv); document.documentElement.dataset.dir = b > a ? "fwd" : b < a ? "back" : (nv.startsWith("md-") || !TABS.some(([t]) => t === nv) ? "fwd" : "back");
@@ -4407,6 +4520,8 @@ document.addEventListener("click", ev => {
     case "authGo": showAuth(v); break;
     case "authBack": if ($("#lp") && !(S.acct && S.acct.in)) { const o = $("#ob"); if (o) o.remove(); $("#lp").focus({ preventScroll: true }); } else if (AUTH.mode === "login" && !S.acct) showOb(0); else closeOb(); break;
     case "lpUp": showAuth("signup"); break;
+    case "gmCat": ui.gcat = v || ""; render(); { const b = document.querySelector(`.gm-chip[data-v="${v || ""}"]`); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest", inline: "center" }); } } break;
+    case "gmSurprise": gmSurprise(); break;
     case "lpIn": showAuth("login"); break;
     case "lpLook": closeLanding(v || "home"); break;
     case "authClose": closeOb(); break;
