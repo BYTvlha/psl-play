@@ -2259,16 +2259,14 @@ html.lp-on,html.lp-on body{overflow:hidden}
 #spl.s-kb .s-play:focus-visible{outline:2px solid #F8F4ED;outline-offset:-8px}
 #spl .s-play svg{width:18px;height:18px}
 #spl .s-play::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(105deg,transparent,rgba(216,255,61,.22),transparent);transform:skewX(-18deg);animation:splBtnShine 2.2s ease-in-out 2.8s infinite}
-#spl .s-ring{--o:5px;--w:1.5px;--a:.5;position:absolute;inset:calc(-1*(var(--o) + var(--w)));border-radius:999px;border:var(--w) solid #D8FF3D;pointer-events:none;opacity:0;animation:splRing 2.8s ease-in-out calc(2.6s + var(--d,0s)) infinite both}
-#spl .s-ring.s-r2{--o:12px;--w:1px;--a:.26;--d:.16s}
-#spl .s-ring.s-r3{--o:19px;--w:.75px;--a:.12;--d:.32s}
-#spl .s-cta small{font:500 13.5px Inter,sans-serif;color:rgba(248,244,237,.7);margin-top:20px}
+#spl .s-rings{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:#D8FF3D;transition:opacity .2s}
+#spl .s-cta small{font:500 13.5px Inter,sans-serif;color:rgba(248,244,237,.7);margin-top:24px}
 #spl .s-ttop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 6%);left:0;right:0;display:flex;justify-content:center;opacity:0;animation:splOn .3s ease .75s forwards}
 #spl .s-ttop span{font:600 12.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,244,237,.75);padding:7px 14px;border:1px solid rgba(248,244,237,.22);border-radius:99px}
 #spl .s-tag{position:absolute;left:0;right:0;top:calc(39% + min(15vw,94px));text-align:center;font:700 clamp(24px,6.2vw,34px)/1 Garp,sans-serif;color:#F8F4ED;letter-spacing:.01em;opacity:0;transform:translateY(10px);animation:splTagIn .35s ease 1.15s forwards}
 #spl .s-tag span{color:#4DD8FF}
 #spl.s-press .s-play{transform:scale(.96);background:#D8FF3D;color:#083645;box-shadow:0 0 36px rgba(216,255,61,.75)}
-#spl.s-press .s-ring{animation:none;opacity:0;transform:scale(1.08,1.25);transition:transform .25s ease-out,opacity .25s ease-out}
+#spl.s-press .s-rings{opacity:0}
 #spl.s-go{pointer-events:none}
 #spl.s-go .s-mark{animation:splZoom .55s cubic-bezier(.6,0,.4,1) forwards}
 #spl.s-go :is(.s-tag,.s-cta,.s-ttop,.s-spk){animation:splFade .2s ease forwards}
@@ -2282,13 +2280,12 @@ html.lp-on,html.lp-on body{overflow:hidden}
 @keyframes splFill{to{background:#E3FF00;box-shadow:0 0 12px rgba(227,255,0,.9);transform:translateY(-4px)}}
 @keyframes splCtaIn{to{opacity:1;transform:translate(-50%,0) scale(1)}}
 @keyframes splBtnShine{0%{left:-80%}55%,100%{left:130%}}
-@keyframes splRing{0%,55%,100%{opacity:var(--a)}22%{opacity:min(1,calc(var(--a)*2))}}
 @keyframes splTagIn{to{opacity:1;transform:none}}
 @keyframes splZoom{45%{opacity:0}to{transform:translate(-50%,-50%) scale(9);opacity:0}}
 @keyframes splFade{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){#spl *{animation-duration:.01s!important;animation-delay:0s!important}}
 
-@media (prefers-reduced-motion:reduce){#spl .s-ring{animation:none;opacity:var(--a)}#spl .s-play::after{display:none}}
+@media (prefers-reduced-motion:reduce){#spl .s-play::after{display:none}}
 
 
 /* ===== v7.44 More games page (.gm) ===== */
@@ -4091,6 +4088,23 @@ function closeLanding(hash) {
   if (hash && location.hash !== "#" + hash) location.hash = hash;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) done(); else { o.classList.remove("l-focusin"); o.classList.add("l-out"); setTimeout(done, 280); }
 }
+/* offset lines: leave the button edge thick, thin out as they travel, then fade to nothing */
+function splRings(s) {
+  const svg = s.querySelector(".s-rings"), btn = s.querySelector(".s-play"), rs = [...svg.children], N = rs.length;
+  const LIFE = 4.4, REACH = 30, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const draw = t => {
+    const w = btn.offsetWidth, h = btn.offsetHeight;
+    rs.forEach((r, i) => {
+      const age = still ? (i + .6) / N : t / LIFE - i / N; if (age < 0) { r.setAttribute("opacity", 0); return; }
+      const p = age % 1, o = REACH * (1 - Math.pow(1 - p, 1.2)), left = 1 - p;
+      r.setAttribute("x", -o); r.setAttribute("y", -o); r.setAttribute("width", w + 2 * o); r.setAttribute("height", h + 2 * o); r.setAttribute("rx", h / 2 + o);
+      r.setAttribute("stroke-width", (.25 + 1.9 * Math.pow(left, 1.5)).toFixed(2)); r.setAttribute("opacity", (.6 * Math.min(1, p / .07) * Math.pow(left, 1.15)).toFixed(3));
+    });
+  };
+  if (still) { draw(0); return; }
+  let t0 = 0; const tick = n => { if (!s.isConnected || s.classList.contains("s-go")) return; if (!t0) t0 = n + 2500; draw(Math.max(0, (n - t0) / 1000)); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
 function showSplash(withLanding) {
   const s = document.createElement("div"); s.id = "spl"; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-label", "PSL PLAY");
   s.innerHTML = `<div class="s-base"></div><div class="s-grad"></div><div class="s-glow"></div>
@@ -4099,10 +4113,11 @@ function showSplash(withLanding) {
     <div class="s-ttop"><span>HBL PSL 11</span></div>
     <div class="s-tag">Your XI. <span>Every ball.</span></div>
     <div class="s-load" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="s-cta"><span class="s-pw"><button type="button" class="s-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Let's play</button><span class="s-ring"></span><span class="s-ring s-r2"></span><span class="s-ring s-r3"></span></span><small>Free to play · takes a minute</small></div>`;
+    <div class="s-cta"><span class="s-pw"><button type="button" class="s-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Let's play</button><svg class="s-rings" aria-hidden="true"><rect/><rect/><rect/><rect/></svg></span><small>Free to play · takes a minute</small></div>`;
   document.body.appendChild(s); document.documentElement.classList.add("lp-on");
   const mv = e => { const t = e.touches ? e.touches[0] : e; s.style.setProperty("--mx", t.clientX + "px"); s.style.setProperty("--my", t.clientY + "px"); };
   s.addEventListener("pointermove", mv);
+  splRings(s);
   const btn = s.querySelector(".s-play"); setTimeout(() => btn.focus({ preventScroll: true }), 2500);
   s.addEventListener("keydown", e => { if (e.key === "Tab") s.classList.add("s-kb"); }); // focus ring only for keyboard users
   btn.addEventListener("click", () => {
