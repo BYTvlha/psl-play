@@ -2254,19 +2254,21 @@ html.lp-on,html.lp-on body{overflow:hidden}
 #spl .s-load i:nth-child(1){animation-delay:1.65s}#spl .s-load i:nth-child(2){animation-delay:1.85s}#spl .s-load i:nth-child(3){animation-delay:2.05s}
 #spl .s-cta{position:absolute;left:50%;bottom:10%;transform:translate(-50%,0) scale(.2);opacity:0;display:flex;flex-direction:column;align-items:center;gap:16px;animation:splCtaIn .45s cubic-bezier(.2,1.6,.4,1) 2.4s forwards}
 #spl .s-pw{position:relative;display:inline-flex}
-#spl .s-play{position:relative;overflow:hidden;display:inline-flex;justify-content:center;align-items:center;gap:10px;height:54px;padding:0 34px 0 28px;border-radius:999px;cursor:pointer;background:rgba(216,255,61,.04);color:#D8FF3D;border:2px solid #D8FF3D;font:700 21px/1 Garp,sans-serif;letter-spacing:.03em;white-space:nowrap;box-shadow:0 0 18px -4px rgba(216,255,61,.55),inset 0 0 14px -6px rgba(216,255,61,.6);transition:background-color .18s,color .18s,box-shadow .18s,transform .18s}
-#spl .s-play:focus-visible{outline:3px solid #4DD8FF;outline-offset:4px}
+#spl .s-play{position:relative;overflow:hidden;display:inline-flex;justify-content:center;align-items:center;gap:10px;height:54px;padding:0 34px 0 28px;border-radius:999px;cursor:pointer;background:rgba(216,255,61,.04);color:#D8FF3D;border:2.5px solid #D8FF3D;font:700 21px/1 Garp,sans-serif;letter-spacing:.03em;white-space:nowrap;box-shadow:0 0 18px -4px rgba(216,255,61,.55),inset 0 0 14px -6px rgba(216,255,61,.6);transition:background-color .18s,color .18s,box-shadow .18s,transform .18s}
+#spl .s-play:focus-visible{outline:none}
+#spl.s-kb .s-play:focus-visible{outline:2px solid #F8F4ED;outline-offset:-8px}
 #spl .s-play svg{width:18px;height:18px}
 #spl .s-play::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(105deg,transparent,rgba(216,255,61,.22),transparent);transform:skewX(-18deg);animation:splBtnShine 2.2s ease-in-out 2.8s infinite}
-#spl .s-ring{position:absolute;inset:0;border-radius:999px;border:1.5px solid rgba(216,255,61,.8);pointer-events:none;opacity:0;animation:splRing 2s cubic-bezier(.2,.6,.3,1) 2.9s infinite}
-#spl .s-ring.s-r2{animation-delay:3.55s}#spl .s-ring.s-r3{animation-delay:4.2s}
-#spl .s-cta small{font:500 13.5px Inter,sans-serif;color:rgba(248,244,237,.7);margin-top:12px}
+#spl .s-ring{--o:5px;--w:1.5px;--a:.5;position:absolute;inset:calc(-1*(var(--o) + var(--w)));border-radius:999px;border:var(--w) solid #D8FF3D;pointer-events:none;opacity:0;animation:splRing 2.8s ease-in-out calc(2.6s + var(--d,0s)) infinite both}
+#spl .s-ring.s-r2{--o:12px;--w:1px;--a:.26;--d:.16s}
+#spl .s-ring.s-r3{--o:19px;--w:.75px;--a:.12;--d:.32s}
+#spl .s-cta small{font:500 13.5px Inter,sans-serif;color:rgba(248,244,237,.7);margin-top:20px}
 #spl .s-ttop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 6%);left:0;right:0;display:flex;justify-content:center;opacity:0;animation:splOn .3s ease .75s forwards}
 #spl .s-ttop span{font:600 12.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,244,237,.75);padding:7px 14px;border:1px solid rgba(248,244,237,.22);border-radius:99px}
 #spl .s-tag{position:absolute;left:0;right:0;top:calc(39% + min(15vw,94px));text-align:center;font:700 clamp(24px,6.2vw,34px)/1 Garp,sans-serif;color:#F8F4ED;letter-spacing:.01em;opacity:0;transform:translateY(10px);animation:splTagIn .35s ease 1.15s forwards}
 #spl .s-tag span{color:#4DD8FF}
-#spl.s-press .s-play{transform:scale(.96);background:#D8FF3D;color:#083645;box-shadow:0 0 0 6px rgba(216,255,61,.18),0 0 36px rgba(216,255,61,.75)}
-#spl.s-press .s-ring{animation:none;opacity:0}
+#spl.s-press .s-play{transform:scale(.96);background:#D8FF3D;color:#083645;box-shadow:0 0 36px rgba(216,255,61,.75)}
+#spl.s-press .s-ring{animation:none;opacity:0;transform:scale(1.08,1.25);transition:transform .25s ease-out,opacity .25s ease-out}
 #spl.s-go{pointer-events:none}
 #spl.s-go .s-mark{animation:splZoom .55s cubic-bezier(.6,0,.4,1) forwards}
 #spl.s-go :is(.s-tag,.s-cta,.s-ttop,.s-spk){animation:splFade .2s ease forwards}
@@ -2280,11 +2282,13 @@ html.lp-on,html.lp-on body{overflow:hidden}
 @keyframes splFill{to{background:#E3FF00;box-shadow:0 0 12px rgba(227,255,0,.9);transform:translateY(-4px)}}
 @keyframes splCtaIn{to{opacity:1;transform:translate(-50%,0) scale(1)}}
 @keyframes splBtnShine{0%{left:-80%}55%,100%{left:130%}}
-@keyframes splRing{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.26,1.65);opacity:0}}
+@keyframes splRing{0%,55%,100%{opacity:var(--a)}22%{opacity:min(1,calc(var(--a)*2))}}
 @keyframes splTagIn{to{opacity:1;transform:none}}
 @keyframes splZoom{45%{opacity:0}to{transform:translate(-50%,-50%) scale(9);opacity:0}}
 @keyframes splFade{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){#spl *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+@media (prefers-reduced-motion:reduce){#spl .s-ring{animation:none;opacity:var(--a)}#spl .s-play::after{display:none}}
 
 
 /* ===== v7.44 More games page (.gm) ===== */
@@ -2462,6 +2466,7 @@ html.ur .tabs a span,html.ur .tabs a.on span{line-height:1.7;font-size:11px}
 @media (max-width:760px){html.ur .banner .bt{max-width:45%}html.ur .banner .bt h1{font-size:26px}}
 :root[data-theme=dark] .banner .btabs .on{color:#E3FF00!important}
 :root[data-theme=dark] .banner .btabs :is(a,button):not(.on):not(.rdx){background:#1A586D!important;color:#F8F4ED!important}
+#spl .s-cta small{white-space:nowrap;text-align:center}
 
 </style>
 </head>
@@ -3886,7 +3891,7 @@ const UR_P = [["^Unlimited\\ and\\ free\\ until\\ round\\ 1\\ locks\\.\\ After\\
 
 /* v7.46 strings */
 Object.assign(UR_X, {"Replay PSL 11.":"پی ایس ایل 11 دوبارہ کھیلیں۔","Pick 15 players with Rs 100m, then play through all 40 matches at your own pace.":"100 ملین روپے میں 15 کھلاڑی چنیں، پھر تمام 40 میچ اپنی رفتار سے کھیلیں۔","Pick one XI from the two teams playing.":"کھیلنے والی دو ٹیموں سے ایک الیون چنیں۔","Three free picks for every match. Earn XP by rank.":"ہر میچ کے لیے تین مفت انتخاب۔ رینک کے حساب سے XP کمائیں۔","Five PSL questions. 2 XP for each right answer.":"پی ایس ایل کے پانچ سوال۔ ہر درست جواب پر 2 XP۔","Swap your XP for match tickets and jerseys.":"اپنے XP کے بدلے میچ ٹکٹ اور جرسیاں لیں۔","Your balance for transfers, subs and swaps.":"ٹرانسفر، سب اور تبدیلیوں کے لیے آپ کا بیلنس۔","Private leagues and match rooms with friends.":"دوستوں کے ساتھ نجی لیگز اور میچ رومز۔","Season prizes":"سیزن کے انعامات","Top managers win a scooter, an AC, a gaming console and more.":"بہترین مینیجرز سکوٹر، اے سی، گیمنگ کنسول اور بہت کچھ جیتیں گے۔","See the leaderboard":"لیڈر بورڈ دیکھیں","Redeem with XP":"XP سے حاصل کریں","Free to play. Takes 60 seconds.":"کھیلنا مفت ہے۔ صرف 60 سیکنڈ لگتے ہیں۔","31 free games to play":"کھیلنے کے لیے 31 مفت گیمز","Scooter, air conditioner and gaming console":"سکوٹر، اے سی اور گیمنگ کنسول"});
-Object.assign(UR_X, {"Open":"کھلے","Play":"کھیلیں"});
+Object.assign(UR_X, {"Free to play. Takes a minute.":"کھیلنا مفت ہے۔ صرف ایک منٹ لگتا ہے۔","Open":"کھلے","Play":"کھیلیں"});
 for (const k in UR_X) if (/\{\d\}/.test(UR_X[k]) && !/\{\d\}/.test(k)) UR_X[k] = UR_X[k].replace(/\s*\{\d\}\s*/g, " ").trim(); // no stray placeholders
 UR_P.unshift(["^([\\d,]+)\\ earned\\ this\\ season\\ ·\\ ([\\d,]+)\\ redeemed$", "اس سیزن میں {0} کمائے · {1} استعمال کیے", 26]);
 UR_P.push(["^Show\\ more\\ matches\\ \\((\\d+)\\)$", "مزید میچ دیکھیں ({0})", 15]);
@@ -4099,6 +4104,7 @@ function showSplash(withLanding) {
   const mv = e => { const t = e.touches ? e.touches[0] : e; s.style.setProperty("--mx", t.clientX + "px"); s.style.setProperty("--my", t.clientY + "px"); };
   s.addEventListener("pointermove", mv);
   const btn = s.querySelector(".s-play"); setTimeout(() => btn.focus({ preventScroll: true }), 2500);
+  s.addEventListener("keydown", e => { if (e.key === "Tab") s.classList.add("s-kb"); }); // focus ring only for keyboard users
   btn.addEventListener("click", () => {
     s.classList.add("s-press");
     setTimeout(() => {
